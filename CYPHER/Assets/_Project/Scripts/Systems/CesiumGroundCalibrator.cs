@@ -1,0 +1,116 @@
+using UnityEngine;
+using Cypher.Player;
+
+namespace Cypher.Systems
+{
+    /// <summary>
+    /// Aligns streamed Google 3D Tiles terrain with gameplay y=0, then snaps
+    /// Krypton (and other CharacterControllers) onto the calibrated ground.
+    /// Multi-point samples reduce false hits on rooftops near the origin.
+    /// </summary>
+    public class CesiumGroundCalibrator : MonoBehaviour
+    {
+        public int passesToLock = 3;
+        public float interval = 0.7f;
+        public float sampleRadius = 24f;
+
+        int successfulPasses;
+        float timer;
+        bool locked;
+        CampusWorldSwitch worldSwitch;
+
+        void Start()
+        {
+            worldSwitch = FindFirstObjectByType<CampusWorldSwitch>();
+        }
+
+        void Update()
+        {
+            if (locked || !CampusWorldSwitch.RealCampusActive) return;
+
+            timer += Time.unscaledDeltaTime;
+            if (timer < interval) return;
+            timer = 0f;
+
+            if (!TrySampleGroundY(out float bestY))
+                return;
+
+            if (Mathf.Abs(bestY) > 0.08f)
+            {
+                transform.position -= new Vector3(0f, bestY, 0f);
+                successfulPasses = 1;
+            }
+            else
+            {
+                successfulPasses++;
+            }
+
+            if (successfulPasses >= passesToLock)
+            {
+                locked = true;
+                SnapActorsToGround();
+                if (worldSwitch != null) worldSwitch.OnRealGroundReady();
+            }
+        }
+
+        bool TrySampleGroundY(out float bestY)
+        {
+            bestY = float.NegativeInfinity;
+            bool found = false;
+            // Several samples around the campus origin — prefer the lowest (
+            // ground) surface that still belongs to the tileset.
+            Vector3[] origins =
+            {
+                new Vector3(0f, 400f, 0f),
+                new Vector3(sampleRadius, 400f, 0f),
+                new Vector3(-sampleRadius, 400f, 0f),
+                new Vector3(0f, 400f, sampleRadius),
+                new Vector3(0f, 400f, -sampleRadius),
+                new Vector3(sampleRadius * 0.7f, 400f, sampleRadius * 0.7f),
+                new Vector3(-sampleRadius * 0.7f, 400f, -sampleRadius * 0.7f),
+                new Vector3(sampleRadius * 1.5f, 400f, 0f),
+                new Vector3(-sampleRadius * 1.5f, 400f, 0f),
+            };
+
+            float lowest = float.PositiveInfinity;
+            foreach (var o in origins)
+            {
+                var hits = Physics.RaycastAll(o, Vector3.down, 800f);
+                foreach (var hit in hits)
+                {
+                    if (!hit.collider.transform.IsChildOf(transform)) continue;
+                    if (hit.point.y < lowest)
+                    {
+                        lowest = hit.point.y;
+                        found = true;
+                    }
+                }
+            }
+
+            if (!found) return false;
+            bestY = lowest;
+            return true;
+        }
+
+        void SnapActorsToGround()
+        {
+            foreach (var cc in FindObjectsByType<CharacterController>(FindObjectsSortMode.None))
+            {
+                var pos = cc.transform.position;
+                if (Physics.Raycast(pos + Vector3.up * 50f, Vector3.down, out var hit, 120f))
+                {
+                    if (!hit.collider.transform.IsChildOf(transform) &&
+                        hit.collider.gameObject.name != "CampusGround")
+                        continue;
+
+                    float feet = hit.point.y + 0.05f;
+                    cc.enabled = false;
+                    cc.transform.position = new Vector3(pos.x, feet, pos.z);
+                    cc.enabled = true;
+                }
+            }
+
+            Debug.Log("[MEGATRONUS] Ground calibrated + actors snapped to real UM terrain.");
+        }
+    }
+}

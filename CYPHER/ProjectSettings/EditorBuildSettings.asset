@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1045 &1
+EditorBuildSettings:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Scenes:
+  - enabled: 1
+    path: Assets/_Project/Scenes/Intro_Story.unity
+    guid: 9acd2ee1e0485aa4a81c6d7c37a06cf9
+  - enabled: 1
+    path: Assets/_Project/Scenes/Campus_Day.unity
+    guid: 66c666ef5b96e014ca3c11ab4a8f7c84
+  - enabled: 1
+    path: Assets/_Project/Scenes/RC_Hub.unity
+    guid: 88da730fc4365fc409d3f405779086da
+  - enabled: 1
+    path: Assets/_Project/Scenes/Campus_Night.unity
+    guid: 9c266de9373678a43a4b80724f4fcee4
+  - enabled: 1
+    path: Assets/_Project/Scenes/FST_Lab_Boss.unity
+    guid: 2d8c63f5192f0ea40b427245e3eaa0cb
+  - enabled: 1
+    path: Assets/_Project/Scenes/Boot.unity
+    guid: 64fd35e345286f74e93ca81394259d28
+  m_configObjects:
+    com.unity.input.settings.actions: {fileID: 0}
+  m_UseUCBPForAssetBundles: 0

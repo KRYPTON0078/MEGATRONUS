@@ -1,0 +1,38 @@
+# CYPHER / MEGA_PROJ
+
+/[Ll]ibrary/
+/[Tt]emp/
+/[Oo]bj/
+/[Bb]uild/
+/[Bb]uilds/
+/[Ll]ogs/
+/[Uu]ser[Ss]ettings/
+.vs/
+.vscode/
+*.csproj
+*.sln
+*.user
+*.pidb
+*.pdb
+*.log
+Thumbs.db
+.DS_Store
+CYPHER/Library/
+CYPHER/Temp/
+CYPHER/Logs/
+CYPHER/Obj/
+CYPHER/Build/
+CYPHER/Builds/
+CYPHER/UserSettings/
+CYPHER/MemoryCaptures/
+CYPHER/Recordings/
+
+# Download staging (sources are re-downloadable)
+CYPHER/Temp_*/
+_char_dl*/
+External/
+
+# Secrets: Cesium ion token / Google Maps key (recreated locally by MEGATRONUS menus)
+CYPHER/Assets/_Project/Resources/CesiumTokenConfig.asset
+CYPHER/Assets/_Project/Resources/CesiumTokenConfig.asset.meta
+*.env

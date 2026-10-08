@@ -1,0 +1,30 @@
+---
+description: Verify every MEGATRONUS Unity change live through the unityMCP server (console, rebuild menus, Play, Game-view screenshot)
+alwaysApply: true
+---
+
+# Unity MCP verification loop (MEGATRONUS / CYPHER)
+
+The Unity Editor (project `CYPHER/`, Unity 6000.0.83f1) is reachable through the `unityMCP` server (`http://localhost:8080/mcp`). Never report Unity work as done from file edits alone.
+
+## After every C# / asset change
+
+1. `refresh_unity` (or wait for the domain reload), then `read_console` with `action: get`, `types: ["error","warning"]`.
+   Fix every compile error before doing anything else.
+2. If the change touches the character, animator, part tables or appearance:
+   `execute_menu_item` → `MEGATRONUS/Rebuild Krypton From Mixamo`
+3. If the change touches scenes, UI, Cesium/campus, story or player setup:
+   `execute_menu_item` → `MEGATRONUS/Rebuild Playable Demo`
+4. `read_console` again; a rebuild that logs errors is a failed rebuild.
+5. `manage_editor` → `action: play`, wait a few seconds, then
+   `manage_camera` → `action: screenshot`, `capture_source: game_view`, `include_image: true`.
+6. Inspect the screenshot (Krypton visible, on the UM campus, sane lighting) and `read_console` for runtime exceptions.
+7. `manage_editor` → `action: stop`.
+8. Report with the screenshot embedded and the console summary (errors / warnings count).
+
+## Guardrails
+
+- If `unityMCP` tools are missing or fail to connect: tell the user to open Unity on `CYPHER`, open `Window > MCP for Unity`, start the HTTP server on port 8080, and toggle `unityMCP` on in Cursor Settings > MCP. Do not fake verification.
+- Never edit scenes while Play mode is active; stop first.
+- Do not drive the editor while Tuanjie Cowork (Codely Bridge) is mid-task on the same project; one agent edits at a time.
+- Keep the Cesium ion token (`CesiumTokenConfig.asset`) out of chat, logs and commits.
