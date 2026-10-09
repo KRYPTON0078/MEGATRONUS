@@ -233,11 +233,11 @@ namespace Cypher.EditorTools
                 return null;
             }
 
-            // A MetaHuman skeleton differs from the Mixamo/Quaternius rigs: clips keep their own avatars
-            // and retarget through Humanoid instead of copying the character's avatar.
+            // Animation FBX on a different skeleton (MetaHuman, Universal Animation Library, Mixamo) keep
+            // their own avatars and retarget through Humanoid; only same-rig files copy the character's.
             bool metaHuman = KryptonMetaHumanSetup.IsMetaHuman(charPath);
             foreach (var p in fbxPaths.Where(p => p != charPath))
-                ConfigureHumanoid(p, metaHuman ? null : charAvatar, keepMaterials: false);
+                ConfigureHumanoid(p, !metaHuman && SameSkeleton(p, charPath) ? charAvatar : null, keepMaterials: false);
 
             var charAsset = AssetDatabase.LoadAssetAtPath<GameObject>(charPath);
             var root = new GameObject("Krypton");
@@ -267,9 +267,13 @@ namespace Cypher.EditorTools
             var profile = root.AddComponent<KryptonLocomotionProfile>();
             float walk = MeasureStrideSpeed(anim, clips.Walk);
             float run = MeasureStrideSpeed(anim, clips.Run);
+            float sprint = MeasureStrideSpeed(anim, clips.Sprint);
             if (walk > 0.3f) profile.walkClipSpeed = Mathf.Clamp(walk, 0.7f, 2.2f);
             if (run > 0.3f) profile.runClipSpeed = Mathf.Clamp(run, profile.walkClipSpeed + 1f, 6f);
             else profile.runClipSpeed = Mathf.Max(profile.runClipSpeed, profile.walkClipSpeed * 2.4f);
+            profile.sprintClipSpeed = sprint > 0.3f
+                ? Mathf.Clamp(sprint, profile.runClipSpeed + 0.8f, 10f)
+                : profile.runClipSpeed;
             SamplePose(anim, clips.Idle, 0f);
 
             anim.runtimeAnimatorController = BuildAnimatorController(clips, profile);
@@ -278,7 +282,8 @@ namespace Cypher.EditorTools
 
             Debug.Log($"[MEGATRONUS] Krypton built from humanoid {Path.GetFileName(charPath)} " +
                       $"(avatar valid={charAvatar.isValid}, clips: {clips.Describe()}, " +
-                      $"stride walk={profile.walkClipSpeed:F2} m/s run={profile.runClipSpeed:F2} m/s)");
+                      $"stride walk={profile.walkClipSpeed:F2} run={profile.runClipSpeed:F2} " +
+                      $"sprint={profile.sprintClipSpeed:F2} m/s)");
             return root;
         }
 
@@ -365,8 +370,9 @@ namespace Cypher.EditorTools
                     int bar = c.name.LastIndexOf('|');
                     if (bar >= 0) c.name = c.name.Substring(bar + 1);
                     var cn = c.name.ToLowerInvariant();
-                    bool shouldLoop = cn.Contains("idle") || cn.Contains("walk") || cn.Contains("run")
-                                      || cn.Contains("sprint") || cn.Contains("jog") || cn.Contains("fast");
+                    bool shouldLoop = cn.EndsWith("_loop") || cn.Contains("idle") || cn.Contains("walk")
+                                      || cn.Contains("run") || cn.Contains("sprint") || cn.Contains("jog")
+                                      || cn.Contains("fast");
                     c.loopTime = shouldLoop;
                     c.loopPose = shouldLoop;
                     c.lockRootRotation = true;
@@ -398,6 +404,18 @@ namespace Cypher.EditorTools
                 importer.SaveAndReimport();
 
             return AssetDatabase.LoadAllAssetsAtPath(fbxPath).OfType<Avatar>().FirstOrDefault();
+        }
+
+        static bool SameSkeleton(string fbxA, string fbxB)
+        {
+            var a = AssetDatabase.LoadAssetAtPath<GameObject>(fbxA);
+            var b = AssetDatabase.LoadAssetAtPath<GameObject>(fbxB);
+            if (a == null || b == null)
+                return false;
+            var na = new HashSet<string>(a.GetComponentsInChildren<Transform>(true).Skip(1).Select(t => t.name));
+            var nb = new HashSet<string>(b.GetComponentsInChildren<Transform>(true).Skip(1).Select(t => t.name));
+            int shared = na.Count(nb.Contains);
+            return shared >= 0.8f * Mathf.Max(na.Count, nb.Count);
         }
 
         // Quaternius rigs (re-exported by tools/quaternius_reexport.py) defeat Unity's auto-mapping:
@@ -463,32 +481,50 @@ namespace Cypher.EditorTools
         /// <summary>Resolves Krypton's clips across the character FBX, extra animation FBX and the Jammo fallback.</summary>
         sealed class KryptonClipSet
         {
-            public readonly AnimationClip Idle, Walk, Run, Sprint, Jump, Attack, AttackHeavy, Dodge, Hit, Die;
+            public readonly AnimationClip Idle, Walk, Run, Sprint, JumpStart, Jump, JumpLand,
+                AttackHeavy, Dodge, Hit, Die;
+            /// <summary>Light-attack chain (KryptonCombat's 3-hit combo); at least one entry when any strike exists.</summary>
+            public readonly AnimationClip[] Combo;
             readonly List<string> fbxPaths;
+            readonly string charPath;
 
+            // Universal Animation Library names come first (realistic mocap-style clips), then Mixamo and
+            // the character's own takes (Quaternius), then the Jammo fallback.
             public KryptonClipSet(List<string> fbxPaths, string charPath)
             {
                 this.fbxPaths = fbxPaths;
-                Idle = Find("idle") ?? Find("standing")
+                this.charPath = charPath;
+                Idle = Find("idle_loop") ?? Find("idle") ?? Find("standing")
                        ?? AssetDatabase.LoadAllAssetsAtPath(charPath).OfType<AnimationClip>()
                            .FirstOrDefault(c => !c.name.StartsWith("__preview"));
-                Walk = Find("walk") ?? Idle;
-                Run = Find("run") ?? Find("jog") ?? Walk;
-                Sprint = Find("sprint", "fast");
-                Jump = Find("jump") ?? Find("fall") ?? Find("land");
-                Attack = Find("punch") ?? Find("attack");
-                AttackHeavy = Find("swordslash") ?? Find("punch2") ?? Find("hook") ?? Attack;
-                Dodge = Find("dodge") ?? Find("roll") ?? Attack;
-                Hit = Find("recievehit", "receivehit") ?? Find("hitreaction", "hit reaction");
-                Die = Find("dying", "death", "die");
+                Walk = Find("walk_loop") ?? Find("walk") ?? Idle;
+                Run = Find("jog_fwd_loop") ?? Find("run") ?? Find("jog") ?? Walk;
+                Sprint = Find("sprint_loop") ?? Find("sprint", "fast");
+                Jump = Find("jump_loop") ?? Find("jump") ?? Find("fall");
+                JumpStart = Find("jump_start");
+                JumpLand = Find("jump_land");
+                var strikes = new[]
+                {
+                    Find("sword_regular_a"), Find("sword_regular_b"), Find("sword_regular_c"),
+                };
+                Combo = strikes.Any(s => s != null)
+                    ? strikes.Where(s => s != null).ToArray()
+                    : new[] { Find("punch_jab") ?? Find("punch") ?? Find("attack") }.Where(s => s != null).ToArray();
+                AttackHeavy = Find("sword_attack") ?? Find("melee_hook") ?? Find("swordslash") ?? Find("punch_cross")
+                              ?? Find("hook") ?? Combo.FirstOrDefault();
+                Dodge = Find("roll") ?? Find("dodge") ?? Combo.FirstOrDefault();
+                Hit = Find("hit_chest") ?? Find("recievehit", "receivehit") ?? Find("hitreaction", "hit reaction");
+                Die = Find("death01") ?? Find("dying", "death", "die");
             }
 
             public string Describe() =>
-                string.Join(", ", new[] { Idle, Walk, Run, Sprint, Jump, Attack, AttackHeavy, Dodge, Hit, Die }
-                    .Where(c => c != null).Select(c => c.name).Distinct());
+                string.Join(", ", new[] { Idle, Walk, Run, Sprint, JumpStart, Jump, JumpLand, AttackHeavy, Dodge, Hit, Die }
+                    .Concat(Combo).Where(c => c != null).Select(c => c.name).Distinct());
 
+            // Dedicated animation FBX before the character's own takes.
             IEnumerable<AnimationClip> FbxClips() =>
-                fbxPaths.SelectMany(p => AssetDatabase.LoadAllAssetsAtPath(p).OfType<AnimationClip>())
+                fbxPaths.OrderBy(p => p == charPath ? 1 : 0)
+                    .SelectMany(p => AssetDatabase.LoadAllAssetsAtPath(p).OfType<AnimationClip>())
                     .Where(c => !c.name.StartsWith("__preview"));
 
             AnimationClip Find(params string[] keys)
@@ -639,6 +675,7 @@ namespace Cypher.EditorTools
             foreach (var p in new[] { "Speed", "LocoRate" })
                 controller.AddParameter(p, AnimatorControllerParameterType.Float);
             controller.AddParameter("Jump", AnimatorControllerParameterType.Bool);
+            controller.AddParameter("Combo", AnimatorControllerParameterType.Int);
             foreach (var p in new[] { "Attack", "AttackHeavy", "Dodge", "Hit", "Die" })
                 controller.AddParameter(p, AnimatorControllerParameterType.Trigger);
             var rate = controller.parameters;
@@ -659,7 +696,8 @@ namespace Cypher.EditorTools
             if (clips.Idle != null) tree.AddChild(clips.Idle, 0f);
             if (clips.Walk != null && clips.Walk != clips.Idle) tree.AddChild(clips.Walk, profile.walkClipSpeed);
             if (clips.Run != null && clips.Run != clips.Walk) tree.AddChild(clips.Run, profile.runClipSpeed);
-            if (clips.Sprint != null && clips.Sprint != clips.Run) tree.AddChild(clips.Sprint, profile.runClipSpeed * 1.5f);
+            if (clips.Sprint != null && clips.Sprint != clips.Run && profile.sprintClipSpeed > profile.runClipSpeed)
+                tree.AddChild(clips.Sprint, profile.sprintClipSpeed);
 
             var locoState = sm.AddState("Locomotion");
             locoState.motion = tree;
@@ -671,17 +709,50 @@ namespace Cypher.EditorTools
 
             if (clips.Jump != null)
             {
+                // Takeoff -> airborne loop -> landing when start/land clips exist, else a single Jump state.
                 var jumpState = sm.AddState("Jump");
                 jumpState.motion = clips.Jump;
                 jumpState.iKOnFeet = true;
-                var toJump = locoState.AddTransition(jumpState);
+                var entry = jumpState;
+                if (clips.JumpStart != null)
+                {
+                    entry = sm.AddState("JumpStart");
+                    entry.motion = clips.JumpStart;
+                    entry.speed = 1.3f;
+                    var toAir = entry.AddTransition(jumpState);
+                    toAir.hasExitTime = true;
+                    toAir.exitTime = 0.8f;
+                    toAir.duration = 0.1f;
+                }
+                var toJump = locoState.AddTransition(entry);
                 toJump.AddCondition(AnimatorConditionMode.If, 0f, "Jump");
                 toJump.hasExitTime = false;
                 toJump.duration = 0.08f;
-                var fromJump = jumpState.AddTransition(locoState);
-                fromJump.AddCondition(AnimatorConditionMode.IfNot, 0f, "Jump");
-                fromJump.hasExitTime = false;
-                fromJump.duration = 0.12f;
+
+                var landTarget = locoState;
+                if (clips.JumpLand != null)
+                {
+                    landTarget = sm.AddState("JumpLand");
+                    landTarget.motion = clips.JumpLand;
+                    landTarget.iKOnFeet = true;
+                    landTarget.speed = 1.4f;
+                    var settle = landTarget.AddTransition(locoState);
+                    settle.hasExitTime = true;
+                    settle.exitTime = 0.55f;
+                    settle.duration = 0.15f;
+                    // Running out of a landing blends straight back into locomotion.
+                    var runOut = landTarget.AddTransition(locoState);
+                    runOut.AddCondition(AnimatorConditionMode.Greater, profile.walkClipSpeed, "Speed");
+                    runOut.hasExitTime = false;
+                    runOut.duration = 0.2f;
+                }
+                foreach (var air in new[] { entry, jumpState }.Distinct())
+                {
+                    var land = air.AddTransition(landTarget);
+                    land.AddCondition(AnimatorConditionMode.IfNot, 0f, "Jump");
+                    land.hasExitTime = false;
+                    land.duration = 0.08f;
+                }
             }
 
             AnimatorState AddActionState(AnimatorStateMachine machine, AnimatorState back, string name,
@@ -726,7 +797,15 @@ namespace Cypher.EditorTools
             var upper = controller.layers[1].stateMachine;
             var empty = upper.AddState("Empty");
             upper.defaultState = empty;
-            AddActionState(upper, empty, "Attack", clips.Attack, "Attack", 1.3f);
+            for (int i = 0; i < clips.Combo.Length; i++)
+            {
+                if (AddActionState(upper, empty, "Attack" + (i + 1), clips.Combo[i], "Attack", 1.3f) == null)
+                    continue;
+                var enter = upper.anyStateTransitions.Last();
+                if (clips.Combo.Length > 1)
+                    enter.AddCondition(AnimatorConditionMode.Equals, i, "Combo");
+                enter.canTransitionToSelf = true;
+            }
             AddActionState(upper, empty, "AttackHeavy", clips.AttackHeavy, "AttackHeavy", 1.15f);
             AddActionState(upper, empty, "Hit", clips.Hit, "Hit", 1.2f);
 

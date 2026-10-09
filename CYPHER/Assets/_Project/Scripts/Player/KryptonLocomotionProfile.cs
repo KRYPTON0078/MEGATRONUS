@@ -10,7 +10,9 @@ namespace Cypher.Player
     {
         public float walkClipSpeed = 1.4f;
         public float runClipSpeed = 3.8f;
-        [Tooltip("Locomotion play-rate ceiling when moving faster than the run clip (sprint).")]
+        [Tooltip("Equal to runClipSpeed when there is no dedicated sprint clip.")]
+        public float sprintClipSpeed = 3.8f;
+        [Tooltip("Locomotion play-rate ceiling when moving faster than the fastest clip.")]
         public float maxOverspeedRate = 2f;
     }
 }

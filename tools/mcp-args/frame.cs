@@ -1,2 +1,1 @@
-return "frame=" + Time.frameCount + " time=" + Time.time.ToString("F2") + " paused=" + UnityEditor.EditorApplication.isPaused
-    + " runInBackground=" + UnityEditor.PlayerSettings.runInBackground + " appRunInBg=" + Application.runInBackground;
+return "frame=" + Time.frameCount + " t=" + Time.time.ToString("F2") + " paused=" + UnityEditor.EditorApplication.isPaused + " timeScale=" + Time.timeScale;

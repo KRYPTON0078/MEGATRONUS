@@ -12,17 +12,21 @@ namespace Cypher.Player
     public class KryptonAnimatorDriver : MonoBehaviour
     {
         [SerializeField] float damp = 10f;
+        [SerializeField] float comboWindow = 0.9f;
 
         CharacterController controller;
         KryptonController krypton;
         KryptonLocomotionProfile profile;
         Animator anim;
         float smoothedSpeed;
+        int comboIndex;
+        float lastLightTime = -999f;
 
         static readonly int SpeedHash = Animator.StringToHash("Speed");
         static readonly int LocoRateHash = Animator.StringToHash("LocoRate");
         static readonly int JumpHash = Animator.StringToHash("Jump");
         static readonly int AttackHash = Animator.StringToHash("Attack");
+        static readonly int ComboHash = Animator.StringToHash("Combo");
         static readonly int AttackHeavyHash = Animator.StringToHash("AttackHeavy");
         static readonly int DodgeHash = Animator.StringToHash("Dodge");
         static readonly int HitHash = Animator.StringToHash("Hit");
@@ -74,9 +78,8 @@ namespace Cypher.Player
                 // Within the clips' range the blend tree itself matches stride to ground speed;
                 // beyond the run clip (sprint) the cycle plays faster instead of the feet sliding.
                 anim.SetFloat(SpeedHash, smoothedSpeed);
-                float rate = smoothedSpeed > profile.runClipSpeed
-                    ? Mathf.Min(smoothedSpeed / profile.runClipSpeed, profile.maxOverspeedRate)
-                    : 1f;
+                float top = Mathf.Max(profile.runClipSpeed, profile.sprintClipSpeed);
+                float rate = smoothedSpeed > top ? Mathf.Min(smoothedSpeed / top, profile.maxOverspeedRate) : 1f;
                 if (HasParam(LocoRateHash)) anim.SetFloat(LocoRateHash, rate);
                 anim.speed = 1f;
             }
@@ -91,7 +94,13 @@ namespace Cypher.Player
                 anim.SetBool(JumpHash, krypton != null && krypton.IsJumping);
 
             if (Input.GetMouseButtonDown(0))
+            {
+                // Same chain rule as KryptonCombat: continue within the window, otherwise restart.
+                comboIndex = Time.time - lastLightTime > comboWindow ? 0 : (comboIndex + 1) % 3;
+                lastLightTime = Time.time;
+                if (HasParam(ComboHash)) anim.SetInteger(ComboHash, comboIndex);
                 anim.SetTrigger(AttackHash);
+            }
             if (Input.GetMouseButtonDown(1))
                 anim.SetTrigger(AttackHeavyHash);
             if (Input.GetKeyDown(KeyCode.Space))
