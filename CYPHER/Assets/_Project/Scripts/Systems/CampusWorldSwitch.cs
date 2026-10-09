@@ -56,6 +56,8 @@ namespace Cypher.Systems
         {
 #if CESIUM_UNITY
             cesiumRoot.SetActive(true);
+            // The OSM campus is the walkable world; tiles only need physics without it.
+            bool tilePhysics = FindFirstObjectByType<UmOsmCampus>(FindObjectsInactive.Include) == null;
             foreach (var tileset in cesiumRoot.GetComponentsInChildren<CesiumForUnity.Cesium3DTileset>(true))
             {
                 if (cfg.HasGoogleKey)
@@ -73,7 +75,7 @@ namespace Cypher.Systems
                     tileset.ionAccessToken = cfg.ionAccessToken;
                 }
 
-                tileset.createPhysicsMeshes = true;
+                tileset.createPhysicsMeshes = tilePhysics;
                 tileset.showCreditsOnScreen = true;
                 tileset.maximumScreenSpaceError = nightGrading ? 8f : 6f;
                 tileset.maximumCachedBytes = 4096L * 1024L * 1024L;

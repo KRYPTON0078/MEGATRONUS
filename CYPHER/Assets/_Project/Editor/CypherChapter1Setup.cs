@@ -81,6 +81,7 @@ namespace Cypher.EditorTools
             EnsurePlayerTag();
             EnsureUrpPipeline();
             MaterialLibrary.EnsureAll();
+            UmOsmCampusBuilder.BuildPrefab();
             var lighting = EnsureLightingSettings();
 
             KryptonHumanoidBuilder.BuildAndSavePrefab(PrefabsPath + "/Krypton.prefab", CreateLit);
@@ -443,7 +444,8 @@ namespace Cypher.EditorTools
         {
             var scene = EditorSceneManager.NewScene(NewSceneSetup.DefaultGameObjects, NewSceneMode.Single);
             ApplySceneLighting(lighting);
-            UmCampusBuilder.Build(day: false);
+            UmCampusBuilder.ApplySkybox(day: false);
+            UmOsmCampusBuilder.PlaceInScene(night: true);
             CesiumWorldBuilder.AddRealCampus(night: true);
             ConfigureSun(day: false);
             ConfigureMainCamera();
@@ -643,7 +645,8 @@ namespace Cypher.EditorTools
         {
             var scene = EditorSceneManager.NewScene(NewSceneSetup.DefaultGameObjects, NewSceneMode.Single);
             ApplySceneLighting(lighting);
-            UmCampusBuilder.Build(day: true);
+            UmCampusBuilder.ApplySkybox(day: true);
+            UmOsmCampusBuilder.PlaceInScene(night: false);
             CesiumWorldBuilder.AddRealCampus(night: false);
             ConfigureSun(day: true);
 
@@ -682,7 +685,8 @@ namespace Cypher.EditorTools
         {
             var scene = EditorSceneManager.NewScene(NewSceneSetup.DefaultGameObjects, NewSceneMode.Single);
             ApplySceneLighting(lighting);
-            UmCampusBuilder.Build(day: false);
+            UmCampusBuilder.ApplySkybox(day: false);
+            UmOsmCampusBuilder.PlaceInScene(night: true);
             CesiumWorldBuilder.AddRealCampus(night: true);
             ConfigureSun(day: false);
 

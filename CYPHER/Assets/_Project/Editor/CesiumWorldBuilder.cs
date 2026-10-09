@@ -18,7 +18,9 @@ namespace Cypher.EditorTools
         // which is also the centroid of the campus boundary (OSM relation 20002113).
         public const double UmLatitude = 22.12843;
         public const double UmLongitude = 113.54375;
-        public const double UmHeight = 20.0; // ellipsoid start; CesiumGroundCalibrator locks to y=0
+        // WGS84 ellipsoid height of the Central Avenue ground (measured from the streamed tiles),
+        // so Unity y=0 is the real campus ground and the OSM campus sits on it without a runtime shift.
+        public const double UmHeight = -3.0;
 
         /// <summary>
         /// Yaw (degrees) applied to the Cesium georeference. Cesium for Unity is EUN
@@ -90,6 +92,7 @@ namespace Cypher.EditorTools
             // which also activates the tileset once the token is in place.
             tileset.ionAccessToken = "";
             tileset.url = "";
+            ClipCampus(root, tilesGo);
             tilesGo.SetActive(false);
 
             // RC labels globe-anchored to the georeference (see AnchorAt).
@@ -115,6 +118,33 @@ namespace Cypher.EditorTools
         }
 
 #if CESIUM_UNITY
+        /// <summary>
+        /// Google tiles over Hengqin are flat imagery, so they are cut away inside the UM
+        /// boundary where the OSM campus provides the real ground and buildings.
+        /// </summary>
+        static void ClipCampus(GameObject georefRoot, GameObject tilesGo)
+        {
+            var boundary = UmOsmCampusBuilder.LoadBoundary();
+            if (boundary.Count < 3) return;
+
+            var polyGo = new GameObject("UM_CampusClip");
+            polyGo.transform.SetParent(georefRoot.transform, false);
+            // Adding the polygon seeds a default 200 m square spline, so write the knots afterwards.
+            var polygon = polyGo.AddComponent<CesiumCartographicPolygon>();
+            var container = polyGo.GetComponent<UnityEngine.Splines.SplineContainer>();
+            var spline = container.Spline;
+            spline.Clear();
+            foreach (var p in boundary)
+                spline.Add(new UnityEngine.Splines.BezierKnot(new float3(p.x, 0f, p.y)),
+                    UnityEngine.Splines.TangentMode.Linear);
+            spline.Closed = true;
+
+            var overlay = tilesGo.AddComponent<CesiumPolygonRasterOverlay>();
+            overlay.polygons = new System.Collections.Generic.List<CesiumCartographicPolygon> { polygon };
+            overlay.invertSelection = false;
+            overlay.excludeSelectedTiles = true;
+        }
+
         public static void ConfigureTileset(Cesium3DTileset tileset, CesiumTokenConfig cfg, bool night)
         {
             if (cfg.HasGoogleKey)
@@ -130,7 +160,8 @@ namespace Cypher.EditorTools
                 tileset.ionAccessToken = cfg.ionAccessToken ?? "";
             }
 
-            tileset.createPhysicsMeshes = true;
+            // Visual only: the OSM campus (UmOsmCampusBuilder) is the walkable ground.
+            tileset.createPhysicsMeshes = false;
             // Lower SSE = more detail across the whole Hengqin campus (not a tiny patch).
             tileset.maximumScreenSpaceError = night ? 8f : 6f;
             tileset.enableFrustumCulling = false;
@@ -164,8 +195,8 @@ namespace Cypher.EditorTools
             if (anchor == null)
                 anchor = go.AddComponent<CesiumGlobeAnchor>();
 
-            // longitudeLatitudeHeight is (lon, lat, height) in degrees / meters.
-            anchor.longitudeLatitudeHeight = new double3(longitude, latitude, heightMeters);
+            // longitudeLatitudeHeight is (lon, lat, ellipsoid height); heightMeters is above the campus ground.
+            anchor.longitudeLatitudeHeight = new double3(longitude, latitude, UmHeight + heightMeters);
 
             if (!keepAnchor)
             {

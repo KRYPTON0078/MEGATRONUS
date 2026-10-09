@@ -1,12 +1,14 @@
 using UnityEngine;
-using Cypher.Player;
 
 namespace Cypher.Systems
 {
     /// <summary>
-    /// Aligns streamed Google 3D Tiles terrain with gameplay y=0, then snaps
-    /// Krypton (and other CharacterControllers) onto the calibrated ground.
-    /// Multi-point samples reduce false hits on rooftops near the origin.
+    /// Decides when the real UM campus is ready to walk on, then snaps Krypton (and other
+    /// CharacterControllers) onto it.
+    ///  - With the OSM campus present, the georeference height is fixed to the measured
+    ///    ground (CesiumWorldBuilder.UmHeight), tiles are visual only, and the campus is
+    ///    ready once the tiles have mostly streamed in.
+    ///  - Without it, the streamed tile physics are sampled and shifted so ground sits at y=0.
     /// </summary>
     public class CesiumGroundCalibrator : MonoBehaviour
     {
@@ -14,10 +16,21 @@ namespace Cypher.Systems
         public float interval = 0.7f;
         public float sampleRadius = 24f;
 
+        [Tooltip("OSM campus mode: tile load progress (0-100) that counts as streamed in.")]
+        public float readyProgress = 60f;
+        [Tooltip("OSM campus mode: reveal the campus after this many seconds even if tiles are slow.")]
+        public float readyTimeout = 20f;
+
+        [Tooltip("Characters this far below the ground are put back on the nearest real surface.")]
+        public float fallRecoveryDepth = 30f;
+
         int successfulPasses;
-        float timer;
+        float timer, recoveryTimer, startTime;
         bool locked;
         CampusWorldSwitch worldSwitch;
+#if CESIUM_UNITY
+        CesiumForUnity.Cesium3DTileset tileset;
+#endif
 
         public static bool GroundLocked { get; private set; }
         public static Transform TilesRoot { get; private set; }
@@ -31,11 +44,11 @@ namespace Cypher.Systems
         void Start()
         {
             worldSwitch = FindFirstObjectByType<CampusWorldSwitch>();
+            startTime = Time.unscaledTime;
+#if CESIUM_UNITY
+            tileset = GetComponentInChildren<CesiumForUnity.Cesium3DTileset>(true);
+#endif
         }
-
-        [Tooltip("Characters this far below calibrated ground are put back on the nearest real surface.")]
-        public float fallRecoveryDepth = 30f;
-        float recoveryTimer;
 
         void Update()
         {
@@ -50,7 +63,14 @@ namespace Cypher.Systems
             if (timer < interval) return;
             timer = 0f;
 
-            if (!TrySampleGroundY(out float bestY))
+            if (FindFirstObjectByType<UmOsmCampus>() != null)
+            {
+                if (TilesStreamed() || Time.unscaledTime - startTime > readyTimeout)
+                    Lock();
+                return;
+            }
+
+            if (!TrySampleTileGroundY(out float bestY))
                 return;
 
             if (Mathf.Abs(bestY) > 0.08f)
@@ -64,20 +84,29 @@ namespace Cypher.Systems
             }
 
             if (successfulPasses >= passesToLock)
-            {
-                locked = true;
-                GroundLocked = true;
-                SnapActorsToGround();
-                if (worldSwitch != null) worldSwitch.OnRealGroundReady();
-            }
+                Lock();
         }
 
-        bool TrySampleGroundY(out float bestY)
+        bool TilesStreamed()
         {
-            bestY = float.NegativeInfinity;
-            bool found = false;
-            // Several samples around the campus origin — prefer the lowest (
-            // ground) surface that still belongs to the tileset.
+#if CESIUM_UNITY
+            return tileset != null && tileset.isActiveAndEnabled && tileset.ComputeLoadProgress() >= readyProgress;
+#else
+            return true;
+#endif
+        }
+
+        void Lock()
+        {
+            locked = true;
+            GroundLocked = true;
+            SnapActorsToGround();
+            if (worldSwitch != null) worldSwitch.OnRealGroundReady();
+        }
+
+        bool TrySampleTileGroundY(out float bestY)
+        {
+            bestY = float.PositiveInfinity;
             Vector3[] origins =
             {
                 new Vector3(0f, 400f, 0f),
@@ -91,47 +120,27 @@ namespace Cypher.Systems
                 new Vector3(-sampleRadius * 1.5f, 400f, 0f),
             };
 
-            float lowest = float.PositiveInfinity;
+            bool found = false;
             foreach (var o in origins)
             {
-                var hits = Physics.RaycastAll(o, Vector3.down, 800f);
-                foreach (var hit in hits)
+                foreach (var hit in Physics.RaycastAll(o, Vector3.down, 800f))
                 {
-                    if (!IsTileSurface(hit.collider)) continue;
-                    if (hit.point.y < lowest)
-                    {
-                        lowest = hit.point.y;
-                        found = true;
-                    }
+                    if (!IsTileSurface(hit.collider) || hit.point.y >= bestY) continue;
+                    bestY = hit.point.y;
+                    found = true;
                 }
             }
-
-            if (!found) return false;
-            bestY = lowest;
-            return true;
+            return found;
         }
 
         void SnapActorsToGround()
         {
             foreach (var cc in FindObjectsByType<CharacterController>(FindObjectsSortMode.None))
             {
-                var pos = cc.transform.position;
-                var hits = Physics.RaycastAll(new Vector3(pos.x, 400f, pos.z), Vector3.down, 800f,
-                    Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore);
-                float ground = float.PositiveInfinity;
-                foreach (var hit in hits)
-                {
-                    if (IsTileSurface(hit.collider) && hit.point.y < ground)
-                        ground = hit.point.y;
-                }
-                if (float.IsPositiveInfinity(ground)) continue;
-
-                cc.enabled = false;
-                cc.transform.position = new Vector3(pos.x, ground + 0.05f, pos.z);
-                cc.enabled = true;
+                if (!RealGround.TrySample(cc.transform.position, top: false, out float ground)) continue;
+                Place(cc, ground + 0.05f);
             }
-
-            Debug.Log("[MEGATRONUS] Ground calibrated + actors snapped to real UM terrain.");
+            Debug.Log("[MEGATRONUS] Ground ready + actors snapped to the real UM campus.");
         }
 
         /// <summary>Cesium tile physics meshes only (not gameplay colliders parented under the georeference).</summary>
@@ -151,18 +160,18 @@ namespace Cypher.Systems
                 var pos = cc.transform.position;
                 if (pos.y > -fallRecoveryDepth) continue;
 
-                float y = 1f;
-                var hits = Physics.RaycastAll(new Vector3(pos.x, 400f, pos.z), Vector3.down, 800f,
-                    Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore);
-                float ground = float.PositiveInfinity;
-                foreach (var hit in hits)
-                    if (IsTileSurface(hit.collider) && hit.point.y < ground) ground = hit.point.y;
-                if (!float.IsPositiveInfinity(ground)) y = ground + 0.1f;
-                cc.enabled = false;
-                cc.transform.position = new Vector3(pos.x, y, pos.z);
-                cc.enabled = true;
-                Debug.LogWarning($"[MEGATRONUS] {cc.name} fell through the tiles - recovered to y={y:F1}.");
+                float y = RealGround.TrySample(pos, top: false, out float ground) ? ground + 0.1f : 1f;
+                Place(cc, y);
+                Debug.LogWarning($"[MEGATRONUS] {cc.name} fell through the ground - recovered to y={y:F1}.");
             }
+        }
+
+        static void Place(CharacterController cc, float y)
+        {
+            var p = cc.transform.position;
+            cc.enabled = false;
+            cc.transform.position = new Vector3(p.x, y, p.z);
+            cc.enabled = true;
         }
     }
 }

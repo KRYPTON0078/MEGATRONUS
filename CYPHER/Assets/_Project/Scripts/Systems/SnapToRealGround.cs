@@ -57,26 +57,9 @@ namespace Cypher.Systems
 
         bool TrySnap()
         {
-            if (CesiumGroundCalibrator.TilesRoot == null) return false;
-
             var p = transform.position;
-            var hits = Physics.RaycastAll(new Vector3(p.x, 600f, p.z), Vector3.down, 1400f,
-                Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore);
-
-            bool found = false;
-            float best = surface == Surface.Ground ? float.PositiveInfinity : float.NegativeInfinity;
-            foreach (var h in hits)
-            {
-                if (!CesiumGroundCalibrator.IsTileSurface(h.collider)) continue;
-                if (surface == Surface.Ground ? h.point.y < best : h.point.y > best)
-                {
-                    best = h.point.y;
-                    found = true;
-                }
-            }
-
-            if (!found) return false;
-            transform.position = new Vector3(p.x, best + heightOffset, p.z);
+            if (!RealGround.TrySample(p, surface == Surface.Top, out float y)) return false;
+            transform.position = new Vector3(p.x, y + heightOffset, p.z);
             return true;
         }
     }
