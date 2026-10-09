@@ -42,8 +42,9 @@ namespace Cypher.Systems
 
             if (wantReal)
             {
+                // Procedural layers stay visible until the tiles are calibrated under the
+                // player (OnRealGroundReady), so nobody spawns into an empty world.
                 ApplyCredentialsAndActivate(cfg);
-                HideProceduralLayers();
             }
             else if (cesiumRoot != null)
             {
@@ -74,12 +75,16 @@ namespace Cypher.Systems
 
                 tileset.createPhysicsMeshes = true;
                 tileset.showCreditsOnScreen = true;
-                tileset.maximumScreenSpaceError = nightGrading ? 14f : 10f;
-                tileset.maximumCachedBytes = 1536L * 1024L * 1024L;
+                tileset.maximumScreenSpaceError = nightGrading ? 8f : 6f;
+                tileset.maximumCachedBytes = 4096L * 1024L * 1024L;
+                tileset.maximumSimultaneousTileLoads = 32;
                 tileset.enableFogCulling = false;
+                // Keep physics ground behind the camera too, so NPCs and markers there never lose their floor.
+                tileset.enableFrustumCulling = false;
                 tileset.preloadAncestors = true;
                 tileset.preloadSiblings = true;
                 tileset.forbidHoles = true;
+                tileset.gameObject.SetActive(true);
             }
 
             string mode = cfg.HasGoogleKey ? "Google Map Tiles URL" : "Cesium ion 2275207";
@@ -124,14 +129,37 @@ namespace Cypher.Systems
         }
 
         Collider safetyGround;
+        bool groundReady;
+        float realStartTime;
+
+        [Tooltip("Seconds to wait for the tiles to calibrate before warning that streaming is stuck.")]
+        public float streamTimeout = 45f;
+
+        void Start()
+        {
+            realStartTime = Time.unscaledTime;
+        }
+
+        void Update()
+        {
+            if (!RealCampusActive || groundReady || streamTimeout <= 0f) return;
+            if (Time.unscaledTime - realStartTime < streamTimeout) return;
+            streamTimeout = 0f;
+            Debug.LogWarning("[MEGATRONUS] Google 3D Tiles did not calibrate in time - keeping the procedural campus visible.");
+        }
 
         public void OnRealGroundReady()
         {
+            groundReady = true;
+            HideProceduralLayers();
+            // Cesium rebuilds tile colliders as tiles refine; an invisible backstop just under
+            // the real ground stops characters dropping through during those swaps.
             if (safetyGround != null)
             {
-                safetyGround.enabled = false;
-                Debug.Log("[MEGATRONUS] Real campus terrain calibrated - walking on Google 3D Tiles now.");
+                safetyGround.enabled = true;
+                safetyGround.transform.position += Vector3.down * 0.4f;
             }
+            Debug.Log("[MEGATRONUS] Real campus terrain calibrated - walking on Google 3D Tiles now.");
         }
     }
 }

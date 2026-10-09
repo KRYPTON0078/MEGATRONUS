@@ -12,21 +12,21 @@ namespace Cypher.EditorTools
     /// </summary>
     public static class UmResidentialCollegePlacer
     {
-        // Approximate WGS84 pins for the western RC cluster (OSM / campus map).
-        // Tuned so labels sit on real photogrammetry when Cesium tiles stream.
+        // Nearest walkable OSM street/footway point outside each college footprint
+        // (building ref in brackets), so the visit trigger is reachable on foot.
         public static readonly (string name, double lat, double lon)[] Colleges =
         {
-            ("Chao Kuang Piu College", 22.12455, 113.54355),
-            ("Cheng Yu Tung College", 22.12485, 113.54395),
-            ("Cheong Kun Lun College", 22.12515, 113.54370),
-            ("Choi Kai Yau College", 22.12440, 113.54425),
-            ("Henry Fok Pearl Jubilee College", 22.12545, 113.54410),
-            ("Lui Che Woo College", 22.12420, 113.54390),
-            ("Ma Man Kei and Lo Pak Sam College", 22.12570, 113.54385),
-            ("Moon Chun Memorial College", 22.12470, 113.54450),
-            ("Shiu Pong College", 22.12500, 113.54455),
-            ("Stanley Ho East Asia College", 22.12530, 113.54470),
-            ("Graduate House", 22.12610, 113.54420),
+            ("Chao Kuang Piu College", 22.12932, 113.54206),            // W21
+            ("Cheng Yu Tung College", 22.12860, 113.54159),             // W23
+            ("Cheong Kun Lun College", 22.12576, 113.54185),            // W34
+            ("Choi Kai Yau College", 22.13237, 113.54066),              // W12
+            ("Henry Fok Pearl Jubilee College", 22.13120, 113.54071),   // W14
+            ("Lui Che Woo College", 22.12933, 113.54083),               // W22
+            ("Ma Man Kei and Lo Pak Sam College", 22.12580, 113.54239), // W33
+            ("Moon Chun Memorial College", 22.13192, 113.54186),        // W11
+            ("Shiu Pong College", 22.12471, 113.54357),                 // S9
+            ("Stanley Ho East Asia College", 22.13085, 113.54178),      // W13
+            ("Graduate House", 22.12614, 113.54195),                    // W31
         };
 
         public static void PlaceAll()
@@ -37,7 +37,7 @@ namespace Cypher.EditorTools
             foreach (var (name, lat, lon) in Colleges)
             {
                 var go = CreateMarker(name, name == home);
-                CesiumWorldBuilder.AnchorAt(go, lat, lon, 2.0, keepAnchor: true);
+                CesiumWorldBuilder.AnchorAt(go, lat, lon, 0.05, keepAnchor: true);
                 count++;
             }
 

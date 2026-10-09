@@ -36,3 +36,7 @@ External/
 CYPHER/Assets/_Project/Resources/CesiumTokenConfig.asset
 CYPHER/Assets/_Project/Resources/CesiumTokenConfig.asset.meta
 *.env
+
+# MCP / editor screenshots
+CYPHER/Assets/Screenshots/
+CYPHER/Assets/Screenshots.meta

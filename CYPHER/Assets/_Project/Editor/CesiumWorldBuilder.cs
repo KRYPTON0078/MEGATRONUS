@@ -14,34 +14,43 @@ namespace Cypher.EditorTools
     /// </summary>
     public static class CesiumWorldBuilder
     {
-        // Exact UM Hengqin campus origin (central axis).
-        public const double UmLatitude = 22.12558;
-        public const double UmLongitude = 113.54624;
+        // UM Hengqin origin: on Central Avenue (OSM way 655222191) beside the E22 fountain,
+        // which is also the centroid of the campus boundary (OSM relation 20002113).
+        public const double UmLatitude = 22.12843;
+        public const double UmLongitude = 113.54375;
         public const double UmHeight = 20.0; // ellipsoid start; CesiumGroundCalibrator locks to y=0
 
         /// <summary>
-        /// Yaw (degrees) applied to the Cesium georeference so the campus central
-        /// axis faces the Hengqin bay / One Oasis waterfront. Cesium uses ESU
-        /// (+X east, +Y up, +Z south); ~90° swings the mall toward the bay.
+        /// Yaw (degrees) applied to the Cesium georeference. Cesium for Unity is EUN
+        /// (+X east, +Y up, +Z north) and Central Avenue runs due north-south, so 0
+        /// keeps the avenue on the Z axis with N6 straight ahead of the spawn.
         /// </summary>
-        public const float BayFacingYawDegrees = 90f;
+        public const float BayFacingYawDegrees = 0f;
 
-        // Landmark lat/lon (WGS84) — OSM / UM campus map cross-check.
-        // Library (E2) south of central axis; Admin (N6) north; FST (E11) east spine.
-        public const double LibraryLat = 22.12447;
-        public const double LibraryLon = 113.54582;
-        public const double AdminN6Lat = 22.12705;
-        public const double AdminN6Lon = 113.54655;
-        public const double FstE11Lat = 22.12515;
-        public const double FstE11Lon = 113.54855;
-        public const double PlazaLat = 22.12535;
-        public const double PlazaLon = 113.54615;
-        public const double SeloLat = 22.12390;
-        public const double SeloLon = 113.54624;
-        public const double SpawnDayLat = 22.12550;
-        public const double SpawnDayLon = 113.54620;
-        public const double SpawnNightLat = 22.12558;
-        public const double SpawnNightLon = 113.54624;
+        // Landmark lat/lon (WGS84) from OSM footprints and footways (Data/UM_OSM.json).
+        // Points sit on open walkways in front of each building, not on its roof.
+        public const double LibraryLat = 22.13004;     // E2, west door on Interdisciplinarity St
+        public const double LibraryLon = 113.54452;
+        public const double AdminN6Lat = 22.13320;     // N6, north end of Central Avenue
+        public const double AdminN6Lon = 113.54423;
+        public const double CaseFileLat = 22.13326;
+        public const double CaseFileLon = 113.54404;
+        public const double FstE11Lat = 22.13236;      // E11, east face on Central Avenue
+        public const double FstE11Lon = 113.54398;
+        public const double BossDoorLat = 22.13262;
+        public const double BossDoorLon = 113.54392;
+        public const double GruaLat = 22.13186;        // lawn south-east of E11
+        public const double GruaLon = 113.54412;
+        public const double PlazaLat = 22.12866;       // E22 fountain plaza
+        public const double PlazaLon = 113.54360;
+        public const double SeloLat = 22.13004;        // great lawn east of the Library
+        public const double SeloLon = 113.54585;
+        public const double ExtractRcLat = 22.12840;   // Alumni Avenue, Cheng Yu Tung College (W23)
+        public const double ExtractRcLon = 113.54262;
+        public const double SpawnDayLat = 22.12800;    // Central Avenue, facing north
+        public const double SpawnDayLon = 113.54375;
+        public const double SpawnNightLat = 22.12843;
+        public const double SpawnNightLon = 113.54377;
 
         public const long GoogleTilesIonAssetId = 2275207;
         public const string GoogleTilesUrlTemplate =
@@ -77,6 +86,11 @@ namespace Cypher.EditorTools
             tilesGo.transform.SetParent(root.transform, false);
             var tileset = tilesGo.AddComponent<Cesium3DTileset>();
             ConfigureTileset(tileset, cfg, night);
+            // Scenes are committed: credentials are injected at runtime by CampusWorldSwitch,
+            // which also activates the tileset once the token is in place.
+            tileset.ionAccessToken = "";
+            tileset.url = "";
+            tilesGo.SetActive(false);
 
             // RC labels globe-anchored to the georeference (see AnchorAt).
             UmResidentialCollegePlacer.PlaceAll();
@@ -118,11 +132,12 @@ namespace Cypher.EditorTools
 
             tileset.createPhysicsMeshes = true;
             // Lower SSE = more detail across the whole Hengqin campus (not a tiny patch).
-            tileset.maximumScreenSpaceError = night ? 14f : 10f;
-            tileset.enableFrustumCulling = true;
+            tileset.maximumScreenSpaceError = night ? 8f : 6f;
+            tileset.enableFrustumCulling = false;
             tileset.enableFogCulling = false; // keep distant campus buildings loaded
             tileset.showCreditsOnScreen = true;
-            tileset.maximumCachedBytes = 1536L * 1024L * 1024L; // 1.5 GB
+            tileset.maximumCachedBytes = 4096L * 1024L * 1024L; // 4 GB
+            tileset.maximumSimultaneousTileLoads = 32;
             tileset.preloadAncestors = true;
             tileset.preloadSiblings = true;
             tileset.forbidHoles = true;
@@ -135,7 +150,8 @@ namespace Cypher.EditorTools
         /// Pass keepAnchor=false for moving CharacterControllers (place once, then free).
         /// </summary>
         public static void AnchorAt(GameObject go, double latitude, double longitude,
-            double heightMeters = 1.5, bool keepAnchor = true)
+            double heightMeters = 1.5, bool keepAnchor = true,
+            SnapToRealGround.Surface surface = SnapToRealGround.Surface.Ground)
         {
             if (go == null) return;
 #if CESIUM_UNITY
@@ -152,7 +168,15 @@ namespace Cypher.EditorTools
             anchor.longitudeLatitudeHeight = new double3(longitude, latitude, heightMeters);
 
             if (!keepAnchor)
+            {
                 Object.DestroyImmediate(anchor);
+                return;
+            }
+
+            // Ellipsoid height is only a first guess; the real tile surface decides at runtime.
+            var snap = go.GetComponent<SnapToRealGround>() ?? go.AddComponent<SnapToRealGround>();
+            snap.surface = surface;
+            snap.heightOffset = (float)heightMeters;
 #endif
         }
 
@@ -173,6 +197,10 @@ namespace Cypher.EditorTools
                 case UmLandmark.FstE11: lat = FstE11Lat; lon = FstE11Lon; break;
                 case UmLandmark.Plaza: lat = PlazaLat; lon = PlazaLon; break;
                 case UmLandmark.Selo: lat = SeloLat; lon = SeloLon; break;
+                case UmLandmark.CaseFileN6: lat = CaseFileLat; lon = CaseFileLon; break;
+                case UmLandmark.BossDoorE11: lat = BossDoorLat; lon = BossDoorLon; break;
+                case UmLandmark.GruaE11: lat = GruaLat; lon = GruaLon; break;
+                case UmLandmark.ExtractRc: lat = ExtractRcLat; lon = ExtractRcLon; break;
                 case UmLandmark.SpawnDay: lat = SpawnDayLat; lon = SpawnDayLon; break;
                 case UmLandmark.SpawnNight: lat = SpawnNightLat; lon = SpawnNightLon; break;
                 default: lat = UmLatitude; lon = UmLongitude; break;
@@ -188,6 +216,10 @@ namespace Cypher.EditorTools
         FstE11,
         Plaza,
         Selo,
+        CaseFileN6,
+        BossDoorE11,
+        GruaE11,
+        ExtractRc,
         SpawnDay,
         SpawnNight,
     }

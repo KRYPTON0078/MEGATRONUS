@@ -270,6 +270,8 @@ namespace Cypher.EditorTools
             if (cam == null)
                 return;
             cam.allowHDR = true;
+            cam.nearClipPlane = 0.1f;
+            cam.farClipPlane = 6000f; // whole Hengqin campus + bay from street level
             var data = cam.GetUniversalAdditionalCameraData();
             if (data != null)
             {
@@ -667,7 +669,7 @@ namespace Cypher.EditorTools
             curfew.SetClip(AssetDatabase.LoadAssetAtPath<AudioClip>(
                 "Assets/_Project/Audio/Narration/curfew_broadcast.wav"));
             var caseFile = CaseFilePickup.Spawn(new Vector3(17f, 0f, -22f));
-            TryAnchorLandmark(caseFile.gameObject, UmLandmark.AdminN6, 1.0);
+            TryAnchorLandmark(caseFile.gameObject, UmLandmark.CaseFileN6, 1.0);
 
             SpawnKrypton(new Vector3(0f, 0.15f, -20f), UmLandmark.SpawnDay);
             ConfigureMainCamera();
@@ -713,7 +715,7 @@ namespace Cypher.EditorTools
             grua.AddComponent<BoxCollider>();
             grua.AddComponent<GruaFera>();
             grua.GetComponent<Renderer>().sharedMaterial = CreateLit(new Color(0.8f, 0.2f, 0.1f), true, new Color(1f, 0.25f, 0.05f) * 2f, 0.5f);
-            TryAnchorLandmark(grua, UmLandmark.FstE11, 4.0);
+            TryAnchorLandmark(grua, UmLandmark.GruaE11, 4.0);
 
             var extract = GameObject.CreatePrimitive(PrimitiveType.Cube);
             extract.name = "ExtractZone_RC";
@@ -724,7 +726,7 @@ namespace Cypher.EditorTools
             extCol.isTrigger = true;
             extract.AddComponent<ExtractZone>();
             extract.GetComponent<Renderer>().sharedMaterial = CreateLit(new Color(0.1f, 1f, 0.5f), true, new Color(0.2f, 1f, 0.5f) * 2f, 0.7f);
-            TryAnchorLandmark(extract, UmLandmark.AdminN6, 0.5);
+            TryAnchorLandmark(extract, UmLandmark.ExtractRc, 0.5);
 
             var bossDoor = GameObject.CreatePrimitive(PrimitiveType.Cube);
             bossDoor.name = "BossEntrance_BERMA";
@@ -735,7 +737,7 @@ namespace Cypher.EditorTools
             doorCol.isTrigger = true;
             bossDoor.AddComponent<BossEntrance>();
             bossDoor.GetComponent<Renderer>().sharedMaterial = CreateLit(new Color(1f, 0.35f, 0.1f), true, new Color(1f, 0.3f, 0f) * 3f, 0.8f);
-            TryAnchorLandmark(bossDoor, UmLandmark.FstE11, 1.5);
+            TryAnchorLandmark(bossDoor, UmLandmark.BossDoorE11, 1.5);
 
             var plaza = new GameObject("NeonPlazaMarker");
             plaza.transform.position = new Vector3(0f, 0.1f, 20f);

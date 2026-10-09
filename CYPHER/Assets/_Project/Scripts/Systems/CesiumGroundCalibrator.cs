@@ -19,14 +19,32 @@ namespace Cypher.Systems
         bool locked;
         CampusWorldSwitch worldSwitch;
 
+        public static bool GroundLocked { get; private set; }
+        public static Transform TilesRoot { get; private set; }
+
+        void Awake()
+        {
+            GroundLocked = false;
+            TilesRoot = transform;
+        }
+
         void Start()
         {
             worldSwitch = FindFirstObjectByType<CampusWorldSwitch>();
         }
 
+        [Tooltip("Characters this far below calibrated ground are put back on the nearest real surface.")]
+        public float fallRecoveryDepth = 30f;
+        float recoveryTimer;
+
         void Update()
         {
-            if (locked || !CampusWorldSwitch.RealCampusActive) return;
+            if (locked)
+            {
+                RecoverFallenActors();
+                return;
+            }
+            if (!CampusWorldSwitch.RealCampusActive) return;
 
             timer += Time.unscaledDeltaTime;
             if (timer < interval) return;
@@ -48,6 +66,7 @@ namespace Cypher.Systems
             if (successfulPasses >= passesToLock)
             {
                 locked = true;
+                GroundLocked = true;
                 SnapActorsToGround();
                 if (worldSwitch != null) worldSwitch.OnRealGroundReady();
             }
@@ -78,7 +97,7 @@ namespace Cypher.Systems
                 var hits = Physics.RaycastAll(o, Vector3.down, 800f);
                 foreach (var hit in hits)
                 {
-                    if (!hit.collider.transform.IsChildOf(transform)) continue;
+                    if (!IsTileSurface(hit.collider)) continue;
                     if (hit.point.y < lowest)
                     {
                         lowest = hit.point.y;
@@ -97,20 +116,53 @@ namespace Cypher.Systems
             foreach (var cc in FindObjectsByType<CharacterController>(FindObjectsSortMode.None))
             {
                 var pos = cc.transform.position;
-                if (Physics.Raycast(pos + Vector3.up * 50f, Vector3.down, out var hit, 120f))
+                var hits = Physics.RaycastAll(new Vector3(pos.x, 400f, pos.z), Vector3.down, 800f,
+                    Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore);
+                float ground = float.PositiveInfinity;
+                foreach (var hit in hits)
                 {
-                    if (!hit.collider.transform.IsChildOf(transform) &&
-                        hit.collider.gameObject.name != "CampusGround")
-                        continue;
-
-                    float feet = hit.point.y + 0.05f;
-                    cc.enabled = false;
-                    cc.transform.position = new Vector3(pos.x, feet, pos.z);
-                    cc.enabled = true;
+                    if (IsTileSurface(hit.collider) && hit.point.y < ground)
+                        ground = hit.point.y;
                 }
+                if (float.IsPositiveInfinity(ground)) continue;
+
+                cc.enabled = false;
+                cc.transform.position = new Vector3(pos.x, ground + 0.05f, pos.z);
+                cc.enabled = true;
             }
 
             Debug.Log("[MEGATRONUS] Ground calibrated + actors snapped to real UM terrain.");
+        }
+
+        /// <summary>Cesium tile physics meshes only (not gameplay colliders parented under the georeference).</summary>
+        public static bool IsTileSurface(Collider c)
+        {
+            return c is MeshCollider && TilesRoot != null && c.transform.IsChildOf(TilesRoot);
+        }
+
+        void RecoverFallenActors()
+        {
+            recoveryTimer += Time.unscaledDeltaTime;
+            if (recoveryTimer < 0.5f) return;
+            recoveryTimer = 0f;
+
+            foreach (var cc in FindObjectsByType<CharacterController>(FindObjectsSortMode.None))
+            {
+                var pos = cc.transform.position;
+                if (pos.y > -fallRecoveryDepth) continue;
+
+                float y = 1f;
+                var hits = Physics.RaycastAll(new Vector3(pos.x, 400f, pos.z), Vector3.down, 800f,
+                    Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore);
+                float ground = float.PositiveInfinity;
+                foreach (var hit in hits)
+                    if (IsTileSurface(hit.collider) && hit.point.y < ground) ground = hit.point.y;
+                if (!float.IsPositiveInfinity(ground)) y = ground + 0.1f;
+                cc.enabled = false;
+                cc.transform.position = new Vector3(pos.x, y, pos.z);
+                cc.enabled = true;
+                Debug.LogWarning($"[MEGATRONUS] {cc.name} fell through the tiles - recovered to y={y:F1}.");
+            }
         }
     }
 }

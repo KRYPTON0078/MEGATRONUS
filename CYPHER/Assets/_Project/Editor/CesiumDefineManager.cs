@@ -26,9 +26,10 @@ namespace Cypher.EditorTools
 
         public static bool CesiumPresent()
         {
-            // Cesium for Unity runtime assembly + a core type.
-            var type = Type.GetType("CesiumForUnity.Cesium3DTileset, CesiumForUnity.Runtime");
-            return type != null;
+            // The runtime assembly name has changed across Cesium releases ("CesiumForUnity" in 1.25),
+            // so look the core type up in every loaded assembly.
+            return AppDomain.CurrentDomain.GetAssemblies()
+                .Any(a => a.GetType("CesiumForUnity.Cesium3DTileset", false) != null);
         }
 
         public static void Sync()
