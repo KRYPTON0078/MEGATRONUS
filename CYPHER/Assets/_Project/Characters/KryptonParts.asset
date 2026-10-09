@@ -1,187 +1,6 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
---- !u!114 &-7156298349776879000
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 491269626b751804782d101708c62f39, type: 3}
-  m_Name: Trim_Goggles
-  m_EditorClassIdentifier: 
-  slotId: Trim_Goggles
-  kind: 2
-  meshPrefab: {fileID: 0}
-  socketBone: 
-  localPosition: {x: 0, y: 0, z: 0}
-  localEuler: {x: 0, y: 0, z: 0}
-  localScale: {x: 1, y: 1, z: 1}
-  rootFallbackPosition: {x: 0, y: 0, z: 0}
-  rootFallbackEuler: {x: 0, y: 0, z: 0}
-  rendererNameContains: goggle
-  applyRecipe: 1
-  baseTint: {r: 0.05, g: 0.08, b: 0.1, a: 1}
-  smoothness: 0.7
-  metallic: 0.8
-  emissiveColor: {r: 0.25, g: 0.95, b: 1, a: 1}
-  emissiveIntensity: 1.6
-  pulseWithPowerStates: 1
-  preload: 1
-  trimShadowsAtDistance: 0
-  memoryHintKB: 0
---- !u!114 &-4220506051980041545
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 491269626b751804782d101708c62f39, type: 3}
-  m_Name: BodyIdentity
-  m_EditorClassIdentifier: 
-  slotId: BodyIdentity
-  kind: 2
-  meshPrefab: {fileID: 0}
-  socketBone: 
-  localPosition: {x: 0, y: 0, z: 0}
-  localEuler: {x: 0, y: 0, z: 0}
-  localScale: {x: 1, y: 1, z: 1}
-  rootFallbackPosition: {x: 0, y: 0, z: 0}
-  rootFallbackEuler: {x: 0, y: 0, z: 0}
-  rendererNameContains: ___never_match___
-  applyRecipe: 1
-  baseTint: {r: 1, g: 1, b: 1, a: 1}
-  smoothness: 0.4
-  metallic: 0.1
-  emissiveColor: {r: 0, g: 0, b: 0, a: 1}
-  emissiveIntensity: 0
-  pulseWithPowerStates: 0
-  preload: 1
-  trimShadowsAtDistance: 0
-  memoryHintKB: 0
---- !u!114 &-2130617247137913576
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 491269626b751804782d101708c62f39, type: 3}
-  m_Name: Trim_Backpack
-  m_EditorClassIdentifier: 
-  slotId: Trim_Backpack
-  kind: 2
-  meshPrefab: {fileID: 0}
-  socketBone: 
-  localPosition: {x: 0, y: 0, z: 0}
-  localEuler: {x: 0, y: 0, z: 0}
-  localScale: {x: 1, y: 1, z: 1}
-  rootFallbackPosition: {x: 0, y: 0, z: 0}
-  rootFallbackEuler: {x: 0, y: 0, z: 0}
-  rendererNameContains: backpack
-  applyRecipe: 1
-  baseTint: {r: 0.2, g: 0.22, b: 0.16, a: 1}
-  smoothness: 0.7
-  metallic: 0.8
-  emissiveColor: {r: 0.25, g: 0.95, b: 1, a: 1}
-  emissiveIntensity: 0.4
-  pulseWithPowerStates: 0
-  preload: 1
-  trimShadowsAtDistance: 0
-  memoryHintKB: 0
---- !u!114 &11400000
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c52b090df8e0f41488bc12ed72fda64a, type: 3}
-  m_Name: KryptonParts
-  m_EditorClassIdentifier: 
-  characterName: Krypton
-  parts:
-  - {fileID: 5455116558713255447}
-  - {fileID: -4220506051980041545}
-  - {fileID: 1166242375181811115}
-  - {fileID: 5762918629564553719}
-  - {fileID: 1417783503485569332}
-  - {fileID: -7156298349776879000}
-  - {fileID: -2130617247137913576}
---- !u!114 &1166242375181811115
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 491269626b751804782d101708c62f39, type: 3}
-  m_Name: Trim_Vest
-  m_EditorClassIdentifier: 
-  slotId: Trim_Vest
-  kind: 2
-  meshPrefab: {fileID: 0}
-  socketBone: 
-  localPosition: {x: 0, y: 0, z: 0}
-  localEuler: {x: 0, y: 0, z: 0}
-  localScale: {x: 1, y: 1, z: 1}
-  rootFallbackPosition: {x: 0, y: 0, z: 0}
-  rootFallbackEuler: {x: 0, y: 0, z: 0}
-  rendererNameContains: vest
-  applyRecipe: 1
-  baseTint: {r: 0.18, g: 0.2, b: 0.16, a: 1}
-  smoothness: 0.7
-  metallic: 0.8
-  emissiveColor: {r: 0.25, g: 0.95, b: 1, a: 1}
-  emissiveIntensity: 1.6
-  pulseWithPowerStates: 1
-  preload: 1
-  trimShadowsAtDistance: 0
-  memoryHintKB: 0
---- !u!114 &1417783503485569332
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 491269626b751804782d101708c62f39, type: 3}
-  m_Name: Trim_Shoulders
-  m_EditorClassIdentifier: 
-  slotId: Trim_Shoulders
-  kind: 2
-  meshPrefab: {fileID: 0}
-  socketBone: 
-  localPosition: {x: 0, y: 0, z: 0}
-  localEuler: {x: 0, y: 0, z: 0}
-  localScale: {x: 1, y: 1, z: 1}
-  rootFallbackPosition: {x: 0, y: 0, z: 0}
-  rootFallbackEuler: {x: 0, y: 0, z: 0}
-  rendererNameContains: shoulder
-  applyRecipe: 1
-  baseTint: {r: 0.12, g: 0.13, b: 0.14, a: 1}
-  smoothness: 0.7
-  metallic: 0.8
-  emissiveColor: {r: 0.25, g: 0.95, b: 1, a: 1}
-  emissiveIntensity: 1.6
-  pulseWithPowerStates: 1
-  preload: 1
-  trimShadowsAtDistance: 0
-  memoryHintKB: 0
---- !u!114 &5455116558713255447
+--- !u!114 &-9211612927887033948
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -213,7 +32,39 @@ MonoBehaviour:
   preload: 1
   trimShadowsAtDistance: 1
   memoryHintKB: 128
---- !u!114 &5762918629564553719
+--- !u!114 &-4388229800466979037
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 491269626b751804782d101708c62f39, type: 3}
+  m_Name: Trim_Vest
+  m_EditorClassIdentifier: 
+  slotId: Trim_Vest
+  kind: 2
+  meshPrefab: {fileID: 0}
+  socketBone: 
+  localPosition: {x: 0, y: 0, z: 0}
+  localEuler: {x: 0, y: 0, z: 0}
+  localScale: {x: 1, y: 1, z: 1}
+  rootFallbackPosition: {x: 0, y: 0, z: 0}
+  rootFallbackEuler: {x: 0, y: 0, z: 0}
+  rendererNameContains: vest
+  applyRecipe: 1
+  baseTint: {r: 0.18, g: 0.2, b: 0.16, a: 1}
+  smoothness: 0.7
+  metallic: 0.8
+  emissiveColor: {r: 0.25, g: 0.95, b: 1, a: 1}
+  emissiveIntensity: 1.6
+  pulseWithPowerStates: 1
+  preload: 1
+  trimShadowsAtDistance: 0
+  memoryHintKB: 0
+--- !u!114 &-2292355612222932729
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -242,6 +93,155 @@ MonoBehaviour:
   emissiveColor: {r: 0.25, g: 0.95, b: 1, a: 1}
   emissiveIntensity: 1.6
   pulseWithPowerStates: 1
+  preload: 1
+  trimShadowsAtDistance: 0
+  memoryHintKB: 0
+--- !u!114 &-883682566830350855
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 491269626b751804782d101708c62f39, type: 3}
+  m_Name: Trim_Goggles
+  m_EditorClassIdentifier: 
+  slotId: Trim_Goggles
+  kind: 2
+  meshPrefab: {fileID: 0}
+  socketBone: 
+  localPosition: {x: 0, y: 0, z: 0}
+  localEuler: {x: 0, y: 0, z: 0}
+  localScale: {x: 1, y: 1, z: 1}
+  rootFallbackPosition: {x: 0, y: 0, z: 0}
+  rootFallbackEuler: {x: 0, y: 0, z: 0}
+  rendererNameContains: goggle
+  applyRecipe: 1
+  baseTint: {r: 0.05, g: 0.08, b: 0.1, a: 1}
+  smoothness: 0.7
+  metallic: 0.8
+  emissiveColor: {r: 0.25, g: 0.95, b: 1, a: 1}
+  emissiveIntensity: 1.6
+  pulseWithPowerStates: 1
+  preload: 1
+  trimShadowsAtDistance: 0
+  memoryHintKB: 0
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c52b090df8e0f41488bc12ed72fda64a, type: 3}
+  m_Name: KryptonParts
+  m_EditorClassIdentifier: 
+  characterName: Krypton
+  parts:
+  - {fileID: -9211612927887033948}
+  - {fileID: 2060611755854947535}
+  - {fileID: -4388229800466979037}
+  - {fileID: -2292355612222932729}
+  - {fileID: 2082024571727392952}
+  - {fileID: -883682566830350855}
+  - {fileID: 5319960995779731616}
+--- !u!114 &2060611755854947535
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 491269626b751804782d101708c62f39, type: 3}
+  m_Name: BodyIdentity
+  m_EditorClassIdentifier: 
+  slotId: BodyIdentity
+  kind: 2
+  meshPrefab: {fileID: 0}
+  socketBone: 
+  localPosition: {x: 0, y: 0, z: 0}
+  localEuler: {x: 0, y: 0, z: 0}
+  localScale: {x: 1, y: 1, z: 1}
+  rootFallbackPosition: {x: 0, y: 0, z: 0}
+  rootFallbackEuler: {x: 0, y: 0, z: 0}
+  rendererNameContains: ___never_match___
+  applyRecipe: 1
+  baseTint: {r: 1, g: 1, b: 1, a: 1}
+  smoothness: 0.4
+  metallic: 0.1
+  emissiveColor: {r: 0, g: 0, b: 0, a: 1}
+  emissiveIntensity: 0
+  pulseWithPowerStates: 0
+  preload: 1
+  trimShadowsAtDistance: 0
+  memoryHintKB: 0
+--- !u!114 &2082024571727392952
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 491269626b751804782d101708c62f39, type: 3}
+  m_Name: Trim_Shoulders
+  m_EditorClassIdentifier: 
+  slotId: Trim_Shoulders
+  kind: 2
+  meshPrefab: {fileID: 0}
+  socketBone: 
+  localPosition: {x: 0, y: 0, z: 0}
+  localEuler: {x: 0, y: 0, z: 0}
+  localScale: {x: 1, y: 1, z: 1}
+  rootFallbackPosition: {x: 0, y: 0, z: 0}
+  rootFallbackEuler: {x: 0, y: 0, z: 0}
+  rendererNameContains: shoulder
+  applyRecipe: 1
+  baseTint: {r: 0.12, g: 0.13, b: 0.14, a: 1}
+  smoothness: 0.7
+  metallic: 0.8
+  emissiveColor: {r: 0.25, g: 0.95, b: 1, a: 1}
+  emissiveIntensity: 1.6
+  pulseWithPowerStates: 1
+  preload: 1
+  trimShadowsAtDistance: 0
+  memoryHintKB: 0
+--- !u!114 &5319960995779731616
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 491269626b751804782d101708c62f39, type: 3}
+  m_Name: Trim_Backpack
+  m_EditorClassIdentifier: 
+  slotId: Trim_Backpack
+  kind: 2
+  meshPrefab: {fileID: 0}
+  socketBone: 
+  localPosition: {x: 0, y: 0, z: 0}
+  localEuler: {x: 0, y: 0, z: 0}
+  localScale: {x: 1, y: 1, z: 1}
+  rootFallbackPosition: {x: 0, y: 0, z: 0}
+  rootFallbackEuler: {x: 0, y: 0, z: 0}
+  rendererNameContains: backpack
+  applyRecipe: 1
+  baseTint: {r: 0.2, g: 0.22, b: 0.16, a: 1}
+  smoothness: 0.7
+  metallic: 0.8
+  emissiveColor: {r: 0.25, g: 0.95, b: 1, a: 1}
+  emissiveIntensity: 0.4
+  pulseWithPowerStates: 0
   preload: 1
   trimShadowsAtDistance: 0
   memoryHintKB: 0

@@ -1,0 +1,17 @@
+[
+ {
+  "name": "island_tree_01",
+  "alphaClip": false,
+  "transparent": false
+ },
+ {
+  "name": "island_tree_01_leaves",
+  "alphaClip": true,
+  "transparent": false
+ },
+ {
+  "name": "island_tree_01_branches",
+  "alphaClip": false,
+  "transparent": false
+ }
+]

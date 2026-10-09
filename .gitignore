@@ -40,3 +40,5 @@ CYPHER/Assets/_Project/Resources/CesiumTokenConfig.asset.meta
 # MCP / editor screenshots
 CYPHER/Assets/Screenshots/
 CYPHER/Assets/Screenshots.meta
+
+tools/_cache/

@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using Cypher.Systems;
 using UnityEditor;
 using UnityEngine;
@@ -185,6 +186,8 @@ namespace Cypher.EditorTools
                 }
                 GameObjectUtility.SetStaticEditorFlags(go, StaticEditorFlags.BatchingStatic | StaticEditorFlags.ContributeGI);
             }
+
+            Dress(Child(root, "Dressing"), data, boundary);
 
             // Invisible floor beyond the campus so nobody falls off the edge of the world.
             var floor = Child(root, "WorldFloor");
@@ -454,6 +457,306 @@ namespace Cypher.EditorTools
             foreach (var p in pts)
                 if (PolygonTriangulator.Contains(boundary, p)) kept.Add(p);
             return kept;
+        }
+        #endregion
+
+        #region Dressing
+        /// <summary>Spatial lookups so props never land on roads, inside buildings, in water or on each other.</summary>
+        class Blocker
+        {
+            const float Cell = 20f;
+            readonly List<List<Vector2>> foot = new List<List<Vector2>>();
+            readonly List<Rect> footBox = new List<Rect>();
+            readonly List<List<Vector2>> water = new List<List<Vector2>>();
+            readonly List<float> halfWidths = new List<float>();
+            readonly Dictionary<Vector2Int, List<int>> segIdx = new Dictionary<Vector2Int, List<int>>();
+            readonly List<Vector4> allSegs = new List<Vector4>();
+            readonly Dictionary<Vector2Int, List<Vector3>> placed = new Dictionary<Vector2Int, List<Vector3>>();
+
+            static Vector2Int Key(Vector2 p) => new Vector2Int(Mathf.FloorToInt(p.x / Cell), Mathf.FloorToInt(p.y / Cell));
+
+            public void AddFootprint(List<Vector2> p)
+            {
+                foot.Add(p);
+                float x0 = float.MaxValue, y0 = float.MaxValue, x1 = float.MinValue, y1 = float.MinValue;
+                foreach (var q in p) { x0 = Mathf.Min(x0, q.x); y0 = Mathf.Min(y0, q.y); x1 = Mathf.Max(x1, q.x); y1 = Mathf.Max(y1, q.y); }
+                footBox.Add(Rect.MinMaxRect(x0, y0, x1, y1));
+            }
+
+            public void AddWater(List<Vector2> p) => water.Add(p);
+
+            public void AddRoad(List<Vector2> pts, float halfWidth)
+            {
+                for (int i = 0; i + 1 < pts.Count; i++)
+                {
+                    int idx = allSegs.Count;
+                    allSegs.Add(new Vector4(pts[i].x, pts[i].y, pts[i + 1].x, pts[i + 1].y));
+                    halfWidths.Add(halfWidth);
+                    float pad = halfWidth + 6f;
+                    var lo = Key(Vector2.Min(pts[i], pts[i + 1]) - Vector2.one * pad);
+                    var hi = Key(Vector2.Max(pts[i], pts[i + 1]) + Vector2.one * pad);
+                    for (int x = lo.x; x <= hi.x; x++)
+                    for (int y = lo.y; y <= hi.y; y++)
+                    {
+                        var k = new Vector2Int(x, y);
+                        if (!segIdx.TryGetValue(k, out var l)) segIdx[k] = l = new List<int>();
+                        l.Add(idx);
+                    }
+                }
+            }
+
+            public bool OnRoad(Vector2 p, float clearance)
+            {
+                if (!segIdx.TryGetValue(Key(p), out var l)) return false;
+                foreach (int i in l)
+                {
+                    var s = allSegs[i];
+                    if (DistToSeg(p, new Vector2(s.x, s.y), new Vector2(s.z, s.w)) < halfWidths[i] + clearance) return true;
+                }
+                return false;
+            }
+
+            public bool InBuilding(Vector2 p, float clearance)
+            {
+                for (int i = 0; i < foot.Count; i++)
+                {
+                    var r = footBox[i];
+                    if (p.x < r.xMin - clearance || p.x > r.xMax + clearance || p.y < r.yMin - clearance || p.y > r.yMax + clearance) continue;
+                    if (PolygonTriangulator.Contains(foot[i], p)) return true;
+                    var f = foot[i];
+                    for (int j = 0; j < f.Count; j++)
+                        if (DistToSeg(p, f[j], f[(j + 1) % f.Count]) < clearance) return true;
+                }
+                return false;
+            }
+
+            public bool InWater(Vector2 p)
+            {
+                foreach (var w in water) if (PolygonTriangulator.Contains(w, p)) return true;
+                return false;
+            }
+
+            /// <summary>Reserves a disc of radius r; false if it overlaps an earlier prop.</summary>
+            public bool Reserve(Vector2 p, float r)
+            {
+                var k = Key(p);
+                for (int x = -1; x <= 1; x++)
+                for (int y = -1; y <= 1; y++)
+                    if (placed.TryGetValue(new Vector2Int(k.x + x, k.y + y), out var l))
+                        foreach (var q in l)
+                            if ((new Vector2(q.x, q.y) - p).sqrMagnitude < (q.z + r) * (q.z + r)) return false;
+                if (!placed.TryGetValue(k, out var list)) placed[k] = list = new List<Vector3>();
+                list.Add(new Vector3(p.x, p.y, r));
+                return true;
+            }
+
+            static float DistToSeg(Vector2 p, Vector2 a, Vector2 b)
+            {
+                var ab = b - a;
+                float t = ab.sqrMagnitude > 1e-6f ? Mathf.Clamp01(Vector2.Dot(p - a, ab) / ab.sqrMagnitude) : 0f;
+                return Vector2.Distance(p, a + ab * t);
+            }
+        }
+
+        static void Dress(GameObject root, CampusData data, List<Vector2> boundary)
+        {
+            var prefabs = UmCampusProps.EnsurePrefabs();
+            if (prefabs.Count == 0)
+            {
+                Debug.LogWarning("[MEGATRONUS] No campus props found - run tools/build_props.py to add trees and street furniture.");
+                return;
+            }
+            var rng = new System.Random(20261008);
+            float Rand(float a, float b) => a + (float)rng.NextDouble() * (b - a);
+            string[] Avail(UmCampusProps.Kind k) => UmCampusProps.Of(k).Where(prefabs.ContainsKey).ToArray();
+            string Pick(string[] ids) => ids.Length == 0 ? null : ids[rng.Next(ids.Length)];
+            float Face(Vector2 v) => Mathf.Atan2(v.x, v.y) * Mathf.Rad2Deg;
+
+            var trees = Avail(UmCampusProps.Kind.Tree);
+            var canopy = trees.Where(t => t != "jacaranda_tree").ToArray();
+            var shrubs = Avail(UmCampusProps.Kind.Shrub);
+            var lamps = Avail(UmCampusProps.Kind.Lamp);
+            var benches = Avail(UmCampusProps.Kind.Bench);
+            var bins = Avail(UmCampusProps.Kind.Bin);
+            if (canopy.Length == 0) canopy = trees;
+
+            var blk = new Blocker();
+            foreach (var b in data.buildings) { var o = ToPts(b.outer); if (o.Count >= 3) blk.AddFootprint(o); }
+            foreach (var a in data.areas) if (a.kind == "water") blk.AddWater(ToPts(a.outer));
+            var roads = new List<(Road r, List<Vector2> pts)>();
+            foreach (var r in data.roads)
+            {
+                var pts = new List<Vector2>();
+                for (int i = 0; i + 1 < r.p.Length; i += 2) pts.Add(new Vector2(r.p[i], r.p[i + 1]));
+                if (boundary.Count >= 3) pts = ClipToBoundary(pts, boundary);
+                if (pts.Count < 2) continue;
+                blk.AddRoad(pts, r.width * 0.5f);
+                roads.Add((r, pts));
+            }
+
+            var groups = new Dictionary<string, Transform>();
+            var counts = new Dictionary<string, int>();
+            bool Inside(Vector2 p) => boundary.Count < 3 || PolygonTriangulator.Contains(boundary, p);
+
+            bool Place(string group, string id, Vector2 p, float yaw, float scale, float radius, Func<GameObject, bool> extra = null)
+            {
+                if (id == null || !Inside(p) || blk.InWater(p) || !blk.Reserve(p, radius)) return false;
+                if (!groups.TryGetValue(group, out var parent))
+                    groups[group] = parent = Child(root, group).transform;
+                var go = (GameObject)PrefabUtility.InstantiatePrefab(prefabs[id], parent);
+                go.transform.localPosition = new Vector3(p.x, 0f, p.y);
+                go.transform.localRotation = Quaternion.Euler(0f, yaw, 0f);
+                go.transform.localScale = Vector3.one * scale;
+                extra?.Invoke(go);
+                counts[group] = (counts.TryGetValue(group, out var c) ? c : 0) + 1;
+                return true;
+            }
+
+            bool Clear(Vector2 p, float roadClear, float buildingClear) =>
+                !blk.OnRoad(p, roadClear) && !blk.InBuilding(p, buildingClear);
+
+            // Central Avenue: double tree rows, lamps, benches and bins along the pedestrian spine.
+            foreach (var (r, pts) in roads)
+            {
+                if (r.name != "Central Avenue") continue;
+                float hw = r.width * 0.5f;
+                int n = 0;
+                foreach (var (p, dir) in Walk(pts, 12f, 6f))
+                {
+                    var side = new Vector2(-dir.y, dir.x);
+                    for (int s = -1; s <= 1; s += 2)
+                    {
+                        var tp = p + side * s * (hw + 2.2f);
+                        if (!blk.InBuilding(tp, 3f) && !blk.OnRoad(tp, 0.8f))
+                            Place("Trees_CentralAvenue", trees.Contains("jacaranda_tree") && n % 2 == 0 ? "jacaranda_tree" : Pick(canopy),
+                                tp, Rand(0f, 360f), Rand(0.95f, 1.1f), 2.5f);
+                        if (n % 2 == 0 && lamps.Length > 0)
+                            Place("Lamps", lamps[0], p + side * s * (hw - 0.6f), Face(-side * s), 1f, 0.4f,
+                                go => { go.GetComponent<UmStreetLamp>().featured = true; return true; });
+                        if (n % 3 == 1 && benches.Length > 0)
+                        {
+                            var bp = p + side * s * (hw - 1.4f);
+                            if (Place("Benches", benches[0], bp, Face(-side * s), 1f, 1.2f) && bins.Length > 0)
+                                Place("Bins", bins[0], bp + dir * 1.6f, Rand(0f, 360f), 1f, 0.4f);
+                        }
+                    }
+                    n++;
+                }
+            }
+
+            // Roads and footways: roadside trees and lamps.
+            foreach (var (r, pts) in roads)
+            {
+                if (r.name == "Central Avenue") continue;
+                bool foot = r.kind == "footway" || r.kind == "path" || r.kind == "steps" || r.kind == "cycleway" || r.kind == "pedestrian";
+                float hw = r.width * 0.5f;
+                int n = 0;
+                foreach (var (p, dir) in Walk(pts, foot ? 18f : 15f, Rand(2f, 9f)))
+                {
+                    var side = new Vector2(-dir.y, dir.x);
+                    for (int s = -1; s <= 1; s += 2)
+                    {
+                        if (foot && (n + (s > 0 ? 1 : 0)) % 2 == 0) continue;
+                        if (rng.NextDouble() < (foot ? 0.35 : 0.15)) continue;
+                        var tp = p + side * s * (hw + Rand(2.2f, 3.2f));
+                        if (Clear(tp, 1.6f, 3.5f))
+                            Place("Trees_Roadside", Pick(canopy), tp, Rand(0f, 360f), Rand(0.85f, 1.15f), 3f);
+                    }
+                    if (!foot && n % 2 == 0 && lamps.Length > 0)
+                    {
+                        int s = n % 4 == 0 ? 1 : -1;
+                        var lp = p + side * s * (hw + 0.7f);
+                        if (Clear(lp, 0.3f, 1f))
+                            Place("Lamps", lamps[0], lp, Face(-side * s), 1f, 0.4f);
+                    }
+                    n++;
+                }
+            }
+
+            // Woods, flowerbeds and lawns: natural clusters.
+            foreach (var a in data.areas)
+            {
+                var outer = ToPts(a.outer);
+                if (outer.Count < 3 || !Inside(Centroid(outer))) continue;
+                float density; string group; bool shrub = false;
+                switch (a.kind)
+                {
+                    case "wood": density = 1f / 90f; group = "Trees_Woods"; break;
+                    case "flowerbed": density = 1f / 6f; group = "Shrubs_Beds"; shrub = true; break;
+                    case "water": case "pitch": case "track": case "parking": continue;
+                    default: density = 1f / 700f; group = "Trees_Lawns"; break;
+                }
+                foreach (var p in Scatter(outer, density, rng))
+                {
+                    if (shrub)
+                    {
+                        if (shrubs.Length > 0 && Clear(p, 0.3f, 0.6f))
+                            Place(group, Pick(shrubs), p, Rand(0f, 360f), Rand(0.8f, 1.3f), 0.6f);
+                    }
+                    else if (Clear(p, 2f, 5f))
+                        Place(group, Pick(canopy), p, Rand(0f, 360f), Rand(0.8f, 1.25f), 3.5f);
+                }
+            }
+
+            // Open campus grass between everything else: sparse trees.
+            if (boundary.Count >= 3)
+                foreach (var p in Scatter(boundary, 1f / 2600f, rng))
+                    if (Clear(p, 3f, 7f))
+                        Place("Trees_Campus", Pick(canopy), p, Rand(0f, 360f), Rand(0.8f, 1.25f), 4f);
+
+            // Hedges along building walls.
+            if (shrubs.Length > 0)
+                foreach (var b in data.buildings)
+                {
+                    var o = ToPts(b.outer);
+                    if (o.Count < 3) continue;
+                    if (PolygonTriangulator.Area(o) < 0f) o.Reverse();
+                    o.Add(o[0]);
+                    foreach (var (p, dir) in Walk(o, 4.5f, 2f))
+                    {
+                        if (rng.NextDouble() < 0.5) continue;
+                        var outward = new Vector2(dir.y, -dir.x);
+                        var sp = p + outward * 1.3f;
+                        if (!blk.OnRoad(sp, 0.4f) && !blk.InBuilding(sp, 0.8f))
+                            Place("Shrubs_Hedges", Pick(shrubs), sp, Rand(0f, 360f), Rand(0.75f, 1.15f), 0.7f);
+                    }
+                }
+
+            Debug.Log("[MEGATRONUS] Campus dressing: " + string.Join(", ", counts.Select(kv => $"{kv.Key}={kv.Value}")));
+        }
+
+        /// <summary>Points every `step` metres along a polyline (with travel direction), starting at `start`.</summary>
+        static IEnumerable<(Vector2 p, Vector2 dir)> Walk(List<Vector2> pts, float step, float start)
+        {
+            float next = start, acc = 0f;
+            for (int i = 0; i + 1 < pts.Count; i++)
+            {
+                var a = pts[i]; var b = pts[i + 1];
+                float len = Vector2.Distance(a, b);
+                if (len < 1e-3f) continue;
+                var d = (b - a) / len;
+                while (next <= acc + len)
+                {
+                    yield return (a + d * (next - acc), d);
+                    next += step;
+                }
+                acc += len;
+            }
+        }
+
+        static IEnumerable<Vector2> Scatter(List<Vector2> poly, float density, System.Random rng)
+        {
+            float x0 = float.MaxValue, y0 = float.MaxValue, x1 = float.MinValue, y1 = float.MinValue;
+            foreach (var q in poly) { x0 = Mathf.Min(x0, q.x); y0 = Mathf.Min(y0, q.y); x1 = Mathf.Max(x1, q.x); y1 = Mathf.Max(y1, q.y); }
+            int n = Mathf.RoundToInt(Mathf.Abs(PolygonTriangulator.Area(poly)) * density);
+            int tries = n * 6;
+            for (int k = 0; k < tries && n > 0; k++)
+            {
+                var p = new Vector2(x0 + (float)rng.NextDouble() * (x1 - x0), y0 + (float)rng.NextDouble() * (y1 - y0));
+                if (!PolygonTriangulator.Contains(poly, p)) continue;
+                n--;
+                yield return p;
+            }
         }
         #endregion
 

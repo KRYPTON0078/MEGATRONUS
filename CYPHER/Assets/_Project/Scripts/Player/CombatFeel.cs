@@ -129,6 +129,8 @@ namespace Cypher.Player
             var go = new GameObject("SparkBurst");
             go.transform.position = pos;
             var ps = go.AddComponent<ParticleSystem>();
+            // New systems start playing immediately; duration can only be set while stopped.
+            ps.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
 
             var main = ps.main;
             main.startLifetime = new ParticleSystem.MinMaxCurve(0.15f, 0.4f);

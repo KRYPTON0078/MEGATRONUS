@@ -130,7 +130,7 @@ namespace Cypher.EditorTools
 
             // Skyboxes
             CreateSkybox("SkyDay", HdriRoot + "/day_sky.hdr", 1.0f, force);
-            CreateSkybox("SkyNight", HdriRoot + "/night_city.hdr", 0.9f, force);
+            CreateSkybox("SkyNight", HdriRoot + "/night_sky.hdr", 1.0f, force);
 
             AssetDatabase.SaveAssets();
         }
@@ -153,7 +153,7 @@ namespace Cypher.EditorTools
                 }
             }
 
-            foreach (var hdr in new[] { HdriRoot + "/day_sky.hdr", HdriRoot + "/night_city.hdr" })
+            foreach (var hdr in new[] { HdriRoot + "/day_sky.hdr", HdriRoot + "/night_sky.hdr" })
             {
                 var imp = AssetImporter.GetAtPath(hdr) as TextureImporter;
                 if (imp != null && imp.maxTextureSize < 4096)
@@ -367,7 +367,8 @@ namespace Cypher.EditorTools
         {
             var path = $"{MatRoot}/M_{key}.mat";
             var mat = AssetDatabase.LoadAssetAtPath<Material>(path);
-            if (mat != null && !force)
+            var hdr = AssetDatabase.LoadAssetAtPath<Texture2D>(hdrPath);
+            if (mat != null && !force && mat.GetTexture("_MainTex") == hdr)
             {
                 cache[key] = mat;
                 return;
@@ -387,7 +388,6 @@ namespace Cypher.EditorTools
                 mat.shader = shader;
             }
 
-            var hdr = AssetDatabase.LoadAssetAtPath<Texture2D>(hdrPath);
             if (hdr != null)
                 mat.SetTexture("_MainTex", hdr);
             mat.SetFloat("_Exposure", exposure);

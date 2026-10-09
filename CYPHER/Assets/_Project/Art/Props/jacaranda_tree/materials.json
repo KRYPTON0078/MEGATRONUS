@@ -1,0 +1,17 @@
+[
+ {
+  "name": "jacaranda_tree_branches",
+  "alphaClip": false,
+  "transparent": false
+ },
+ {
+  "name": "jacaranda_tree_trunk",
+  "alphaClip": false,
+  "transparent": false
+ },
+ {
+  "name": "jacaranda_tree_leaves",
+  "alphaClip": true,
+  "transparent": false
+ }
+]
