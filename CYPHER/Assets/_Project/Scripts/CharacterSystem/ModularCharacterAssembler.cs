@@ -185,7 +185,7 @@ namespace Cypher.CharacterSystem
         {
             if (def.meshPrefab == null) return null;
 
-            Transform socket = FindSocket(boneMap, def.socketBone);
+            Transform socket = FindSocket(boneMap, def.socketBone) ?? FindHumanSocket(root, def.socketBone);
             var instance = Object.Instantiate(def.meshPrefab);
             instance.name = "Part_" + def.slotId;
 
@@ -218,6 +218,17 @@ namespace Cypher.CharacterSystem
                 if (kv.Key.Contains(want))
                     return kv.Value;
             return null;
+        }
+
+        /// <summary>Socket names that are Humanoid bone names ("RightHand") resolve through the avatar,
+        /// so rigs with their own naming (Quaternius "Fist.R", MetaHuman "hand_r") still get the prop.</summary>
+        static Transform FindHumanSocket(GameObject root, string socketBone)
+        {
+            if (string.IsNullOrEmpty(socketBone) || !System.Enum.TryParse(socketBone, true, out HumanBodyBones bone)
+                || bone == HumanBodyBones.LastBone)
+                return null;
+            var anim = root.GetComponentInChildren<Animator>();
+            return anim != null && anim.isHuman ? anim.GetBoneTransform(bone) : null;
         }
 
         // ------------------------------------------------------ shader recipes

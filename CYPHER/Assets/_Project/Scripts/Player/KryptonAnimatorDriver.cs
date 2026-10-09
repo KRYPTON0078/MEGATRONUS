@@ -3,8 +3,9 @@ using UnityEngine;
 namespace Cypher.Player
 {
     /// <summary>
-    /// Drives the Mixamo / Humanoid Animator from cyberpunk locomotion + combat inputs.
-    /// Parameters: Speed (0-1), Jump (bool), Attack / AttackHeavy / Dodge / Die triggers.
+    /// Drives the Humanoid Animator from cyberpunk locomotion + combat inputs.
+    /// Parameters: Speed (m/s, matched to the clips' measured stride speeds), LocoRate (locomotion
+    /// play rate past the run clip), Jump (bool), Attack / AttackHeavy / Dodge / Hit / Die triggers.
     /// Safe no-op when no Animator is present (primitive fallback).
     /// </summary>
     [RequireComponent(typeof(CharacterController))]
@@ -14,45 +15,77 @@ namespace Cypher.Player
 
         CharacterController controller;
         KryptonController krypton;
+        KryptonLocomotionProfile profile;
         Animator anim;
         float smoothedSpeed;
 
         static readonly int SpeedHash = Animator.StringToHash("Speed");
+        static readonly int LocoRateHash = Animator.StringToHash("LocoRate");
         static readonly int JumpHash = Animator.StringToHash("Jump");
         static readonly int AttackHash = Animator.StringToHash("Attack");
         static readonly int AttackHeavyHash = Animator.StringToHash("AttackHeavy");
         static readonly int DodgeHash = Animator.StringToHash("Dodge");
+        static readonly int HitHash = Animator.StringToHash("Hit");
+        static readonly int DieHash = Animator.StringToHash("Die");
 
         void Awake()
         {
             controller = GetComponent<CharacterController>();
             krypton = GetComponent<KryptonController>();
+            profile = GetComponent<KryptonLocomotionProfile>();
             anim = GetComponentInChildren<Animator>();
+        }
+
+        bool Ready()
+        {
+            if (anim == null)
+                anim = GetComponentInChildren<Animator>();
+            return anim != null && anim.runtimeAnimatorController != null && anim.isActiveAndEnabled;
+        }
+
+        public void PlayHit()
+        {
+            if (Ready() && HasParam(HitHash)) anim.SetTrigger(HitHash);
+        }
+
+        public void PlayDeath()
+        {
+            if (Ready() && HasParam(DieHash)) anim.SetTrigger(DieHash);
         }
 
         void Update()
         {
-            if (anim == null)
-                anim = GetComponentInChildren<Animator>();
-            if (anim == null || anim.runtimeAnimatorController == null)
+            if (!Ready())
                 return;
 
-            float target = krypton != null ? krypton.NormalizedSpeed : 0f;
-            if (krypton == null)
+            float speed;
+            if (krypton != null)
+                speed = krypton.CurrentPlanarSpeed;
+            else
             {
                 var v = controller.velocity;
                 v.y = 0f;
-                target = Mathf.Clamp01(v.magnitude / 8.4f);
+                speed = v.magnitude;
             }
+            smoothedSpeed = Mathf.Lerp(smoothedSpeed, speed, 1f - Mathf.Exp(-damp * Time.deltaTime));
 
-            smoothedSpeed = Mathf.Lerp(smoothedSpeed, target, damp * Time.deltaTime);
-            anim.SetFloat(SpeedHash, smoothedSpeed);
-
-            // When only Walk exists, speed the clip up for sprint so it still reads as running.
-            float playRate = 1f;
-            if (krypton != null && krypton.IsSprinting) playRate = 1.55f;
-            else if (smoothedSpeed > 0.55f) playRate = 1.2f;
-            anim.speed = playRate;
+            if (profile != null)
+            {
+                // Within the clips' range the blend tree itself matches stride to ground speed;
+                // beyond the run clip (sprint) the cycle plays faster instead of the feet sliding.
+                anim.SetFloat(SpeedHash, smoothedSpeed);
+                float rate = smoothedSpeed > profile.runClipSpeed
+                    ? Mathf.Min(smoothedSpeed / profile.runClipSpeed, profile.maxOverspeedRate)
+                    : 1f;
+                if (HasParam(LocoRateHash)) anim.SetFloat(LocoRateHash, rate);
+                anim.speed = 1f;
+            }
+            else
+            {
+                // Legacy controller: Speed is normalised 0-1 and the whole Animator is sped up.
+                anim.SetFloat(SpeedHash, Mathf.Clamp01(smoothedSpeed / 8.4f));
+                anim.speed = krypton != null && krypton.IsSprinting ? 1.55f : smoothedSpeed > 4.6f ? 1.2f : 1f;
+            }
 
             if (HasParam(JumpHash))
                 anim.SetBool(JumpHash, krypton != null && krypton.IsJumping);
@@ -65,11 +98,19 @@ namespace Cypher.Player
                 anim.SetTrigger(DodgeHash);
         }
 
+        RuntimeAnimatorController paramsOf;
+        readonly System.Collections.Generic.HashSet<int> paramHashes = new System.Collections.Generic.HashSet<int>();
+
         bool HasParam(int hash)
         {
-            foreach (var p in anim.parameters)
-                if (p.nameHash == hash) return true;
-            return false;
+            if (paramsOf != anim.runtimeAnimatorController)
+            {
+                paramsOf = anim.runtimeAnimatorController;
+                paramHashes.Clear();
+                foreach (var p in anim.parameters)
+                    paramHashes.Add(p.nameHash);
+            }
+            return paramHashes.Contains(hash);
         }
     }
 }

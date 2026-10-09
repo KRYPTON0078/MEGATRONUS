@@ -5,6 +5,8 @@ using System.Linq;
 using UnityEditor;
 using UnityEditor.Animations;
 using UnityEngine;
+using UnityEngine.Animations;
+using UnityEngine.Playables;
 using Cypher.Player;
 using Cypher.UI;
 
@@ -37,7 +39,7 @@ namespace Cypher.EditorTools
             bool mixamo = prefab != null && prefab.GetComponentInChildren<Animator>() != null;
             MegatronusNotify.Done(
                 mixamo
-                    ? "Krypton rebuilt from Quaternius/Mixamo humanoid (Idle/Walk/Punch + Animator).\nWASD turns you; camera follows.\nRun Rebuild Playable Demo."
+                    ? "Krypton rebuilt from humanoid FBX (stride-matched locomotion, upper-body combat layer, foot IK, look-at, ragdoll).\nWASD turns you; camera follows.\nRun Rebuild Playable Demo."
                     : "No humanoid FBX in " + MixamoDir + "\nExpected Krypton_Body.fbx (Quaternius Soldier).\nBuilt primitive fallback.");
         }
 
@@ -237,8 +239,6 @@ namespace Cypher.EditorTools
             foreach (var p in fbxPaths.Where(p => p != charPath))
                 ConfigureHumanoid(p, metaHuman ? null : charAvatar, keepMaterials: false);
 
-            var controller = BuildAnimatorController(fbxPaths, charPath);
-
             var charAsset = AssetDatabase.LoadAssetAtPath<GameObject>(charPath);
             var root = new GameObject("Krypton");
             var model = (GameObject)Object.Instantiate(charAsset);
@@ -260,11 +260,25 @@ namespace Cypher.EditorTools
             if (anim == null)
                 anim = model.AddComponent<Animator>();
             anim.avatar = charAvatar;
-            anim.runtimeAnimatorController = controller;
             anim.applyRootMotion = false;
             anim.cullingMode = AnimatorCullingMode.AlwaysAnimate;
 
-            Debug.Log("[MEGATRONUS] Krypton built from Quaternius/Mixamo humanoid: " + Path.GetFileName(charPath));
+            var clips = new KryptonClipSet(fbxPaths, charPath);
+            var profile = root.AddComponent<KryptonLocomotionProfile>();
+            float walk = MeasureStrideSpeed(anim, clips.Walk);
+            float run = MeasureStrideSpeed(anim, clips.Run);
+            if (walk > 0.3f) profile.walkClipSpeed = Mathf.Clamp(walk, 0.7f, 2.2f);
+            if (run > 0.3f) profile.runClipSpeed = Mathf.Clamp(run, profile.walkClipSpeed + 1f, 6f);
+            else profile.runClipSpeed = Mathf.Max(profile.runClipSpeed, profile.walkClipSpeed * 2.4f);
+            SamplePose(anim, clips.Idle, 0f);
+
+            anim.runtimeAnimatorController = BuildAnimatorController(clips, profile);
+            if (anim.isHuman)
+                model.AddComponent<KryptonBodyIK>();
+
+            Debug.Log($"[MEGATRONUS] Krypton built from humanoid {Path.GetFileName(charPath)} " +
+                      $"(avatar valid={charAvatar.isValid}, clips: {clips.Describe()}, " +
+                      $"stride walk={profile.walkClipSpeed:F2} m/s run={profile.runClipSpeed:F2} m/s)");
             return root;
         }
 
@@ -335,16 +349,32 @@ namespace Cypher.EditorTools
                 dirty = true;
             }
 
-            // Loop locomotion clips by take/clip name (Quaternius multi-take FBX).
+            if (sourceAvatar == null && ApplyExplicitHumanMap(importer, fbxPath))
+            {
+                importer.SaveAndReimport();
+                dirty = false;
+            }
+
+            // Loop locomotion clips by take/clip name (Quaternius multi-take FBX). Root motion is baked
+            // into the pose: the CharacterController moves Krypton, so the body must stay on the root.
             var clips = importer.defaultClipAnimations;
             if (clips != null && clips.Length > 0)
             {
                 foreach (var c in clips)
                 {
-                    var cn = (c.name ?? "").ToLowerInvariant();
+                    int bar = c.name.LastIndexOf('|');
+                    if (bar >= 0) c.name = c.name.Substring(bar + 1);
+                    var cn = c.name.ToLowerInvariant();
                     bool shouldLoop = cn.Contains("idle") || cn.Contains("walk") || cn.Contains("run")
                                       || cn.Contains("sprint") || cn.Contains("jog") || cn.Contains("fast");
                     c.loopTime = shouldLoop;
+                    c.loopPose = shouldLoop;
+                    c.lockRootRotation = true;
+                    c.keepOriginalOrientation = true;
+                    c.lockRootHeightY = true;
+                    c.keepOriginalPositionY = true;
+                    c.lockRootPositionXZ = true;
+                    c.keepOriginalPositionXZ = true;
                 }
                 importer.clipAnimations = clips;
                 dirty = true;
@@ -370,32 +400,108 @@ namespace Cypher.EditorTools
             return AssetDatabase.LoadAllAssetsAtPath(fbxPath).OfType<Avatar>().FirstOrDefault();
         }
 
-        static AnimatorController BuildAnimatorController(List<string> fbxPaths, string charPath)
+        // Quaternius rigs (re-exported by tools/quaternius_reexport.py) defeat Unity's auto-mapping:
+        // the pelvis is 'Pelvis', the bone called 'Hips' is the lower spine, and hands are 'Fist'.
+        static readonly string[,] QuaterniusHumanMap =
         {
-            AssetDatabase.DeleteAsset(ControllerPath);
-            var controller = AnimatorController.CreateAnimatorControllerAtPath(ControllerPath);
-            controller.AddParameter("Speed", AnimatorControllerParameterType.Float);
-            controller.AddParameter("Jump", AnimatorControllerParameterType.Bool);
-            controller.AddParameter("Attack", AnimatorControllerParameterType.Trigger);
-            controller.AddParameter("AttackHeavy", AnimatorControllerParameterType.Trigger);
-            controller.AddParameter("Dodge", AnimatorControllerParameterType.Trigger);
-            controller.AddParameter("Die", AnimatorControllerParameterType.Trigger);
+            { "Hips", "Pelvis" }, { "Spine", "Hips" }, { "Chest", "Abdomen" }, { "UpperChest", "Torso" },
+            { "Neck", "Neck" }, { "Head", "Head" },
+            { "LeftShoulder", "Shoulder.L" }, { "LeftUpperArm", "UpperArm.L" },
+            { "LeftLowerArm", "LowerArm.L" }, { "LeftHand", "Fist.L" },
+            { "RightShoulder", "Shoulder.R" }, { "RightUpperArm", "UpperArm.R" },
+            { "RightLowerArm", "LowerArm.R" }, { "RightHand", "Fist.R" },
+            { "LeftUpperLeg", "UpperLeg.L" }, { "LeftLowerLeg", "LowerLeg.L" }, { "LeftFoot", "Foot.L" },
+            { "RightUpperLeg", "UpperLeg.R" }, { "RightLowerLeg", "LowerLeg.R" }, { "RightFoot", "Foot.R" },
+        };
 
-            var sm = controller.layers[0].stateMachine;
+        /// <summary>Writes an explicit HumanDescription for known non-Mixamo rigs. True when it changed.</summary>
+        static bool ApplyExplicitHumanMap(ModelImporter importer, string fbxPath)
+        {
+            var go = AssetDatabase.LoadAssetAtPath<GameObject>(fbxPath);
+            if (go == null)
+                return false;
+            var transforms = go.GetComponentsInChildren<Transform>(true);
+            var names = new HashSet<string>(transforms.Select(t => t.name));
+            int count = QuaterniusHumanMap.GetLength(0);
+            for (int i = 0; i < count; i++)
+                if (!names.Contains(QuaterniusHumanMap[i, 1]))
+                    return false;
+            // A foot outside its leg chain means the FBX predates the re-export; mapping cannot help.
+            var foot = transforms.First(t => t.name == "Foot.L");
+            if (foot.parent == null || foot.parent.name != "LowerLeg.L")
+            {
+                Debug.LogWarning("[MEGATRONUS] " + fbxPath + " has IK-parented feet; re-export it with tools/quaternius_reexport.py.");
+                return false;
+            }
+
+            var desc = importer.humanDescription;
+            bool same = desc.human != null && desc.human.Length == count;
+            for (int i = 0; same && i < count; i++)
+                same = desc.human.Any(h => h.humanName == QuaterniusHumanMap[i, 0] && h.boneName == QuaterniusHumanMap[i, 1]);
+            if (same)
+                return false;
+
+            var human = new HumanBone[count];
+            for (int i = 0; i < count; i++)
+            {
+                human[i] = new HumanBone { humanName = QuaterniusHumanMap[i, 0], boneName = QuaterniusHumanMap[i, 1] };
+                human[i].limit.useDefaultValues = true;
+            }
+            desc.human = human;
+            desc.skeleton = transforms.Select(t => new SkeletonBone
+            {
+                name = t.name,
+                position = t.localPosition,
+                rotation = t.localRotation,
+                scale = t.localScale,
+            }).ToArray();
+            desc.hasTranslationDoF = false;
+            importer.humanDescription = desc;
+            return true;
+        }
+
+        /// <summary>Resolves Krypton's clips across the character FBX, extra animation FBX and the Jammo fallback.</summary>
+        sealed class KryptonClipSet
+        {
+            public readonly AnimationClip Idle, Walk, Run, Sprint, Jump, Attack, AttackHeavy, Dodge, Hit, Die;
+            readonly List<string> fbxPaths;
+
+            public KryptonClipSet(List<string> fbxPaths, string charPath)
+            {
+                this.fbxPaths = fbxPaths;
+                Idle = Find("idle") ?? Find("standing")
+                       ?? AssetDatabase.LoadAllAssetsAtPath(charPath).OfType<AnimationClip>()
+                           .FirstOrDefault(c => !c.name.StartsWith("__preview"));
+                Walk = Find("walk") ?? Idle;
+                Run = Find("run") ?? Find("jog") ?? Walk;
+                Sprint = Find("sprint", "fast");
+                Jump = Find("jump") ?? Find("fall") ?? Find("land");
+                Attack = Find("punch") ?? Find("attack");
+                AttackHeavy = Find("swordslash") ?? Find("punch2") ?? Find("hook") ?? Attack;
+                Dodge = Find("dodge") ?? Find("roll") ?? Attack;
+                Hit = Find("recievehit", "receivehit") ?? Find("hitreaction", "hit reaction");
+                Die = Find("dying", "death", "die");
+            }
+
+            public string Describe() =>
+                string.Join(", ", new[] { Idle, Walk, Run, Sprint, Jump, Attack, AttackHeavy, Dodge, Hit, Die }
+                    .Where(c => c != null).Select(c => c.name).Distinct());
+
+            IEnumerable<AnimationClip> FbxClips() =>
+                fbxPaths.SelectMany(p => AssetDatabase.LoadAllAssetsAtPath(p).OfType<AnimationClip>())
+                    .Where(c => !c.name.StartsWith("__preview"));
 
             AnimationClip Find(params string[] keys)
             {
-                // Prefer matching AnimationClip name inside any FBX (Quaternius multi-take).
-                foreach (var p in fbxPaths)
-                {
-                    foreach (var clip in AssetDatabase.LoadAllAssetsAtPath(p).OfType<AnimationClip>())
-                    {
-                        if (clip.name.StartsWith("__preview")) continue;
-                        var n = clip.name.ToLowerInvariant();
-                        if (keys.Any(k => n.Contains(k)))
-                            return clip;
-                    }
-                }
+                // Exact take name first, so 'Run' wins over 'Run_Carry' and 'Walk' over 'Walk_Carry'.
+                var clips = FbxClips().ToList();
+                var exact = clips.FirstOrDefault(c => keys.Any(k => c.name.ToLowerInvariant() == k));
+                if (exact != null)
+                    return exact;
+                var partial = clips.Where(c => keys.Any(k => c.name.ToLowerInvariant().Contains(k)))
+                    .OrderBy(c => c.name.Length).FirstOrDefault();
+                if (partial != null)
+                    return partial;
 
                 // Filename keyword fallback (dedicated Idle.fbx / Walk.fbx dumps).
                 foreach (var p in fbxPaths)
@@ -409,8 +515,7 @@ namespace Cypher.EditorTools
 
                 if (AssetDatabase.IsValidFolder(JammoAnimDir))
                 {
-                    var guids = AssetDatabase.FindAssets("t:AnimationClip", new[] { JammoAnimDir });
-                    foreach (var g in guids)
+                    foreach (var g in AssetDatabase.FindAssets("t:AnimationClip", new[] { JammoAnimDir }))
                     {
                         var path = AssetDatabase.GUIDToAssetPath(g);
                         var n = Path.GetFileNameWithoutExtension(path).ToLowerInvariant();
@@ -419,28 +524,130 @@ namespace Cypher.EditorTools
                         if (clip != null) return clip;
                     }
                 }
-
                 return null;
             }
+        }
 
-            AnimationClip AnyFromCharacter()
+        /// <summary>
+        /// Ground speed a locomotion clip was authored for (m/s at Krypton's scale): the planted foot
+        /// slides backwards relative to the root at exactly the speed the body should travel.
+        /// </summary>
+        static float MeasureStrideSpeed(Animator animator, AnimationClip clip)
+        {
+            if (clip == null || !clip.humanMotion || !animator.isHuman || clip.length <= 0f)
+                return 0f;
+            var left = animator.GetBoneTransform(HumanBodyBones.LeftFoot);
+            var right = animator.GetBoneTransform(HumanBodyBones.RightFoot);
+            if (left == null || right == null)
+                return 0f;
+
+            const int samples = 120;
+            float dt = clip.length / samples;
+            var l = new Vector3[samples + 1];
+            var r = new Vector3[samples + 1];
+            var graph = PlayableGraph.Create("KryptonStride");
+            try
             {
-                return AssetDatabase.LoadAllAssetsAtPath(charPath).OfType<AnimationClip>()
-                    .FirstOrDefault(c => !c.name.StartsWith("__preview"));
+                var output = AnimationPlayableOutput.Create(graph, "Stride", animator);
+                var playable = AnimationClipPlayable.Create(graph, clip);
+                playable.SetApplyFootIK(true);
+                output.SetSourcePlayable(playable);
+                graph.SetTimeUpdateMode(DirectorUpdateMode.Manual);
+                for (int i = 0; i <= samples; i++)
+                {
+                    playable.SetTime(i * dt);
+                    graph.Evaluate();
+                    l[i] = animator.transform.InverseTransformPoint(left.position);
+                    r[i] = animator.transform.InverseTransformPoint(right.position);
+                }
+            }
+            finally
+            {
+                graph.Destroy();
             }
 
-            var idle = Find("idle") ?? Find("standing") ?? AnyFromCharacter();
-            var walk = Find("walk") ?? idle;
-            // Quaternius pack often has Walk but no Run — reuse Walk for jog/sprint thresholds.
-            var run = Find("run") ?? Find("jog") ?? walk;
-            var sprint = Find("sprint", "fast") ?? run;
-            var jump = Find("jump") ?? Find("fall") ?? Find("land");
-            var attack = Find("punch") ?? Find("attack") ?? Find("hit");
-            var attackHeavy = Find("punch2") ?? Find("hook") ?? attack;
-            var dodge = Find("dodge") ?? Find("roll") ?? Find("receivehit") ?? Find("recievehit") ?? attack;
-            var die = Find("dying", "death", "die");
+            // Median, not mean: stylised cycles snap the planted foot through part of the contact.
+            float ground = Mathf.Min(l.Min(p => p.y), r.Min(p => p.y));
+            float scale = animator.transform.lossyScale.y;
+            float contact = 0.04f / Mathf.Max(scale, 1e-4f);
+            var speeds = new List<float>();
+            for (int i = 1; i <= samples; i++)
+            {
+                bool leftDown = l[i].y <= r[i].y;
+                var cur = leftDown ? l : r;
+                if (cur[i].y > ground + contact || cur[i - 1].y > ground + contact)
+                    continue;
+                var d = cur[i] - cur[i - 1];
+                d.y = 0f;
+                speeds.Add(d.magnitude * scale / dt);
+            }
+            if (speeds.Count == 0)
+                return 0f;
+            speeds.Sort();
+            return speeds[speeds.Count / 2];
+        }
 
-            // Locomotion blend tree: idle -> walk -> run -> sprint
+        static void SamplePose(Animator animator, AnimationClip clip, float time)
+        {
+            if (clip == null || !animator.isHuman)
+                return;
+            var graph = PlayableGraph.Create("KryptonPose");
+            try
+            {
+                var output = AnimationPlayableOutput.Create(graph, "Pose", animator);
+                var playable = AnimationClipPlayable.Create(graph, clip);
+                output.SetSourcePlayable(playable);
+                graph.SetTimeUpdateMode(DirectorUpdateMode.Manual);
+                playable.SetTime(time);
+                graph.Evaluate();
+            }
+            finally
+            {
+                graph.Destroy();
+            }
+        }
+
+        static AvatarMask UpperBodyMask()
+        {
+            string path = MixamoDir + "/KryptonUpperBody.mask";
+            var mask = AssetDatabase.LoadAssetAtPath<AvatarMask>(path);
+            if (mask == null)
+            {
+                mask = new AvatarMask();
+                AssetDatabase.CreateAsset(mask, path);
+            }
+            for (var part = AvatarMaskBodyPart.Root; part < AvatarMaskBodyPart.LastBodyPart; part++)
+            {
+                bool upper = part == AvatarMaskBodyPart.Body || part == AvatarMaskBodyPart.Head
+                             || part == AvatarMaskBodyPart.LeftArm || part == AvatarMaskBodyPart.RightArm
+                             || part == AvatarMaskBodyPart.LeftFingers || part == AvatarMaskBodyPart.RightFingers
+                             || part == AvatarMaskBodyPart.LeftHandIK || part == AvatarMaskBodyPart.RightHandIK;
+                mask.SetHumanoidBodyPartActive(part, upper);
+            }
+            EditorUtility.SetDirty(mask);
+            return mask;
+        }
+
+        /// <summary>
+        /// Base layer (IK pass): stride-matched Idle/Walk/Run blend in m/s, Jump, Dodge, Die.
+        /// UpperBody layer (spine up): Attack / AttackHeavy / Hit, so strikes land while the legs keep running.
+        /// </summary>
+        static AnimatorController BuildAnimatorController(KryptonClipSet clips, KryptonLocomotionProfile profile)
+        {
+            AssetDatabase.DeleteAsset(ControllerPath);
+            var controller = AnimatorController.CreateAnimatorControllerAtPath(ControllerPath);
+            foreach (var p in new[] { "Speed", "LocoRate" })
+                controller.AddParameter(p, AnimatorControllerParameterType.Float);
+            controller.AddParameter("Jump", AnimatorControllerParameterType.Bool);
+            foreach (var p in new[] { "Attack", "AttackHeavy", "Dodge", "Hit", "Die" })
+                controller.AddParameter(p, AnimatorControllerParameterType.Trigger);
+            var rate = controller.parameters;
+            foreach (var p in rate)
+                if (p.name == "LocoRate") p.defaultFloat = 1f;
+            controller.parameters = rate;
+
+            var sm = controller.layers[0].stateMachine;
+
             var tree = new BlendTree
             {
                 name = "Locomotion",
@@ -449,24 +656,24 @@ namespace Cypher.EditorTools
                 useAutomaticThresholds = false
             };
             AssetDatabase.AddObjectToAsset(tree, controller);
-            if (idle != null) tree.AddChild(idle, 0f);
-            if (walk != null) tree.AddChild(walk, 0.25f);
-            if (run != null) tree.AddChild(run, 0.6f);
-            if (sprint != null) tree.AddChild(sprint, 1f);
-            // If only Idle+Walk exist, still fill higher thresholds with Walk so sprint looks faster.
-            if (walk != null && run == walk)
-            {
-                // already added; animator Speed param scales feel via driver
-            }
+            if (clips.Idle != null) tree.AddChild(clips.Idle, 0f);
+            if (clips.Walk != null && clips.Walk != clips.Idle) tree.AddChild(clips.Walk, profile.walkClipSpeed);
+            if (clips.Run != null && clips.Run != clips.Walk) tree.AddChild(clips.Run, profile.runClipSpeed);
+            if (clips.Sprint != null && clips.Sprint != clips.Run) tree.AddChild(clips.Sprint, profile.runClipSpeed * 1.5f);
 
             var locoState = sm.AddState("Locomotion");
             locoState.motion = tree;
+            locoState.speedParameter = "LocoRate";
+            locoState.speedParameterActive = true;
+            // Humanoid retargeting drifts planted feet unless the clip's own foot goals are kept.
+            locoState.iKOnFeet = true;
             sm.defaultState = locoState;
 
-            if (jump != null)
+            if (clips.Jump != null)
             {
                 var jumpState = sm.AddState("Jump");
-                jumpState.motion = jump;
+                jumpState.motion = clips.Jump;
+                jumpState.iKOnFeet = true;
                 var toJump = locoState.AddTransition(jumpState);
                 toJump.AddCondition(AnimatorConditionMode.If, 0f, "Jump");
                 toJump.hasExitTime = false;
@@ -477,36 +684,51 @@ namespace Cypher.EditorTools
                 fromJump.duration = 0.12f;
             }
 
-            AnimatorState AddActionState(string name, AnimationClip clip, string trigger, float exitSpeed = 1.1f)
+            AnimatorState AddActionState(AnimatorStateMachine machine, AnimatorState back, string name,
+                AnimationClip clip, string trigger, float playSpeed)
             {
                 if (clip == null)
                     return null;
-                var st = sm.AddState(name);
+                var st = machine.AddState(name);
                 st.motion = clip;
-                st.speed = exitSpeed;
+                st.speed = playSpeed;
+                st.iKOnFeet = true;
 
-                var enter = sm.AddAnyStateTransition(st);
+                var enter = machine.AddAnyStateTransition(st);
                 enter.AddCondition(AnimatorConditionMode.If, 0f, trigger);
                 enter.hasExitTime = false;
                 enter.duration = 0.08f;
                 enter.canTransitionToSelf = false;
 
-                var exit = st.AddTransition(locoState);
+                var exit = st.AddTransition(back);
                 exit.hasExitTime = true;
                 exit.exitTime = 0.85f;
                 exit.duration = 0.15f;
                 return st;
             }
 
-            AddActionState("Attack", attack, "Attack", 1.3f);
-            AddActionState("AttackHeavy", attackHeavy, "AttackHeavy", 1.15f);
-            AddActionState("Dodge", dodge, "Dodge", 1.2f);
-            var dieState = AddActionState("Die", die, "Die", 1f);
+            AddActionState(sm, locoState, "Dodge", clips.Dodge, "Dodge", 1.2f);
+            var dieState = AddActionState(sm, locoState, "Die", clips.Die, "Die", 1f);
             if (dieState != null)
             {
                 foreach (var t in dieState.transitions.ToArray())
                     dieState.RemoveTransition(t);
             }
+
+            controller.AddLayer("UpperBody");
+            var layers = controller.layers;
+            layers[0].iKPass = true;
+            layers[1].avatarMask = UpperBodyMask();
+            layers[1].defaultWeight = 1f;
+            layers[1].blendingMode = AnimatorLayerBlendingMode.Override;
+            controller.layers = layers;
+
+            var upper = controller.layers[1].stateMachine;
+            var empty = upper.AddState("Empty");
+            upper.defaultState = empty;
+            AddActionState(upper, empty, "Attack", clips.Attack, "Attack", 1.3f);
+            AddActionState(upper, empty, "AttackHeavy", clips.AttackHeavy, "AttackHeavy", 1.15f);
+            AddActionState(upper, empty, "Hit", clips.Hit, "Hit", 1.2f);
 
             EditorUtility.SetDirty(controller);
             AssetDatabase.SaveAssets();
@@ -637,6 +859,7 @@ namespace Cypher.EditorTools
             root.AddComponent<PowerVisualFx>();
             root.AddComponent<FitSwap>();
             root.AddComponent<KryptonAnimatorDriver>();
+            root.AddComponent<KryptonRagdoll>();
             root.AddComponent<Cypher.CharacterSystem.AppearanceApplier>();
         }
 
