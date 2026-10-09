@@ -208,9 +208,10 @@ namespace Cypher.EditorTools
             if (fbxPaths.Count == 0)
                 return null;
 
-            // Prefer Quaternius Soldier body (Krypton_Body) / Remy / Aj.
+            // Prefer the MetaHuman Krypton, then Quaternius Soldier body (Krypton_Body) / Remy / Aj.
             string charPath =
-                fbxPaths.FirstOrDefault(p =>
+                fbxPaths.FirstOrDefault(KryptonMetaHumanSetup.IsMetaHuman)
+                ?? fbxPaths.FirstOrDefault(p =>
                 {
                     var n = Path.GetFileNameWithoutExtension(p).ToLowerInvariant();
                     return n == "krypton_body" || n.Contains("soldier_male") || n.Contains("remy")
@@ -230,8 +231,11 @@ namespace Cypher.EditorTools
                 return null;
             }
 
+            // A MetaHuman skeleton differs from the Mixamo/Quaternius rigs: clips keep their own avatars
+            // and retarget through Humanoid instead of copying the character's avatar.
+            bool metaHuman = KryptonMetaHumanSetup.IsMetaHuman(charPath);
             foreach (var p in fbxPaths.Where(p => p != charPath))
-                ConfigureHumanoid(p, charAvatar, keepMaterials: false);
+                ConfigureHumanoid(p, metaHuman ? null : charAvatar, keepMaterials: false);
 
             var controller = BuildAnimatorController(fbxPaths, charPath);
 
@@ -245,7 +249,9 @@ namespace Cypher.EditorTools
             model.transform.localScale = Vector3.one;
 
             NormalizeHeight(model);
-            if (!HasTexturedMaterials(model))
+            if (metaHuman)
+                KryptonMetaHumanSetup.ApplyMaterials(model, charPath);
+            else if (!HasTexturedMaterials(model))
                 ApplyTechwear(model);
             else
                 EnsureUrpLitOnRenderers(model);

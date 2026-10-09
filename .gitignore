@@ -42,3 +42,4 @@ CYPHER/Assets/Screenshots/
 CYPHER/Assets/Screenshots.meta
 
 tools/_cache/
+__pycache__/

@@ -170,7 +170,7 @@ namespace Cypher.EditorTools
             // Ultra-tier settings
             pipeline.supportsHDR = true;
             pipeline.shadowDistance = 70f;
-            pipeline.msaaSampleCount = 4;
+            pipeline.msaaSampleCount = 1; // URP only runs TAA with MSAA off; TAA also resolves dithered hair
 
             var so = new SerializedObject(pipeline);
             SetInt(so, "m_MainLightShadowmapResolution", 4096);
@@ -192,7 +192,7 @@ namespace Cypher.EditorTools
             QualitySettings.SetQualityLevel(current, false);
             QualitySettings.vSyncCount = 0;
 
-            Debug.Log("[MEGATRONUS] URP pipeline assigned (Ultra tier: 4096 shadows, HDR, SSAO, MSAA 4x).");
+            Debug.Log("[MEGATRONUS] URP pipeline assigned (Ultra tier: 4096 shadows, HDR, SSAO, TAA).");
         }
 
         static void TryAddSsao(UniversalRendererData rendererData)
@@ -277,7 +277,8 @@ namespace Cypher.EditorTools
             if (data != null)
             {
                 data.renderPostProcessing = true;
-                data.antialiasing = AntialiasingMode.SubpixelMorphologicalAntiAliasing;
+                data.antialiasing = AntialiasingMode.TemporalAntiAliasing;
+                data.taaSettings.quality = TemporalAAQuality.High;
             }
         }
 

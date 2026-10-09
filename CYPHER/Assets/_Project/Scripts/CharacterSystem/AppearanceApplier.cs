@@ -40,7 +40,11 @@ namespace Cypher.CharacterSystem
                 float emissive = 0f;
                 Color emit = Color.black;
 
-                if (IsHair(n)) tint = app.Hair;
+                if (n.StartsWith("mh_"))
+                {
+                    if (!TryMetaHumanTint(n, app, out tint)) continue;
+                }
+                else if (IsHair(n)) tint = app.Hair;
                 else if (IsSkin(n)) tint = app.Skin;
                 else if (IsShoes(n)) tint = app.Shoes;
                 else if (IsPants(n)) tint = app.Pants;
@@ -65,6 +69,32 @@ namespace Cypher.CharacterSystem
                     block.SetColor(EmissionId, emit * emissive);
                 r.SetPropertyBlock(block);
             }
+        }
+
+        // MetaHuman Krypton (Krypton_MH): skin is fully textured and hair cards are desaturated by
+        // tools/metahuman_to_unity.py, so presets tint relative to a neutral reference instead of replacing colour.
+        static readonly Color MhSkinReference = PlayerAppearance.SkinTones[1];
+
+        static bool TryMetaHumanTint(string n, PlayerAppearance app, out Color tint)
+        {
+            tint = Color.white;
+            if (n.StartsWith("mh_face") || n.StartsWith("mh_body"))
+            {
+                var s = app.Skin;
+                tint = new Color(s.r / MhSkinReference.r, s.g / MhSkinReference.g, s.b / MhSkinReference.b, 1f);
+                return true;
+            }
+            if (n.StartsWith("mh_hair") || n.StartsWith("mh_brows") || n.StartsWith("mh_beard") ||
+                n.StartsWith("mh_mustache") || n.StartsWith("mh_lashes"))
+            {
+                tint = app.Hair * 2f;
+                tint.a = 1f;
+                return true;
+            }
+            if (n.StartsWith("mh_cloth_top")) { tint = app.Top; return true; }
+            if (n.StartsWith("mh_cloth_pants")) { tint = app.Pants; return true; }
+            if (n.StartsWith("mh_cloth_shoes")) { tint = app.Shoes; return true; }
+            return false;
         }
 
         static bool IsHair(string n) =>
