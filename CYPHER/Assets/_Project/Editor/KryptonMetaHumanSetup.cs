@@ -101,6 +101,8 @@ namespace Cypher.EditorTools
                 mat.SetColor("_BaseColor", Color.white);
                 if (n.StartsWith("mh_teeth"))
                     mat.SetFloat("_Smoothness", 0.7f);
+                else if (n.StartsWith("mh_cloth"))
+                    mat.SetFloat("_Smoothness", 0.15f);
             }
             EditorUtility.SetDirty(mat);
             return mat;

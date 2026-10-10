@@ -42,9 +42,10 @@ namespace Cypher.CharacterSystem
 
                 if (n.StartsWith("mh_"))
                 {
-                    if (!TryMetaHumanTint(n, app, out tint)) continue;
+                    ApplyMetaHuman(r, app);
+                    continue;
                 }
-                else if (IsHair(n)) tint = app.Hair;
+                if (IsHair(n)) tint = app.Hair;
                 else if (IsSkin(n)) tint = app.Skin;
                 else if (IsShoes(n)) tint = app.Shoes;
                 else if (IsPants(n)) tint = app.Pants;
@@ -74,6 +75,24 @@ namespace Cypher.CharacterSystem
         // MetaHuman Krypton (Krypton_MH): skin is fully textured and hair cards are desaturated by
         // tools/metahuman_to_unity.py, so presets tint relative to a neutral reference instead of replacing colour.
         static readonly Color MhSkinReference = PlayerAppearance.SkinTones[1];
+
+        // One MetaHuman renderer holds several slots (head: skin, teeth, eyes, lashes; outfit: shirt, shorts),
+        // so tints go per material index and keyed by the slot material (M_MH_*), never the whole renderer.
+        static void ApplyMetaHuman(Renderer r, PlayerAppearance app)
+        {
+            var mats = r.sharedMaterials;
+            for (int i = 0; i < mats.Length; i++)
+            {
+                if (mats[i] == null) continue;
+                string slot = mats[i].name.ToLowerInvariant();
+                if (slot.StartsWith("m_")) slot = slot.Substring(2);
+                if (!TryMetaHumanTint(slot, app, out var tint)) continue;
+                var block = new MaterialPropertyBlock();
+                r.GetPropertyBlock(block, i);
+                block.SetColor(BaseColorId, tint);
+                r.SetPropertyBlock(block, i);
+            }
+        }
 
         static bool TryMetaHumanTint(string n, PlayerAppearance app, out Color tint)
         {

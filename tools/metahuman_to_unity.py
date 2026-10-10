@@ -1,17 +1,17 @@
-"""MetaHuman DCC export -> Unity Krypton_MH (FBX + URP textures).
+"""MetaHuman export -> Unity Krypton_MH (FBX + URP textures).
 
-python tools/metahuman_to_unity.py <metahuman_export_dir>
+python tools/metahuman_to_unity.py [export_dir]      (default tools/_cache/mh_export from tools/ue/krypton_export.py)
 
 1. Blender headless (tools/blender_metahuman.py) merges face + body skeletons into one Humanoid rig,
-   keeps LOD0 + blendshapes, renames slots to MH_* and exports Krypton_MH.fbx.
+   keeps the face blendshapes, binds groom cards to the head, names slots MH_* and exports Krypton_MH.fbx.
 2. Textures per slot (Pillow) into Art/Characters/Krypton/MetaHuman/Textures/<slot>_*.png:
-   BaseColor (hair desaturated with coverage in alpha), Normal (UE DirectX -> OpenGL green flip),
+   BaseColor (hair: neutral grey with card coverage in alpha), Normal (UE DirectX -> OpenGL green flip),
    Mask (R cavity, G roughness, B thickness) for skin, RootTip for hair cards.
+
 Unity side: MEGATRONUS/Rebuild Krypton From Mixamo picks Krypton_MH.fbx up automatically.
 """
 import json
 import os
-import re
 import subprocess
 import sys
 
@@ -20,45 +20,37 @@ from PIL import Image, ImageOps
 ROOT = os.path.dirname(os.path.abspath(__file__))
 OUT_DIR = os.path.join(ROOT, "..", "CYPHER", "Assets", "_Project", "Art", "Characters", "Krypton", "MetaHuman")
 BLENDER = r"C:\Program Files\Blender Foundation\Blender 4.5\blender.exe"
-IMG_EXT = (".png", ".tga", ".jpg", ".jpeg", ".tif", ".tiff", ".bmp")
 MAX_RES = 4096
 
-# slot -> filename keywords used to find textures in the export folder when the FBX materials carry none
-SLOT_KEYS = {
-    "MH_Face": ["head", "face"], "MH_Body": ["body"], "MH_Eye": ["eye"], "MH_Teeth": ["teeth"],
-    "MH_Lashes": ["lash"], "MH_Brows": ["brow"], "MH_Hair": ["hair"], "MH_Beard": ["beard"],
-    "MH_Mustache": ["mustache"], "MH_Cloth_Top": ["top", "shirt"], "MH_Cloth_Pants": ["bottom", "pant"],
-    "MH_Cloth_Shoes": ["shoe"],
+# slot -> sources. "ue:" = tools/ue/krypton_export.py textures/, "dcc:" = Epic DCC package Maps/.
+# Skin colour: the face lives in the UE material export (the DCC head map is a placeholder), the body in
+# the DCC bake (the UE body map is the neutral template that the UE shader tints).
+SKIN = {
+    "MH_Face": {"color": "ue:T_Face_Basecolor", "normal": "ue:T_Face_Normal", "cavity": "ue:T_Face_Cavity",
+                "srmf": "dcc:Head_SRMF", "thickness": 90},
+    "MH_Body": {"color": "dcc:Body_Basecolor", "normal": "dcc:Body_Normal", "cavity": "ue:T_Body_Body_Cavity",
+                "srmf": "dcc:Body_SRMF", "thickness": 60},
 }
-KIND = {
-    "color": re.compile(r"base_?colou?r|albedo|diff|_bc\b|_d\b|colou?r|_col\b", re.I),
-    "normal": re.compile(r"normal|nor_?(gl|dx)|_n\b|nrm", re.I),
-    "rough": re.compile(r"rough", re.I),
-    "cavity": re.compile(r"cavity|_ao\b|occlusion", re.I),
-    "sss": re.compile(r"sss|scatter|transmission|translucen|thickness", re.I),
-    "alpha": re.compile(r"alpha|opacity|coverage|mask", re.I),
-    "root": re.compile(r"root|depth", re.I),
+PLAIN = {
+    "MH_Eye": {"color": "dcc:Eyes_Color", "normal": "dcc:Eyes_Normal"},
+    "MH_Teeth": {"color": "dcc:Teeth_Color", "normal": "dcc:Teeth_Normal"},
+}
+# Garment colour is parametric in UE (tinted per preset by AppearanceApplier), so the base map is the baked AO.
+CLOTH = {
+    "MH_Cloth_Top": {"ao": "ue:DG_bodyShapeA_Shirt_AO", "normal": "ue:DG_bodyShapeA_Shirt_Normal"},
+    "MH_Cloth_Pants": {"ao": "ue:DG_bodyShapeA_Short_AO", "normal": "ue:DG_bodyShapeA_Short_Normal"},
+}
+CARDS = {
+    "MH_Hair": "ue:Hair_S_SideSweptFringe_CardsAtlas_Attribute",
+    "MH_Brows": "ue:Eyebrows_M_Natural_CardsAtlas_Attribute",
 }
 
 
-def all_images(d):
-    out = []
-    for r, _, files in os.walk(d):
-        out += [os.path.join(r, f) for f in files if f.lower().endswith(IMG_EXT)]
-    return out
-
-
-def pick(cands, kind, keys=None):
-    rx = KIND[kind]
-    hits = [p for p in cands if rx.search(os.path.basename(p))]
-    if keys:
-        keyed = [p for p in hits if any(k in os.path.basename(p).lower() for k in keys)]
-        hits = keyed or hits
-    if kind == "color":
-        hits = [p for p in hits if not KIND["normal"].search(os.path.basename(p))]
-    # prefer LOD0 / largest file (highest resolution)
-    hits.sort(key=lambda p: ("lod0" not in p.lower(), -os.path.getsize(p)))
-    return hits[0] if hits else None
+def resolve(export_dir, ref):
+    kind, name = ref.split(":", 1)
+    folder = os.path.join(export_dir, "textures") if kind == "ue" else os.path.join(export_dir, "dcc", "Krypton", "Maps")
+    path = os.path.join(folder, name + ".png")
+    return path if os.path.exists(path) else None
 
 
 def load(path, mode):
@@ -68,62 +60,80 @@ def load(path, mode):
     return im.convert(mode)
 
 
-def process(slot, info, export_images, tex_dir):
-    own = [p for p in info.get("images", []) if os.path.exists(p)]
-    keys = SLOT_KEYS.get(re.sub(r"_\d+$", "", slot))
-    cands = own or [p for p in export_images if keys and any(k in os.path.basename(p).lower() for k in keys)]
-    color, normal = pick(cands, "color", keys), pick(cands, "normal", keys)
-    hair = slot.startswith(("MH_Hair", "MH_Brows", "MH_Lashes", "MH_Beard", "MH_Mustache"))
-    skin = slot.startswith(("MH_Face", "MH_Body"))
-    written = []
+def save_normal(src, dst):
+    r, g, b = load(src, "RGB").split()
+    Image.merge("RGB", (r, ImageOps.invert(g), b)).save(dst)
 
-    if color:
-        im = load(color, "RGBA")
-        if hair:
-            lum = ImageOps.grayscale(im.convert("RGB"))
-            mean = max(1, sum(i * c for i, c in enumerate(lum.histogram())) / max(1, lum.size[0] * lum.size[1]))
-            lum = lum.point(lambda v: min(255, int(v * 128 / mean)))
-            alpha_src = pick(cands, "alpha", keys)
-            a = load(alpha_src, "L").resize(im.size) if alpha_src else im.split()[3]
-            im = Image.merge("RGBA", (lum, lum, lum, a))
-        im.save(os.path.join(tex_dir, f"{slot}_BaseColor.png")); written.append("BaseColor")
-    if normal:
-        r, g, b = load(normal, "RGB").split()
-        Image.merge("RGB", (r, ImageOps.invert(g), b)).save(os.path.join(tex_dir, f"{slot}_Normal.png"))
-        written.append("Normal")
-    if skin:
-        size = Image.open(color).size if color else (2048, 2048)
-        size = (min(size[0], MAX_RES), min(size[1], MAX_RES))
-        def chan(kind, default):
-            p = pick(cands, kind, keys)
-            return load(p, "L").resize(size) if p else Image.new("L", size, default)
-        Image.merge("RGBA", (chan("cavity", 255), chan("rough", 128), chan("sss", 70), Image.new("L", size, 255))) \
-            .save(os.path.join(tex_dir, f"{slot}_Mask.png"))
-        written.append("Mask")
-    if hair:
-        root = pick(cands, "root", keys)
-        if root:
-            load(root, "L").save(os.path.join(tex_dir, f"{slot}_RootTip.png")); written.append("RootTip")
-    print(f"{slot}: {', '.join(written) or 'no textures found'}")
+
+def build(slot, export_dir, tex_dir):
+    out = lambda kind: os.path.join(tex_dir, f"{slot}_{kind}.png")  # noqa: E731
+    written = []
+    if slot in SKIN or slot in PLAIN:
+        spec = SKIN.get(slot) or PLAIN[slot]
+        color = resolve(export_dir, spec["color"])
+        if color:
+            load(color, "RGB").save(out("BaseColor")); written.append("BaseColor")
+        normal = resolve(export_dir, spec["normal"])
+        if normal:
+            save_normal(normal, out("Normal")); written.append("Normal")
+        if slot in SKIN:
+            size = Image.open(color).size if color else (2048, 2048)
+            cav_src = resolve(export_dir, spec["cavity"])
+            # MetaHuman cavity: white = crease. Unity skin mask R: 1 = open skin, darker = occluded crease.
+            cavity = ImageOps.invert(load(cav_src, "RGB").split()[0].resize(size)) if cav_src else Image.new("L", size, 255)
+            srmf = resolve(export_dir, spec["srmf"])
+            rough = load(srmf, "RGBA").split()[1].resize(size) if srmf else Image.new("L", size, 150)
+            Image.merge("RGBA", (cavity, rough, Image.new("L", size, spec["thickness"]), Image.new("L", size, 255))) \
+                .save(out("Mask"))
+            written.append("Mask")
+    elif any(slot.startswith(k) for k in CLOTH):
+        spec = CLOTH[next(k for k in CLOTH if slot.startswith(k))]
+        ao = resolve(export_dir, spec["ao"])
+        if ao:
+            a = load(ao, "RGB").split()[0].point(lambda v: 90 + v * 165 // 255)
+            Image.merge("RGB", (a, a, a)).save(out("BaseColor")); written.append("BaseColor")
+        normal = resolve(export_dir, spec["normal"])
+        if normal:
+            save_normal(normal, out("Normal")); written.append("Normal")
+    elif slot.startswith("MH_Lashes"):
+        src = resolve(export_dir, "dcc:Eyelashes_Color")
+        if src:
+            im = load(src, "RGBA")
+            a = im.split()[3]
+            if a.getextrema()[1] < 8:  # coverage packed in colour instead of alpha
+                a = ImageOps.grayscale(im.convert("RGB"))
+            grey = Image.new("L", im.size, 40)
+            Image.merge("RGBA", (grey, grey, grey, ImageOps.autocontrast(a))).save(out("BaseColor"))
+            written.append("BaseColor")
+    else:
+        key = next((k for k in CARDS if slot.startswith(k)), None)
+        src = resolve(export_dir, CARDS[key]) if key else None
+        if src:
+            r, g, _, _ = load(src, "RGBA").split()
+            grey = Image.new("L", r.size, 128)
+            Image.merge("RGBA", (grey, grey, grey, r)).save(out("BaseColor"))
+            # Attribute G runs tip (dark) -> root (bright); the hair shader wants 0 at the root.
+            ImageOps.invert(g).save(out("RootTip"))
+            written += ["BaseColor", "RootTip"]
+    print(f"{slot}: {', '.join(written) or 'no textures (shader defaults)'}")
 
 
 def main():
-    if len(sys.argv) < 2:
-        raise SystemExit(__doc__)
-    export_dir = os.path.abspath(sys.argv[1])
+    export_dir = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, "_cache", "mh_export"))
     tex_dir = os.path.join(OUT_DIR, "Textures")
     os.makedirs(tex_dir, exist_ok=True)
     fbx = os.path.join(OUT_DIR, "Krypton_MH.fbx")
     manifest = os.path.join(ROOT, "_cache", "metahuman_manifest.json")
-    os.makedirs(os.path.dirname(manifest), exist_ok=True)
+    if os.path.exists(manifest):
+        os.remove(manifest)
     r = subprocess.run([BLENDER, "-b", "--factory-startup", "-P", os.path.join(ROOT, "blender_metahuman.py"), "--",
                         export_dir, fbx, manifest], capture_output=True, text=True, encoding="utf-8", errors="replace")
-    print("\n".join(l for l in (r.stdout + r.stderr).splitlines() if l.startswith("[mh]") or "Error" in l or "Traceback" in l))
+    print("\n".join(l for l in (r.stdout + r.stderr).splitlines() if l.startswith("[mh]") or "Error" in l or "Traceback" in l
+                    or l.startswith("  File") or l.strip().startswith(("raise", "^"))))
     if r.returncode != 0 or not os.path.exists(manifest):
         raise SystemExit("Blender conversion failed")
-    export_images = all_images(export_dir)
-    for slot, info in json.load(open(manifest, encoding="utf-8")).items():
-        process(slot, info, export_images, tex_dir)
+    for slot in json.load(open(manifest, encoding="utf-8")):
+        build(slot, export_dir, tex_dir)
     print(f"done -> {fbx}")
 
 

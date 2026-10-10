@@ -72,8 +72,9 @@ Shader "MEGATRONUS/Skin"
             {
                 half3 w = saturate(_ScatterColor.rgb * _ScatterWidth * saturate(curvature));
                 half3 wrapped = saturate((NdotL + w) / ((1.0h + w) * (1.0h + w)));
-                // Penumbra scattering: shadow edges pick up the scatter colour instead of going grey.
-                half3 sh = lerp(shadow.xxx, saturate(shadow * 2.0h).xxx * _ScatterColor.rgb + shadow, 0.35h * (1.0h - shadow));
+                // Penumbra scattering: shadow edges warm slightly instead of going grey, without adding energy
+                // (hair cards cast dense partial shadows over the scalp and forehead).
+                half3 sh = shadow + shadow * (1.0h - shadow) * (_ScatterColor.rgb - 0.45h) * 0.35h;
                 return wrapped * saturate(sh);
             }
 
@@ -120,7 +121,7 @@ Shader "MEGATRONUS/Skin"
                 half rough = saturate(mask.g * _Roughness);
                 half cavity = lerp(1.0h, mask.r, _CavityStrength);
                 half thickness = mask.b;
-                half curvature = CharCurvature(i.positionWS, Ngeo) * _CurvatureScale * 100.0h;
+                half curvature = CharCurvature(i.positionWS, Ngeo) * _CurvatureScale;
 
                 AmbientOcclusionFactor ao = GetScreenSpaceAmbientOcclusion(input.normalizedScreenSpaceUV);
                 half occlusion = min(cavity, ao.indirectAmbientOcclusion);

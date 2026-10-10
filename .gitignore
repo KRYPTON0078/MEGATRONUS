@@ -43,3 +43,8 @@ CYPHER/Assets/Screenshots.meta
 
 tools/_cache/
 __pycache__/
+
+# Unreal MetaHuman authoring project: only the .uproject and Config are tracked
+tools/ue/KryptonMH/*
+!tools/ue/KryptonMH/KryptonMH.uproject
+!tools/ue/KryptonMH/Config/

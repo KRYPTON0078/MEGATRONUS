@@ -376,7 +376,7 @@ namespace Cypher.EditorTools
                     c.loopTime = shouldLoop;
                     c.loopPose = shouldLoop;
                     c.lockRootRotation = true;
-                    c.keepOriginalOrientation = true;
+                    c.keepOriginalOrientation = false;
                     c.lockRootHeightY = true;
                     c.keepOriginalPositionY = true;
                     c.lockRootPositionXZ = true;
@@ -432,6 +432,91 @@ namespace Cypher.EditorTools
             { "RightUpperLeg", "UpperLeg.R" }, { "RightLowerLeg", "LowerLeg.R" }, { "RightFoot", "Foot.R" },
         };
 
+        // MetaHuman (Krypton_MH from tools/metahuman_to_unity.py): UE mannequin names among ~1100 twist,
+        // corrective and FACIAL_* joints that Unity's auto-mapper would otherwise pick from. Face joints stay unmapped.
+        static readonly string[,] MetaHumanHumanMap = BuildMetaHumanMap();
+
+        static string[,] BuildMetaHumanMap()
+        {
+            var map = new List<(string human, string bone)>
+            {
+                ("Hips", "pelvis"), ("Spine", "spine_01"), ("Chest", "spine_03"), ("UpperChest", "spine_05"),
+                ("Neck", "neck_01"), ("Head", "head"),
+            };
+            foreach (var (side, s) in new[] { ("Left", "l"), ("Right", "r") })
+            {
+                map.Add(($"{side}Shoulder", $"clavicle_{s}"));
+                map.Add(($"{side}UpperArm", $"upperarm_{s}"));
+                map.Add(($"{side}LowerArm", $"lowerarm_{s}"));
+                map.Add(($"{side}Hand", $"hand_{s}"));
+                map.Add(($"{side}UpperLeg", $"thigh_{s}"));
+                map.Add(($"{side}LowerLeg", $"calf_{s}"));
+                map.Add(($"{side}Foot", $"foot_{s}"));
+                map.Add(($"{side}Toes", $"ball_{s}"));
+                foreach (var (finger, bone) in new[] { ("Thumb", "thumb"), ("Index", "index"), ("Middle", "middle"),
+                                                       ("Ring", "ring"), ("Little", "pinky") })
+                {
+                    map.Add(($"{side} {finger} Proximal", $"{bone}_01_{s}"));
+                    map.Add(($"{side} {finger} Intermediate", $"{bone}_02_{s}"));
+                    map.Add(($"{side} {finger} Distal", $"{bone}_03_{s}"));
+                }
+            }
+            var result = new string[map.Count, 2];
+            for (int i = 0; i < map.Count; i++) { result[i, 0] = map[i].human; result[i, 1] = map[i].bone; }
+            return result;
+        }
+
+        static string MapBone(string[,] map, string human)
+        {
+            for (int i = 0; i < map.GetLength(0); i++)
+                if (map[i, 0] == human) return map[i, 1];
+            return null;
+        }
+
+        /// <summary>The model's rest skeleton with arms straightened sideways and legs straight down.</summary>
+        static SkeletonBone[] TPoseSkeleton(GameObject prefab, string[,] map)
+        {
+            var inst = (GameObject)Object.Instantiate(prefab);
+            inst.name = prefab.name;
+            try
+            {
+                inst.transform.SetPositionAndRotation(Vector3.zero, Quaternion.identity);
+                var all = inst.GetComponentsInChildren<Transform>(true);
+                Transform Bone(string human)
+                {
+                    string n = MapBone(map, human);
+                    return n == null ? null : all.FirstOrDefault(t => t.name == n);
+                }
+                var lateral = Vector3.ProjectOnPlane(
+                    Bone("RightUpperLeg").position - Bone("LeftUpperLeg").position, Vector3.up).normalized;
+                foreach (var (side, sign) in new[] { ("Left", -1f), ("Right", 1f) })
+                {
+                    var outward = lateral * sign;
+                    Align(Bone(side + "UpperArm"), Bone(side + "LowerArm"), outward);
+                    Align(Bone(side + "LowerArm"), Bone(side + "Hand"), outward);
+                    Align(Bone(side + "Hand"), Bone(side + " Middle Proximal"), outward);
+                    Align(Bone(side + "UpperLeg"), Bone(side + "LowerLeg"), Vector3.down);
+                    Align(Bone(side + "LowerLeg"), Bone(side + "Foot"), Vector3.down);
+                }
+                return all.Select(t => new SkeletonBone
+                {
+                    name = t.name, position = t.localPosition, rotation = t.localRotation, scale = t.localScale,
+                }).ToArray();
+            }
+            finally
+            {
+                Object.DestroyImmediate(inst);
+            }
+        }
+
+        static void Align(Transform bone, Transform child, Vector3 direction)
+        {
+            if (bone == null || child == null) return;
+            var current = child.position - bone.position;
+            if (current.sqrMagnitude < 1e-8f) return;
+            bone.rotation = Quaternion.FromToRotation(current.normalized, direction) * bone.rotation;
+        }
+
         /// <summary>Writes an explicit HumanDescription for known non-Mixamo rigs. True when it changed.</summary>
         static bool ApplyExplicitHumanMap(ModelImporter importer, string fbxPath)
         {
@@ -440,39 +525,51 @@ namespace Cypher.EditorTools
                 return false;
             var transforms = go.GetComponentsInChildren<Transform>(true);
             var names = new HashSet<string>(transforms.Select(t => t.name));
-            int count = QuaterniusHumanMap.GetLength(0);
-            for (int i = 0; i < count; i++)
-                if (!names.Contains(QuaterniusHumanMap[i, 1]))
-                    return false;
+            var map = new[] { MetaHumanHumanMap, QuaterniusHumanMap }.FirstOrDefault(m =>
+            {
+                for (int i = 0; i < m.GetLength(0); i++)
+                    if (!names.Contains(m[i, 1])) return false;
+                return true;
+            });
+            if (map == null)
+                return false;
+            int count = map.GetLength(0);
             // A foot outside its leg chain means the FBX predates the re-export; mapping cannot help.
-            var foot = transforms.First(t => t.name == "Foot.L");
-            if (foot.parent == null || foot.parent.name != "LowerLeg.L")
+            var foot = transforms.First(t => t.name == MapBone(map, "LeftFoot"));
+            if (foot.parent == null || foot.parent.name != MapBone(map, "LeftLowerLeg"))
             {
                 Debug.LogWarning("[MEGATRONUS] " + fbxPath + " has IK-parented feet; re-export it with tools/quaternius_reexport.py.");
                 return false;
             }
 
+            // MetaHumans bind in an A-pose; Humanoid retargeting measures muscles from the reference pose, so an
+            // A-pose reference over-rotates every clip's arms into the chest. Reference the same rig in T-pose.
+            var skeleton = map == MetaHumanHumanMap
+                ? TPoseSkeleton(go, map)
+                : transforms.Select(t => new SkeletonBone
+                {
+                    name = t.name, position = t.localPosition, rotation = t.localRotation, scale = t.localScale,
+                }).ToArray();
+
             var desc = importer.humanDescription;
             bool same = desc.human != null && desc.human.Length == count;
             for (int i = 0; same && i < count; i++)
-                same = desc.human.Any(h => h.humanName == QuaterniusHumanMap[i, 0] && h.boneName == QuaterniusHumanMap[i, 1]);
+                same = desc.human.Any(h => h.humanName == map[i, 0] && h.boneName == map[i, 1]);
+            string arm = MapBone(map, "LeftUpperArm");
+            var oldArm = (desc.skeleton ?? new SkeletonBone[0]).Where(b => b.name == arm).ToArray();
+            var newArm = skeleton.First(b => b.name == arm);
+            same &= oldArm.Length == 1 && Quaternion.Angle(oldArm[0].rotation, newArm.rotation) < 0.5f;
             if (same)
                 return false;
 
             var human = new HumanBone[count];
             for (int i = 0; i < count; i++)
             {
-                human[i] = new HumanBone { humanName = QuaterniusHumanMap[i, 0], boneName = QuaterniusHumanMap[i, 1] };
+                human[i] = new HumanBone { humanName = map[i, 0], boneName = map[i, 1] };
                 human[i].limit.useDefaultValues = true;
             }
             desc.human = human;
-            desc.skeleton = transforms.Select(t => new SkeletonBone
-            {
-                name = t.name,
-                position = t.localPosition,
-                rotation = t.localRotation,
-                scale = t.localScale,
-            }).ToArray();
+            desc.skeleton = skeleton;
             desc.hasTranslationDoF = false;
             importer.humanDescription = desc;
             return true;

@@ -16,6 +16,12 @@ namespace Cypher.CharacterSystem
         float nextBlink, blinkStart = -1f;
         bool doubleBlink;
 
+        // Primary blinks only: MetaHuman heads also carry corrective combos ("ElookUp_Eblink_L") that must stay at 0.
+        static readonly HashSet<string> PrimaryBlinks = new HashSet<string>
+        {
+            "eye_blink_l", "eye_blink_r", "eyeblinkleft", "eyeblinkright", "blink_l", "blink_r", "blink"
+        };
+
         void Start()
         {
             foreach (var r in GetComponentsInChildren<SkinnedMeshRenderer>(true))
@@ -25,7 +31,11 @@ namespace Cypher.CharacterSystem
                 for (int i = 0; i < mesh.blendShapeCount; i++)
                 {
                     string n = mesh.GetBlendShapeName(i).ToLowerInvariant();
-                    if (n.Contains("blink")) blinkShapes.Add((r, i));
+                    int sep = n.LastIndexOf("__", System.StringComparison.Ordinal);
+                    if (sep >= 0) n = n.Substring(sep + 2);
+                    int dot = n.LastIndexOf('.');
+                    if (dot >= 0) n = n.Substring(dot + 1);
+                    if (PrimaryBlinks.Contains(n)) blinkShapes.Add((r, i));
                 }
             }
             if (blinkShapes.Count == 0) enabled = false;
