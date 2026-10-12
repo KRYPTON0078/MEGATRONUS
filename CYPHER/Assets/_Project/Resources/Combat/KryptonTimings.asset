@@ -1,0 +1,220 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ba4f24ad9f061b04ab36e25df3c46949, type: 3}
+  m_Name: KryptonTimings
+  m_EditorClassIdentifier: 
+  entries:
+  - state: block
+    length: 1.7666668
+    hit: 0.7066667
+    limb: 0
+    reach: 0
+  - state: block_body
+    length: 3.4333334
+    hit: 1.3733333
+    limb: 0
+    reach: 0
+  - state: cross
+    length: 0.86666673
+    hit: 0.35629633
+    limb: 18
+    reach: 0.68591213
+  - state: death
+    length: 4.4
+    hit: 1.7600001
+    limb: 0
+    reach: 0
+  - state: dodge_back
+    length: 2.6666667
+    hit: 1.0666667
+    limb: 0
+    reach: 0
+  - state: dodge_retreat
+    length: 2.2333333
+    hit: 0.8933334
+    limb: 0
+    reach: 0
+  - state: dodge_right
+    length: 1.4333334
+    hit: 0.5733334
+    limb: 0
+    reach: 0
+  - state: elbow
+    length: 1.6666667
+    hit: 0.46296296
+    limb: 18
+    reach: 0.34459376
+  - state: fast_run
+    length: 0.53333336
+    hit: 0.21333335
+    limb: 0
+    reach: 0
+  - state: fight_idle
+    length: 3.3000002
+    hit: 1.32
+    limb: 0
+    reach: 0
+  - state: fight_idle_bounce
+    length: 2.966667
+    hit: 1.1866668
+    limb: 0
+    reach: 0
+  - state: finisher_knee
+    length: 2.6666667
+    hit: 1.1851852
+    limb: 6
+    reach: 0.692549
+  - state: getup
+    length: 8.333334
+    hit: 3.3333337
+    limb: 0
+    reach: 0
+  - state: hit_head
+    length: 1.4333334
+    hit: 0.5733334
+    limb: 0
+    reach: 0
+  - state: hit_head_light
+    length: 0.9333334
+    hit: 0.37333336
+    limb: 0
+    reach: 0
+  - state: hit_stomach
+    length: 1.2
+    hit: 0.48000002
+    limb: 0
+    reach: 0
+  - state: hook
+    length: 1
+    hit: 0.3888889
+    limb: 18
+    reach: 0.6278011
+  - state: idle
+    length: 9.933333
+    hit: 3.9733334
+    limb: 0
+    reach: 0
+  - state: jab
+    length: 1.0333334
+    hit: 0.5625926
+    limb: 17
+    reach: 0.7123996
+  - state: jog
+    length: 2.5666668
+    hit: 1.0266668
+    limb: 0
+    reach: 0
+  - state: kick_flying
+    length: 1.5000001
+    hit: 0.35000002
+    limb: 5
+    reach: 0.9270932
+  - state: kick_front
+    length: 1.6000001
+    hit: 1.1377779
+    limb: 5
+    reach: 0.8383357
+  - state: kick_high
+    length: 2
+    hit: 0.73333335
+    limb: 6
+    reach: 0.8689251
+  - state: kick_hurricane
+    length: 1.8333334
+    hit: 1.5277779
+    limb: 6
+    reach: 0.11535173
+  - state: kick_low
+    length: 1.5000001
+    hit: 0.6
+    limb: 6
+    reach: 0.832363
+  - state: kick_roundhouse
+    length: 1.6666667
+    hit: 0.8333333
+    limb: 6
+    reach: 0.90151364
+  - state: kick_side
+    length: 1.6000001
+    hit: 0.65777785
+    limb: 5
+    reach: 0.8883654
+  - state: kick_spinback
+    length: 2.0333335
+    hit: 0.8811112
+    limb: 6
+    reach: 0.9160995
+  - state: kick_spinflip
+    length: 3.7000003
+    hit: 1.9733336
+    limb: 5
+    reach: 0.75930333
+  - state: kick_thrust
+    length: 2.1666667
+    hit: 1.2518519
+    limb: 5
+    reach: 0.92014235
+  - state: knee
+    length: 2.266667
+    hit: 0.8562964
+    limb: 4
+    reach: 0.48340043
+  - state: knockdown
+    length: 2.1333334
+    hit: 0.8533334
+    limb: 0
+    reach: 0
+  - state: lead_hook
+    length: 1.2666668
+    hit: 0.5911111
+    limb: 17
+    reach: 0.6815535
+  - state: leg_sweep
+    length: 2.8666668
+    hit: 1.2740742
+    limb: 6
+    reach: 0.9104009
+  - state: punch_combo
+    length: 2.2
+    hit: 0.85555553
+    limb: 18
+    reach: 0.5062397
+  - state: roll
+    length: 2.3666668
+    hit: 0.9466667
+    limb: 0
+    reach: 0
+  - state: run
+    length: 0.70000005
+    hit: 0.28000003
+    limb: 0
+    reach: 0
+  - state: run_stop
+    length: 0.90000004
+    hit: 0.36
+    limb: 0
+    reach: 0
+  - state: run_turn180
+    length: 2.266667
+    hit: 0.90666676
+    limb: 0
+    reach: 0
+  - state: sprint
+    length: 0.53333336
+    hit: 0.21333335
+    limb: 0
+    reach: 0
+  - state: uppercut
+    length: 1.3333334
+    hit: 0.45925927
+    limb: 17
+    reach: 0.61289984

@@ -1,0 +1,27 @@
+var sign = GameObject.Find("Neon_CURFEW 23:00");
+if (sign == null) return "no sign";
+var sb = new System.Text.StringBuilder();
+foreach (var r in sign.GetComponentsInChildren<Renderer>())
+    sb.Append(r.name + ":" + (r.sharedMaterial != null ? r.sharedMaterial.shader.name : "null") + " ");
+var go = new GameObject("SignCam");
+var cam = go.AddComponent<Camera>();
+cam.nearClipPlane = 0.05f; cam.farClipPlane = 3000f; cam.fieldOfView = 50f;
+var rt = new RenderTexture(960, 540, 24);
+cam.targetTexture = rt;
+Vector3 c = sign.transform.position + Vector3.up * 3.5f;
+go.transform.position = c - sign.transform.forward * 7f + Vector3.up * 0.3f;
+go.transform.LookAt(c);
+cam.Render();
+RenderTexture.active = rt;
+var tex = new Texture2D(960, 540, TextureFormat.RGB24, false);
+tex.ReadPixels(new Rect(0, 0, 960, 540), 0, 0);
+tex.Apply();
+var path = System.IO.Path.GetFullPath(System.IO.Path.Combine(Application.dataPath, "../../tools/_cache/shots/sign.png"));
+System.IO.Directory.CreateDirectory(System.IO.Path.GetDirectoryName(path));
+System.IO.File.WriteAllBytes(path, tex.EncodeToPNG());
+RenderTexture.active = null;
+cam.targetTexture = null;
+UnityEngine.Object.Destroy(tex);
+UnityEngine.Object.Destroy(rt);
+UnityEngine.Object.Destroy(go);
+return sb.ToString();

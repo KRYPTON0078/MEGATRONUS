@@ -1,0 +1,11 @@
+var marker = UnityEngine.Object.FindAnyObjectByType<Cypher.Core.NeonPlazaMarker>();
+var kc = UnityEngine.Object.FindAnyObjectByType<Cypher.Player.KryptonController>();
+if (marker == null || kc == null) return "missing marker=" + (marker != null) + " player=" + (kc != null);
+var cc = kc.GetComponent<CharacterController>();
+if (cc != null) cc.enabled = false;
+Vector3 p = marker.transform.position + new Vector3(0f, 1.2f, -7f);
+kc.transform.position = p;
+kc.transform.rotation = Quaternion.LookRotation(Vector3.forward);
+if (cc != null) cc.enabled = true;
+var mm = Cypher.Systems.MissionManager.Instance;
+return "player at " + p + " step=" + (mm != null ? mm.Step.ToString() : "none");

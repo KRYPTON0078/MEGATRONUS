@@ -17,10 +17,45 @@ namespace Cypher.Systems
         public Color windowGlow = new Color(1f, 0.82f, 0.6f);
         public float windowIntensity = 2.2f;
 
+        [Tooltip("Rain-soaked ground at night: dark, glossy paving that streaks the neon.")]
+        public bool wetAtNight = true;
+
         void Awake()
         {
             Instance = this;
             if (night) LightWindows();
+            if (night && wetAtNight) WetGround();
+        }
+
+        void WetGround()
+        {
+            var wet = new Dictionary<Material, Material>();
+            foreach (var surf in GetComponentsInChildren<UmOsmSurface>())
+            {
+                if (!surf.isGround) continue;
+                var r = surf.GetComponent<MeshRenderer>();
+                if (r == null) continue;
+                var mats = r.sharedMaterials;
+                for (int i = 0; i < mats.Length; i++)
+                {
+                    var m = mats[i];
+                    if (m == null || !m.HasProperty("_Smoothness") || m.name.Contains("Water")) continue;
+                    if (!wet.TryGetValue(m, out var n))
+                    {
+                        bool soft = m.name.Contains("Grass") || m.name.Contains("Turf") || m.name.Contains("Ground");
+                        n = new Material(m) { name = m.name + "_Wet" };
+                        n.SetTexture("_MetallicGlossMap", null);
+                        n.DisableKeyword("_METALLICSPECGLOSSMAP");
+                        n.SetFloat("_Smoothness", soft ? 0.5f : 0.86f);
+                        n.SetColor("_BaseColor", m.GetColor("_BaseColor") * (soft ? 0.7f : 0.5f));
+                        if (n.HasProperty("_EnvironmentReflections")) n.SetFloat("_EnvironmentReflections", 1f);
+                        if (n.HasProperty("_SpecularHighlights")) n.SetFloat("_SpecularHighlights", 1f);
+                        wet[m] = n;
+                    }
+                    mats[i] = n;
+                }
+                r.sharedMaterials = mats;
+            }
         }
 
         void OnDestroy()

@@ -85,6 +85,7 @@ namespace Cypher.EditorTools
             var lighting = EnsureLightingSettings();
 
             KryptonHumanoidBuilder.BuildAndSavePrefab(PrefabsPath + "/Krypton.prefab", CreateLit);
+            MonsterBuilder.BuildAll();
             var dayProfile = CreateOrLoadVolumeProfile(SettingsPath + "/DayVolume.asset", night: false);
             var nightProfile = CreateOrLoadVolumeProfile(SettingsPath + "/NightVolume.asset", night: true);
 
@@ -381,25 +382,36 @@ namespace Cypher.EditorTools
             Ensure<Tonemapping>(t => t.mode.Override(TonemappingMode.ACES));
             Ensure<Bloom>(b =>
             {
-                b.intensity.Override(night ? 1.8f : 0.2f);
-                b.threshold.Override(night ? 0.55f : 1.1f);
+                b.intensity.Override(night ? 1.5f : 0.2f);
+                b.threshold.Override(night ? 0.8f : 1.1f);
+                b.scatter.Override(night ? 0.78f : 0.7f);
+                b.highQualityFiltering.Override(night);
             });
             Ensure<ColorAdjustments>(c =>
             {
-                c.contrast.Override(night ? 28f : 5f);
-                c.saturation.Override(night ? 12f : 0f);
+                c.postExposure.Override(0f);
+                c.contrast.Override(night ? 22f : 5f);
+                c.saturation.Override(night ? 18f : 0f);
+                // Mild cool cast only: a strong blue filter kills the magenta neon.
                 c.colorFilter.Override(night
-                    ? new Color(0.45f, 0.7f, 1.15f)
+                    ? new Color(0.82f, 0.9f, 1.05f)
                     : new Color(1f, 0.97f, 0.9f));
             });
-            Ensure<Vignette>(v => v.intensity.Override(night ? 0.42f : 0.15f));
+            Ensure<Vignette>(v => v.intensity.Override(night ? 0.38f : 0.15f));
 
             if (night)
             {
-                Ensure<ChromaticAberration>(ch => ch.intensity.Override(0.18f));
+                // Teal shadows, magenta-warm highlights.
+                Ensure<SplitToning>(s =>
+                {
+                    s.shadows.Override(new Color(0.1f, 0.55f, 0.6f));
+                    s.highlights.Override(new Color(0.85f, 0.35f, 0.6f));
+                    s.balance.Override(-15f);
+                });
+                Ensure<ChromaticAberration>(ch => ch.intensity.Override(0.14f));
                 Ensure<FilmGrain>(g =>
                 {
-                    g.intensity.Override(0.3f);
+                    g.intensity.Override(0.22f);
                     g.type.Override(FilmGrainLookup.Medium1);
                 });
             }
@@ -491,10 +503,13 @@ namespace Cypher.EditorTools
 
             // The narrated sequence itself.
             var seq = new GameObject("IntroStorySequence").AddComponent<IntroStorySequence>();
-            var clips = new AudioClip[IntroTexts.Length];
+            var introLines = Cypher.Story.StoryScript.Seq("intro");
+            var introTexts = introLines.Length == 12 ? introLines.Select(l => l.text).ToArray() : IntroTexts;
+            var clips = new AudioClip[introTexts.Length];
             for (int i = 0; i < clips.Length; i++)
-                clips[i] = AssetDatabase.LoadAssetAtPath<AudioClip>(
-                    $"Assets/_Project/Audio/Narration/beat_{i + 1:00}.wav");
+                clips[i] = introLines.Length == 12
+                    ? AssetDatabase.LoadAssetAtPath<AudioClip>($"Assets/_Project/Resources/Voice/{introLines[i].id}.wav")
+                    : AssetDatabase.LoadAssetAtPath<AudioClip>($"Assets/_Project/Audio/Narration/beat_{i + 1:00}.wav");
 
             var from = new[]
             {
@@ -528,7 +543,7 @@ namespace Cypher.EditorTools
                 }
             }
 
-            seq.SetBeats(IntroTexts, clips, from, to, look);
+            seq.SetBeats(introTexts, clips, from, to, look);
 
             // Start the camera at the first waypoint so frame 1 is composed.
             if (Camera.main != null)
@@ -660,18 +675,14 @@ namespace Cypher.EditorTools
             systems.AddComponent<PhotoMode>();
             systems.AddComponent<ForceDayOnLoad>();
 
-            // Mission 1 trigger zones at real UM landmarks (N6 / Library E2 / FST E11).
+            // Mission 1 trigger zones at real UM landmarks (N6 registry, FST E11). The study step is
+            // Zhang Xian's call on the walk between them.
             AddMissionTrigger("Trigger_Enroll_N6", MissionTriggerKind.Enroll,
                 new Vector3(12f, 1.5f, -26f), new Vector3(8f, 3f, 5f), UmLandmark.AdminN6);
-            AddMissionTrigger("Trigger_Study_Library", MissionTriggerKind.Study,
-                new Vector3(0f, 1.5f, 31f), new Vector3(11f, 3f, 6f), UmLandmark.Library);
             AddMissionTrigger("Trigger_Quiz_FST", MissionTriggerKind.Quiz,
                 new Vector3(26f, 1.5f, -3f), new Vector3(8f, 3f, 5f), UmLandmark.FstE11);
 
-            // Story V2 texture: Rectorate curfew PA + Daniel's redacted case file near N6.
-            var curfew = systems.AddComponent<CurfewBroadcast>();
-            curfew.SetClip(AssetDatabase.LoadAssetAtPath<AudioClip>(
-                "Assets/_Project/Audio/Narration/curfew_broadcast.wav"));
+            // Daniel's redacted case file near N6.
             var caseFile = CaseFilePickup.Spawn(new Vector3(17f, 0f, -22f));
             TryAnchorLandmark(caseFile.gameObject, UmLandmark.CaseFileN6, 1.0);
 
@@ -712,42 +723,15 @@ namespace Cypher.EditorTools
             AddReflectionProbe("Probe_NeonPlaza", new Vector3(0f, 3f, 20f), new Vector3(24f, 10f, 24f));
             AddReflectionProbe("Probe_FSTSpine", new Vector3(14f, 3f, 12f), new Vector3(22f, 8f, 12f));
 
-            var grua = GameObject.CreatePrimitive(PrimitiveType.Cube);
-            grua.name = "GruaFera";
-            grua.transform.position = new Vector3(18f, 4f, 12f);
-            grua.transform.localScale = new Vector3(5f, 8f, 5f);
-            Object.DestroyImmediate(grua.GetComponent<Collider>());
-            grua.AddComponent<BoxCollider>();
-            grua.AddComponent<GruaFera>();
-            grua.GetComponent<Renderer>().sharedMaterial = CreateLit(new Color(0.8f, 0.2f, 0.1f), true, new Color(1f, 0.25f, 0.05f) * 2f, 0.5f);
-            TryAnchorLandmark(grua, UmLandmark.GruaE11, 4.0);
-
-            var extract = GameObject.CreatePrimitive(PrimitiveType.Cube);
-            extract.name = "ExtractZone_RC";
-            extract.transform.position = new Vector3(-14f, 0.5f, 0f);
-            extract.transform.localScale = new Vector3(5f, 1f, 5f);
-            Object.DestroyImmediate(extract.GetComponent<Collider>());
-            var extCol = extract.AddComponent<BoxCollider>();
-            extCol.isTrigger = true;
-            extract.AddComponent<ExtractZone>();
-            extract.GetComponent<Renderer>().sharedMaterial = CreateLit(new Color(0.1f, 1f, 0.5f), true, new Color(0.2f, 1f, 0.5f) * 2f, 0.7f);
-            TryAnchorLandmark(extract, UmLandmark.ExtractRc, 0.5);
-
-            var bossDoor = GameObject.CreatePrimitive(PrimitiveType.Cube);
-            bossDoor.name = "BossEntrance_BERMA";
-            bossDoor.transform.position = new Vector3(26f, 1.5f, 22f);
-            bossDoor.transform.localScale = new Vector3(3.5f, 3f, 1.2f);
-            Object.DestroyImmediate(bossDoor.GetComponent<Collider>());
-            var doorCol = bossDoor.AddComponent<BoxCollider>();
-            doorCol.isTrigger = true;
-            bossDoor.AddComponent<BossEntrance>();
-            bossDoor.GetComponent<Renderer>().sharedMaterial = CreateLit(new Color(1f, 0.35f, 0.1f), true, new Color(1f, 0.3f, 0f) * 3f, 0.8f);
-            TryAnchorLandmark(bossDoor, UmLandmark.BossDoorE11, 1.5);
-
+            // The Chapter 1 night is the plaza hunt; the old Grua cube, extract pad and boss door
+            // would teleport the player out mid-story.
             var plaza = new GameObject("NeonPlazaMarker");
             plaza.transform.position = new Vector3(0f, 0.1f, 20f);
             plaza.AddComponent<NeonPlazaMarker>();
+            plaza.AddComponent<NightDressing>();
             TryAnchorLandmark(plaza, UmLandmark.Plaza, 0.2);
+
+            new GameObject("NightRain").AddComponent<NightRain>();
 
             EditorSceneManager.SaveScene(scene, ScenesPath + "/Campus_Night.unity");
         }

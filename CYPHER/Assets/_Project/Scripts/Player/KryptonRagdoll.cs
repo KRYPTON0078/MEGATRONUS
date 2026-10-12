@@ -14,6 +14,9 @@ namespace Cypher.Player
 
         public bool Active { get; private set; }
 
+        readonly List<Component> added = new List<Component>();
+        readonly List<Behaviour> disabled = new List<Behaviour>();
+
         struct Part
         {
             public HumanBodyBones bone, end;
@@ -61,12 +64,13 @@ namespace Cypher.Player
                 body.mass = totalMass * part.massShare;
                 body.interpolation = RigidbodyInterpolation.Interpolate;
                 body.collisionDetectionMode = CollisionDetectionMode.ContinuousSpeculative;
-                AddCollider(anim, bone, part, height);
+                added.Add(AddCollider(anim, bone, part, height));
                 bodies[part.bone] = body;
 
                 if (bodies.TryGetValue(part.parent, out var parentBody))
                 {
                     var joint = bone.gameObject.AddComponent<CharacterJoint>();
+                    added.Add(joint);
                     joint.connectedBody = parentBody;
                     joint.enableProjection = true;
                     Vector3 along = SegmentDirection(anim, bone, part);
@@ -89,26 +93,60 @@ namespace Cypher.Player
                 for (int j = i + 1; j < colliders.Count; j++)
                     Physics.IgnoreCollision(colliders[i], colliders[j]);
 
+            disabled.Clear();
             foreach (var behaviour in GetComponentsInChildren<MonoBehaviour>())
             {
                 if (behaviour == this || behaviour is PlayerHealth)
                     continue;
-                if (behaviour is KryptonController || behaviour is KryptonAnimatorDriver || behaviour is KryptonBodyIK
-                    || behaviour is KryptonCombat)
+                if ((behaviour is KryptonController || behaviour is KryptonAnimatorDriver || behaviour is KryptonBodyIK
+                    || behaviour is KryptonCombat) && behaviour.enabled)
+                {
                     behaviour.enabled = false;
+                    disabled.Add(behaviour);
+                }
             }
             anim.enabled = false;
             if (cc != null)
                 cc.enabled = false;
 
-            Vector3 push = hitDirection.sqrMagnitude > 1e-4f ? hitDirection.normalized * impulse : Vector3.zero;
+            Vector3 push = hitDirection.sqrMagnitude > 1e-4f ? hitDirection : Vector3.zero;
+            if (push.sqrMagnitude > 1f) push = push.normalized * Mathf.Min(push.magnitude, 14f);
+            else push *= impulse;
             foreach (var body in bodies.Values)
             {
+                added.Add(body);
                 body.linearVelocity = velocity;
                 body.AddForce(push, ForceMode.VelocityChange);
             }
             Active = true;
             return true;
+        }
+
+        /// <summary>Back to an animated character (checkpoint respawn): strips the physics and re-enables control.</summary>
+        public void Deactivate()
+        {
+            if (!Active)
+                return;
+            foreach (var c in added)
+                if (c is CharacterJoint) Destroy(c);
+            foreach (var c in added)
+                if (c is Collider) Destroy(c);
+            foreach (var c in added)
+                if (c is Rigidbody) Destroy(c);
+            added.Clear();
+            var anim = GetComponentInChildren<Animator>(true);
+            if (anim != null)
+            {
+                anim.enabled = true;
+                anim.Rebind();
+            }
+            var cc = GetComponent<CharacterController>();
+            if (cc != null)
+                cc.enabled = true;
+            foreach (var b in disabled)
+                if (b != null) b.enabled = true;
+            disabled.Clear();
+            Active = false;
         }
 
         static Vector3 SegmentDirection(Animator anim, Transform bone, Part part)
@@ -117,7 +155,7 @@ namespace Cypher.Player
             return end != null ? (end.position - bone.position).normalized : anim.transform.up;
         }
 
-        static void AddCollider(Animator anim, Transform bone, Part part, float height)
+        static Collider AddCollider(Animator anim, Transform bone, Part part, float height)
         {
             float scale = Mathf.Max(bone.lossyScale.x, 1e-4f);
             var end = part.end != HumanBodyBones.LastBone ? anim.GetBoneTransform(part.end) : null;
@@ -126,7 +164,7 @@ namespace Cypher.Player
                 var sphere = bone.gameObject.AddComponent<SphereCollider>();
                 sphere.radius = part.radius * height * 1.6f / scale;
                 sphere.center = bone.InverseTransformPoint(bone.position + anim.transform.up * part.radius * height);
-                return;
+                return sphere;
             }
 
             Vector3 local = bone.InverseTransformPoint(end.position);
@@ -138,6 +176,7 @@ namespace Cypher.Player
             capsule.radius = part.radius * height / scale;
             capsule.height = local.magnitude + capsule.radius * 2f;
             capsule.center = local * 0.5f;
+            return capsule;
         }
     }
 }

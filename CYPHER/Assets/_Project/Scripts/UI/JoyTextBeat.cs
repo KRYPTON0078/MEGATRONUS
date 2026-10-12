@@ -1,24 +1,24 @@
 ﻿using UnityEngine;
+using Cypher.Story;
 using Cypher.Systems;
 
 namespace Cypher.UI
 {
     /// <summary>
-    /// One Joy text / romance beat for Taipa outing (Ch1 youth stub).
+    /// Opening phone text from Z.X. on the day campus, with a reply choice (keys 1 / 2).
+    /// "Who is this?" raises the Zhang Xian bond; both replies get a text back.
     /// </summary>
     public class JoyTextBeat : MonoBehaviour
     {
         [SerializeField] bool shown;
-        [TextArea] [SerializeField] string joyMessage =
-            "Unknown number: The manuscripts keep rewriting themselves. Meet me at Rua da Cunha? - Z.X.";
-        [TextArea] [SerializeField] string choiceA = "I'll be there.";
-        [TextArea] [SerializeField] string choiceB = "After the midterm.";
 
         bool waitingForChoice;
+        string reply;
+        float replyUntil;
+        float shownAt;
 
         void Start()
         {
-            // Auto-show once when day campus loads so the romance beat is findable.
             Invoke(nameof(TriggerBeat), 1.5f);
         }
 
@@ -26,51 +26,69 @@ namespace Cypher.UI
         {
             if (shown)
                 return;
-
             shown = true;
             waitingForChoice = true;
-            visibleHint = true;
-            Debug.Log($"[MEGATRONUS] SMS â€” {joyMessage}");
-            Debug.Log($"[MEGATRONUS] [1] {choiceA}  [2] {choiceB}");
-        }
-
-        bool visibleHint;
-
-        void OnGUI()
-        {
-            if (!visibleHint || !waitingForChoice)
-                return;
-
-            GUILayout.BeginArea(new Rect(Screen.width * 0.5f - 200f, 40f, 400f, 140f), "Zhang Xian - Text", "window");
-            GUILayout.Label(joyMessage);
-            if (GUILayout.Button("1) " + choiceA))
-                Resolve(true);
-            if (GUILayout.Button("2) " + choiceB))
-                Resolve(false);
-            GUILayout.EndArea();
+            shownAt = Time.unscaledTime;
         }
 
         void Update()
         {
             if (!waitingForChoice)
                 return;
-
             if (Input.GetKeyDown(KeyCode.Alpha1))
                 Resolve(true);
-            if (Input.GetKeyDown(KeyCode.Alpha2))
+            else if (Input.GetKeyDown(KeyCode.Alpha2))
                 Resolve(false);
+            // Never sit on top of a voiced scene, and do not wait forever for a reply.
+            else if (Time.unscaledTime - shownAt > 20f || (DialogueDirector.Instance != null && DialogueDirector.Instance.IsPlaying))
+            {
+                waitingForChoice = false;
+                reply = null;
+            }
         }
 
-        void Resolve(bool goNow)
+        void Resolve(bool askWho)
         {
             waitingForChoice = false;
-            visibleHint = false;
-            Debug.Log(goNow
-                ? "[MEGATRONUS] You: I'll be there. (Zhang Xian Laco +1)"
-                : "[MEGATRONUS] You: After the midterm. (Zhang Xian understands)");
-
-            if (goNow && ResonanceState.Instance != null)
+            reply = StoryScript.Get(askWho ? "text_a_reply" : "text_b_reply").text;
+            replyUntil = Time.unscaledTime + 5f;
+            if (askWho && ResonanceState.Instance != null)
                 ResonanceState.Instance.SetJoyRank(ResonanceState.Instance.JoySocialRank + 1);
+        }
+
+        GUIStyle head, body, choice;
+
+        void OnGUI()
+        {
+            bool showReply = reply != null && Time.unscaledTime < replyUntil;
+            if (!waitingForChoice && !showReply)
+                return;
+
+            head ??= new GUIStyle(GUI.skin.label) { fontSize = 13, fontStyle = FontStyle.Bold, normal = { textColor = new Color(1f, 0.35f, 0.8f) } };
+            body ??= new GUIStyle(GUI.skin.label) { fontSize = 16, wordWrap = true, normal = { textColor = new Color(0.95f, 0.97f, 1f) } };
+            choice ??= new GUIStyle(GUI.skin.label) { fontSize = 15, fontStyle = FontStyle.Bold, normal = { textColor = new Color(0.4f, 0.95f, 1f) } };
+
+            float w = 380f, h = waitingForChoice ? 190f : 110f;
+            float slide = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01((Time.unscaledTime - shownAt) / 0.35f));
+            var r = new Rect(Screen.width - (w + 28f) * slide, 120f, w, h);
+
+            GUI.color = new Color(0.03f, 0.03f, 0.07f, 0.82f);
+            GUI.DrawTexture(r, Texture2D.whiteTexture);
+            GUI.color = new Color(1f, 0.35f, 0.8f, 1f);
+            GUI.DrawTexture(new Rect(r.x, r.y, r.width, 3f), Texture2D.whiteTexture);
+            GUI.color = Color.white;
+
+            GUI.Label(new Rect(r.x + 16f, r.y + 10f, w - 32f, 20f), "UNKNOWN NUMBER  -  NEW MESSAGE", head);
+            if (waitingForChoice)
+            {
+                GUI.Label(new Rect(r.x + 16f, r.y + 32f, w - 32f, 96f), StoryScript.Get("text_01").text, body);
+                GUI.Label(new Rect(r.x + 16f, r.y + 132f, w - 32f, 22f), "[1]  " + StoryScript.Get("text_a").text, choice);
+                GUI.Label(new Rect(r.x + 16f, r.y + 156f, w - 32f, 22f), "[2]  " + StoryScript.Get("text_b").text, choice);
+            }
+            else
+            {
+                GUI.Label(new Rect(r.x + 16f, r.y + 34f, w - 32f, 70f), reply, body);
+            }
         }
     }
 }

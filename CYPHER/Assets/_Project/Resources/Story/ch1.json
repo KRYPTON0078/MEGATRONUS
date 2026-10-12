@@ -1,0 +1,70 @@
+{
+  "lines": [
+    { "id": "intro_01", "speaker": "NARRATOR", "text": "Macau. Hengqin Island. Forty thousand students sleep on the University of Macau campus tonight... and not one of them knows what sleeps underneath." },
+    { "id": "intro_02", "speaker": "NARRATOR", "text": "Long before the bridges and the neon, the Pearl River delta belonged to the Titans. Salt-giants that swallowed ships whole. The fishermen called those centuries the Age of Hunger." },
+    { "id": "intro_03", "speaker": "NARRATOR", "text": "Then came the first engineers. They did not pray. They calculated. They forged the SELO, a seal of iron verse and burning geometry, and sank it beneath the river mud." },
+    { "id": "intro_04", "speaker": "NARRATOR", "text": "The Titans went quiet. The legend became festival masks. And five centuries later, directly on top of the seal... somebody built a university." },
+    { "id": "intro_05", "speaker": "NARRATOR", "text": "But a seal is a machine, and every machine needs maintenance. After the last lab light dies, the Selo leaks Essencia, the raw current of the old world. Where it pools, things wake up." },
+    { "id": "intro_06", "speaker": "NARRATOR", "text": "So the university keeps a curfew. Twenty-two hundred hours. No exceptions. The official reason is campus maintenance. The official reason is a lie." },
+    { "id": "intro_07", "speaker": "NARRATOR", "text": "Three years ago, a fourth-year engineering student named Daniel broke curfew. Security footage shows him walking toward the lake at 23:47. Then the footage shows nothing. Not even the lake." },
+    { "id": "intro_08", "speaker": "NARRATOR", "text": "The file says voluntary withdrawal. His room was emptied by morning. His phone number was reassigned. His face was removed from the class photo." },
+    { "id": "intro_09", "speaker": "NARRATOR", "text": "His little brother kept the only uncut copy of that photo. Today that brother arrives on campus with a scholarship letter, a staff in a gym bag, and a question nobody will answer." },
+    { "id": "intro_10", "speaker": "NARRATOR", "text": "His name is KRYPTON. First year. Faculty of Science and Technology. Steel in his blood. A fracture in his soul." },
+    { "id": "intro_11", "speaker": "ZHANG XIAN", "text": "You have your brother's walk, you know. Same shoulders. Same anger. Enroll. Pass the quiz. And at ten o'clock tonight, don't be indoors. Be ready." },
+    { "id": "intro_12", "speaker": "NARRATOR", "text": "This is his campus. His hunt. This... is MEGATRONUS." },
+
+    { "id": "text_01", "speaker": "UNKNOWN NUMBER", "text": "The manuscripts in the library rewrote themselves again last night. This time they wrote your name. N6 is 120 metres north. Enroll before they notice you. - Z.X." },
+    { "id": "text_a", "speaker": "KRYPTON", "text": "Who is this?" },
+    { "id": "text_a_reply", "speaker": "UNKNOWN NUMBER", "text": "Someone who owes Daniel. Walk." },
+    { "id": "text_b", "speaker": "KRYPTON", "text": "On my way." },
+    { "id": "text_b_reply", "speaker": "UNKNOWN NUMBER", "text": "Good. Walk like you belong here. You do." },
+
+    { "id": "enroll_01", "speaker": "REGISTRAR", "text": "Next, please. Name and faculty?" },
+    { "id": "enroll_02", "speaker": "KRYPTON", "text": "Krypton. Science and Technology. Engineering." },
+    { "id": "enroll_03", "speaker": "REGISTRAR", "text": "Krypton... that's strange. The system says you are already enrolled." },
+    { "id": "enroll_04", "speaker": "KRYPTON", "text": "I got off the bus twenty minutes ago." },
+    { "id": "enroll_05", "speaker": "REGISTRAR", "text": "Enrolled three years ago. Same student number as... I'm sorry. The system must have recycled a number." },
+    { "id": "enroll_06", "speaker": "KRYPTON", "text": "Daniel's number." },
+    { "id": "enroll_07", "speaker": "REGISTRAR", "text": "I'm not allowed to say that name. Listen to me. The engineering quiz is at E11, back down the avenue. The quiz decides who stays after dark. Pass it, and you will understand. Fail it, and please, go home." },
+    { "id": "enroll_08", "speaker": "KRYPTON", "text": "Who stays after dark?" },
+    { "id": "enroll_09", "speaker": "REGISTRAR", "text": "Enrolled. Welcome to UM. And Krypton... the curfew isn't for your safety. It's for theirs." },
+
+    { "id": "call_01", "speaker": "ZHANG XIAN", "text": "So she told you about the number. Good. Keep walking. E11, back down the avenue." },
+    { "id": "call_02", "speaker": "KRYPTON", "text": "Who are you? How do you know my brother?" },
+    { "id": "call_03", "speaker": "ZHANG XIAN", "text": "I'm the reason your scholarship letter arrived. Listen. The quiz is not a quiz. Every question is a verse of the Selo, translated into engineering." },
+    { "id": "call_04", "speaker": "ZHANG XIAN", "text": "Ohm's law. Newton. Conservation of energy. The first engineers built the seal out of exactly those rules. Answer right, and the seal reads you as one of its makers." },
+    { "id": "call_05", "speaker": "KRYPTON", "text": "And if I answer wrong?" },
+    { "id": "call_06", "speaker": "ZHANG XIAN", "text": "Then it reads you as food. I'll strike out the obvious traps for you. The rest is on you." },
+    { "id": "call_07", "speaker": "ZHANG XIAN", "text": "Daniel passed with full marks. That's why it let him in. It's also why it never let him out." },
+    { "id": "call_08", "speaker": "KRYPTON", "text": "He's alive?" },
+    { "id": "call_09", "speaker": "ZHANG XIAN", "text": "Pass first. Questions after dark." },
+
+    { "id": "quiz_fail", "speaker": "ZHANG XIAN", "text": "Again. Slower. Breathe. The seal is patient. The things under it are not." },
+    { "id": "quiz_pass", "speaker": "ZHANG XIAN", "text": "Verse accepted. It read you, Krypton. Now look at the sun." },
+    { "id": "dusk_01", "speaker": "NARRATOR", "text": "The sun dropped behind the Lotus Bridge four hours early. Every student on campus walked indoors at the same moment, like a switch had been thrown. Every student but one." },
+
+    { "id": "night_01", "speaker": "ZHANG XIAN", "text": "Welcome to the night campus, little engineer. Look up." },
+    { "id": "night_02", "speaker": "KRYPTON", "text": "The rain... it's falling upwards." },
+    { "id": "night_03", "speaker": "ZHANG XIAN", "text": "Essencia. It's pooling at the fountain plaza, and they'll come to drink. Use your legs, not just your fists. Daniel always said you kick like a mule." },
+
+    { "id": "wave1_done_01", "speaker": "KRYPTON", "text": "This one is wearing a lanyard. University of Macau. Withdrawn, 2019." },
+    { "id": "wave1_done_02", "speaker": "ZHANG XIAN", "text": "Now you're starting to understand. Every voluntary withdrawal for fifty years. The seal doesn't kill curfew breakers. It keeps them." },
+
+    { "id": "wave2_start", "speaker": "ZHANG XIAN", "text": "The big ones are older. Dodge the wind-up, punish the recovery. Don't trade hits with them." },
+    { "id": "wave2_done_01", "speaker": "KRYPTON", "text": "If they're students... is Daniel one of them?" },
+    { "id": "wave2_done_02", "speaker": "ZHANG XIAN", "text": "No. Daniel is the reason there were only forty of them instead of four hundred. He has been holding the door from the other side for three years." },
+
+    { "id": "wave3_start", "speaker": "ZHANG XIAN", "text": "They're pouring out of the plaza now. All of them. Keep moving, keep kicking." },
+
+    { "id": "boss_01", "speaker": "ZHANG XIAN", "text": "Hear that? Steel on steel. That's not a student. That's a Warden, the seal's own immune system. It has been watching you fight." },
+    { "id": "boss_02", "speaker": "KRYPTON", "text": "Then let it watch this." },
+    { "id": "boss_phase2", "speaker": "ZHANG XIAN", "text": "It's calling the others back. Clear the small ones, then go for its legs." },
+    { "id": "boss_phase3", "speaker": "KRYPTON", "text": "Daniel. If you're holding that door... hold it a little longer." },
+    { "id": "boss_dead", "speaker": "ZHANG XIAN", "text": "It dropped something. A page. Krypton, don't read it here. Bring it to me." },
+
+    { "id": "end_01", "speaker": "DANIEL", "text": "K. If you're reading this, you passed. I knew you would. I can't hold the door forever, so listen carefully." },
+    { "id": "end_02", "speaker": "DANIEL", "text": "Don't trust anyone who knows your name before you say it. Not the Registrar. Not the Rectorate. And especially not Z.X." },
+    { "id": "end_03", "speaker": "DANIEL", "text": "She wrote the curfew." },
+    { "id": "end_04", "speaker": "ZHANG XIAN", "text": "You read it, didn't you. Fine. Then you know half of it. Come to the library tomorrow night, and I'll show you the other half. He's waiting for you." }
+  ]
+}

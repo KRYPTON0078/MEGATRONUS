@@ -1,4 +1,4 @@
-#if UNITY_EDITOR
+﻿#if UNITY_EDITOR
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
@@ -195,7 +195,7 @@ namespace Cypher.EditorTools
             if (!AssetDatabase.IsValidFolder(MixamoDir))
                 return null;
 
-            // Character body + Anims/** — never pick _Retired junk.
+            // Character body + Anims/** â€” never pick _Retired junk.
             var fbxPaths = Directory.GetFiles(MixamoDir, "*.fbx", SearchOption.AllDirectories)
                 .Concat(Directory.GetFiles(MixamoDir, "*.FBX", SearchOption.AllDirectories))
                 .Select(p => p.Replace('\\', '/'))
@@ -265,6 +265,16 @@ namespace Cypher.EditorTools
 
             var clips = new KryptonClipSet(fbxPaths, charPath);
             var profile = root.AddComponent<KryptonLocomotionProfile>();
+            if (clips.HasMixamoCombat)
+            {
+                BuildActionRig(anim, clips, profile);
+                if (anim.isHuman)
+                    model.AddComponent<KryptonBodyIK>();
+                Debug.Log($"[MEGATRONUS] Krypton built from humanoid {Path.GetFileName(charPath)} with the Mixamo action set " +
+                          $"({clips.Mx.Count} clips; stride walk={profile.walkClipSpeed:F2} run={profile.runClipSpeed:F2} " +
+                          $"top={profile.sprintClipSpeed:F2} m/s)");
+                return root;
+            }
             float walk = MeasureStrideSpeed(anim, clips.Walk);
             float run = MeasureStrideSpeed(anim, clips.Run);
             float sprint = MeasureStrideSpeed(anim, clips.Sprint);
@@ -301,7 +311,7 @@ namespace Cypher.EditorTools
             return false;
         }
 
-        static void EnsureUrpLitOnRenderers(GameObject model)
+        internal static void EnsureUrpLitOnRenderers(GameObject model)
         {
             // Jammo ships Built-in materials; remap to URP Lit while keeping textures.
             var urp = Shader.Find("Universal Render Pipeline/Lit") ?? Shader.Find("Standard");
@@ -329,7 +339,7 @@ namespace Cypher.EditorTools
             }
         }
 
-        static Avatar ConfigureHumanoid(string fbxPath, Avatar sourceAvatar, bool keepMaterials)
+        internal static Avatar ConfigureHumanoid(string fbxPath, Avatar sourceAvatar, bool keepMaterials)
         {
             var importer = AssetImporter.GetAtPath(fbxPath) as ModelImporter;
             if (importer == null)
@@ -369,21 +379,36 @@ namespace Cypher.EditorTools
                 {
                     int bar = c.name.LastIndexOf('|');
                     if (bar >= 0) c.name = c.name.Substring(bar + 1);
+                    // Mixamo exports name every take "mixamo.com": name the clip after its file instead.
+                    if (c.name == "mixamo.com" || clips.Length == 1 && c.name.StartsWith("Take"))
+                        c.name = MixamoClipName(fbxPath);
                     var cn = c.name.ToLowerInvariant();
-                    bool shouldLoop = cn.EndsWith("_loop") || cn.Contains("idle") || cn.Contains("walk")
+                    bool oneShot = cn.Contains("stop") || cn.Contains("turn") || cn.Contains("death")
+                                   || cn.Contains("attack") || cn.Contains("getup");
+                    bool shouldLoop = !oneShot && (cn.EndsWith("_loop") || cn.Contains("idle") || cn.Contains("walk")
                                       || cn.Contains("run") || cn.Contains("sprint") || cn.Contains("jog")
-                                      || cn.Contains("fast");
+                                      || cn.Contains("fast"));
                     c.loopTime = shouldLoop;
                     c.loopPose = shouldLoop;
-                    c.lockRootRotation = true;
+                    // A pivot clip turns the body; the controller turns the transform, so its root yaw is discarded.
+                    c.lockRootRotation = !cn.Contains("turn180");
                     c.keepOriginalOrientation = false;
                     c.lockRootHeightY = true;
                     c.keepOriginalPositionY = true;
                     c.lockRootPositionXZ = true;
                     c.keepOriginalPositionXZ = true;
                 }
-                importer.clipAnimations = clips;
-                dirty = true;
+                var current = importer.clipAnimations;
+                bool same = current != null && current.Length == clips.Length;
+                for (int i = 0; same && i < clips.Length; i++)
+                    same = current[i].name == clips[i].name && current[i].loopTime == clips[i].loopTime
+                           && current[i].lockRootRotation == clips[i].lockRootRotation
+                           && current[i].lockRootHeightY && current[i].lockRootPositionXZ;
+                if (!same)
+                {
+                    importer.clipAnimations = clips;
+                    dirty = true;
+                }
             }
 
             if (keepMaterials)
@@ -404,6 +429,13 @@ namespace Cypher.EditorTools
                 importer.SaveAndReimport();
 
             return AssetDatabase.LoadAllAssetsAtPath(fbxPath).OfType<Avatar>().FirstOrDefault();
+        }
+
+        /// <summary>"Anims/Mixamo/mx_kick_high.fbx" -> "kick_high"; "Monsters/Mutant/Mutant_roar.fbx" -> "Mutant_roar".</summary>
+        public static string MixamoClipName(string fbxPath)
+        {
+            var n = Path.GetFileNameWithoutExtension(fbxPath);
+            return n.StartsWith("mx_") ? n.Substring(3) : n;
         }
 
         static bool SameSkeleton(string fbxA, string fbxB)
@@ -582,6 +614,10 @@ namespace Cypher.EditorTools
                 AttackHeavy, Dodge, Hit, Die;
             /// <summary>Light-attack chain (KryptonCombat's 3-hit combo); at least one entry when any strike exists.</summary>
             public readonly AnimationClip[] Combo;
+            /// <summary>Mixamo action set from Anims/Mixamo/mx_*.fbx, keyed by clip name (jab, kick_high, roll...).</summary>
+            public readonly Dictionary<string, AnimationClip> Mx = new Dictionary<string, AnimationClip>();
+            public bool HasMixamoCombat => Mx.ContainsKey("jab") && Mx.ContainsKey("kick_roundhouse") && Mx.ContainsKey("run");
+            public AnimationClip Mix(string key) => Mx.TryGetValue(key, out var c) ? c : null;
             readonly List<string> fbxPaths;
             readonly string charPath;
 
@@ -591,6 +627,15 @@ namespace Cypher.EditorTools
             {
                 this.fbxPaths = fbxPaths;
                 this.charPath = charPath;
+                foreach (var p in fbxPaths.Where(p => p.Contains("/Anims/Mixamo/")))
+                {
+                    var clip = AssetDatabase.LoadAllAssetsAtPath(p).OfType<AnimationClip>()
+                        .FirstOrDefault(c => !c.name.StartsWith("__preview"));
+                    if (clip != null) Mx[MixamoClipName(p)] = clip;
+                }
+                // Generic lookups below must keep resolving to the Universal Animation Library takes.
+                fbxPaths = fbxPaths.Where(p => !p.Contains("/Anims/Mixamo/")).ToList();
+                this.fbxPaths = fbxPaths;
                 Idle = Find("idle_loop") ?? Find("idle") ?? Find("standing")
                        ?? AssetDatabase.LoadAllAssetsAtPath(charPath).OfType<AnimationClip>()
                            .FirstOrDefault(c => !c.name.StartsWith("__preview"));
@@ -738,6 +783,260 @@ namespace Cypher.EditorTools
             {
                 graph.Destroy();
             }
+        }
+
+        // ------------------------------------------------------------- Mixamo action rig
+
+        static readonly HashSet<string> LocomotionKeys = new HashSet<string>
+            { "idle", "fight_idle", "fight_idle_bounce", "jog", "run", "fast_run", "sprint" };
+
+        /// <summary>States the clip holds on its last frame until code moves on (no automatic exit).</summary>
+        static readonly HashSet<string> HoldKeys = new HashSet<string> { "death", "knockdown", "block" };
+
+        static readonly HashSet<string> StrikeKeys = new HashSet<string>
+        {
+            "jab", "cross", "hook", "lead_hook", "uppercut", "elbow", "knee", "punch_combo", "finisher_knee",
+            "kick_front", "kick_roundhouse", "kick_side", "kick_low", "kick_high", "kick_spinback", "kick_thrust",
+            "kick_hurricane", "kick_flying", "kick_spinflip", "leg_sweep",
+        };
+
+        const string TimingsPath = "Assets/_Project/Resources/Combat/KryptonTimings.asset";
+
+        /// <summary>Stride-matched run ladder (walk, jog, run, fast run, sprint), the action controller and baked strike timings.</summary>
+        static void BuildActionRig(Animator anim, KryptonClipSet clips, KryptonLocomotionProfile profile)
+        {
+            var idle = clips.Mix("idle") ?? clips.Idle;
+            var fight = clips.Mix("fight_idle_bounce") ?? clips.Mix("fight_idle");
+
+            var ladder = new List<(AnimationClip clip, float speed)>();
+            void Rung(AnimationClip c, float min, float max)
+            {
+                if (c == null) return;
+                float s = MeasureStrideSpeed(anim, c);
+                if (s > 0.3f) ladder.Add((c, Mathf.Clamp(s, min, max)));
+            }
+            Rung(clips.Walk != clips.Idle ? clips.Walk : null, 0.7f, 2.4f);
+            Rung(clips.Mix("jog"), 1.8f, 5f);
+            Rung(clips.Mix("run"), 2.8f, 7.5f);
+            Rung(clips.Mix("fast_run"), 3.5f, 9.5f);
+            Rung(clips.Mix("sprint"), 4.5f, 12f);
+            ladder = ladder.OrderBy(r => r.speed).ToList();
+            for (int i = ladder.Count - 1; i > 0; i--)
+                if (ladder[i].speed - ladder[i - 1].speed < 0.35f) ladder.RemoveAt(i);
+            if (ladder.Count == 0) ladder.Add((clips.Run ?? idle, 4f));
+
+            profile.walkClipSpeed = ladder[0].speed;
+            profile.runClipSpeed = ladder.Count > 1 ? ladder[ladder.Count - 2].speed : ladder[0].speed;
+            profile.sprintClipSpeed = ladder[ladder.Count - 1].speed;
+            profile.maxOverspeedRate = 1.7f;
+
+            SamplePose(anim, idle, 0f);
+            anim.runtimeAnimatorController = BuildActionController(clips, ladder, idle, fight);
+            BakeTimings(anim, clips);
+            Debug.Log("[MEGATRONUS] Run ladder: " + string.Join(", ", ladder.Select(r => $"{r.clip.name}={r.speed:F2}")));
+        }
+
+        static AnimatorController BuildActionController(KryptonClipSet clips, List<(AnimationClip clip, float speed)> ladder,
+            AnimationClip idle, AnimationClip fight)
+        {
+            AssetDatabase.DeleteAsset(ControllerPath);
+            var controller = AnimatorController.CreateAnimatorControllerAtPath(ControllerPath);
+            foreach (var p in new[] { "Speed", "LocoRate", "Combat", "ActRate" })
+                controller.AddParameter(p, AnimatorControllerParameterType.Float);
+            controller.AddParameter("Jump", AnimatorControllerParameterType.Bool);
+            var ps = controller.parameters;
+            foreach (var p in ps)
+                if (p.name == "LocoRate" || p.name == "ActRate") p.defaultFloat = 1f;
+            controller.parameters = ps;
+
+            var sm = controller.layers[0].stateMachine;
+
+            Motion stance = idle;
+            if (fight != null)
+            {
+                var idleTree = new BlendTree { name = "Stance", blendType = BlendTreeType.Simple1D, blendParameter = "Combat", useAutomaticThresholds = false };
+                AssetDatabase.AddObjectToAsset(idleTree, controller);
+                idleTree.AddChild(idle, 0f);
+                idleTree.AddChild(fight, 1f);
+                stance = idleTree;
+            }
+            var tree = new BlendTree { name = "Locomotion", blendType = BlendTreeType.Simple1D, blendParameter = "Speed", useAutomaticThresholds = false };
+            AssetDatabase.AddObjectToAsset(tree, controller);
+            tree.AddChild(stance, 0f);
+            foreach (var r in ladder)
+                tree.AddChild(r.clip, r.speed);
+
+            var loco = sm.AddState("Locomotion");
+            loco.motion = tree;
+            loco.speedParameter = "LocoRate";
+            loco.speedParameterActive = true;
+            loco.iKOnFeet = true;
+            sm.defaultState = loco;
+
+            if (clips.Jump != null)
+            {
+                var air = sm.AddState("Jump");
+                air.motion = clips.Jump;
+                air.iKOnFeet = true;
+                var entry = air;
+                if (clips.JumpStart != null)
+                {
+                    entry = sm.AddState("JumpStart");
+                    entry.motion = clips.JumpStart;
+                    entry.speed = 1.3f;
+                    var up = entry.AddTransition(air);
+                    up.hasExitTime = true; up.exitTime = 0.8f; up.duration = 0.1f;
+                }
+                var go = loco.AddTransition(entry);
+                go.AddCondition(AnimatorConditionMode.If, 0f, "Jump");
+                go.hasExitTime = false; go.duration = 0.08f;
+                var landTarget = loco;
+                if (clips.JumpLand != null)
+                {
+                    landTarget = sm.AddState("JumpLand");
+                    landTarget.motion = clips.JumpLand;
+                    landTarget.speed = 1.4f;
+                    landTarget.iKOnFeet = true;
+                    var settle = landTarget.AddTransition(loco);
+                    settle.hasExitTime = true; settle.exitTime = 0.55f; settle.duration = 0.15f;
+                    var runOut = landTarget.AddTransition(loco);
+                    runOut.AddCondition(AnimatorConditionMode.Greater, ladder[0].speed, "Speed");
+                    runOut.hasExitTime = false; runOut.duration = 0.2f;
+                }
+                foreach (var a in new[] { entry, air }.Distinct())
+                {
+                    var land = a.AddTransition(landTarget);
+                    land.AddCondition(AnimatorConditionMode.IfNot, 0f, "Jump");
+                    land.hasExitTime = false; land.duration = 0.08f;
+                }
+            }
+
+            AnimatorState Action(string name, AnimationClip clip, bool mirror = false)
+            {
+                var st = sm.AddState(name);
+                st.motion = clip;
+                st.mirror = mirror;
+                st.speedParameter = "ActRate";
+                st.speedParameterActive = true;
+                st.iKOnFeet = true;
+                st.writeDefaultValues = true;
+                if (!HoldKeys.Contains(name))
+                {
+                    var exit = st.AddTransition(loco);
+                    exit.hasExitTime = true;
+                    exit.exitTime = name.StartsWith("hit") ? 0.85f : 0.92f;
+                    exit.duration = 0.15f;
+                }
+                return st;
+            }
+
+            foreach (var kv in clips.Mx.OrderBy(k => k.Key))
+            {
+                if (LocomotionKeys.Contains(kv.Key)) continue;
+                Action(kv.Key, kv.Value);
+            }
+            if (clips.Mx.TryGetValue("dodge_right", out var dodgeRight))
+                Action("dodge_left", dodgeRight, mirror: true);
+
+            EditorUtility.SetDirty(controller);
+            AssetDatabase.SaveAssets();
+            return controller;
+        }
+
+        static void BakeTimings(Animator anim, KryptonClipSet clips)
+        {
+            EnsureFolder("Assets/_Project/Resources/Combat");
+            var table = AssetDatabase.LoadAssetAtPath<Cypher.Combat.ClipTimingTable>(TimingsPath);
+            if (table == null)
+            {
+                table = ScriptableObject.CreateInstance<Cypher.Combat.ClipTimingTable>();
+                AssetDatabase.CreateAsset(table, TimingsPath);
+            }
+            table.entries.Clear();
+            foreach (var kv in clips.Mx.OrderBy(k => k.Key))
+            {
+                var e = new Cypher.Combat.ClipTimingTable.Entry { state = kv.Key, length = kv.Value.length, hit = kv.Value.length * 0.4f };
+                if (StrikeKeys.Contains(kv.Key))
+                {
+                    bool legs = kv.Key.StartsWith("kick") || kv.Key.StartsWith("knee") || kv.Key.StartsWith("leg_") || kv.Key == "finisher_knee";
+                    var (hit, limb, reach) = AnalyzeStrike(anim, kv.Value, legs);
+                    e.hit = hit;
+                    e.limb = limb;
+                    e.reach = reach;
+                }
+                table.entries.Add(e);
+            }
+            EditorUtility.SetDirty(table);
+            AssetDatabase.SaveAssets();
+            Debug.Log("[MEGATRONUS] Strike timings: " + string.Join(", ",
+                table.entries.Where(x => StrikeKeys.Contains(x.state)).Select(x => $"{x.state}@{x.hit:F2}/{x.length:F2}s {x.limb} {x.reach:F2}m")));
+        }
+
+        static void EnsureFolder(string path)
+        {
+            if (AssetDatabase.IsValidFolder(path)) return;
+            var parent = Path.GetDirectoryName(path).Replace('\\', '/');
+            EnsureFolder(parent);
+            AssetDatabase.CreateFolder(parent, Path.GetFileName(path));
+        }
+
+        static readonly HumanBodyBones[] StrikeLimbs =
+        {
+            HumanBodyBones.LeftHand, HumanBodyBones.RightHand, HumanBodyBones.LeftFoot, HumanBodyBones.RightFoot,
+            HumanBodyBones.LeftLowerLeg, HumanBodyBones.RightLowerLeg,
+        };
+
+        /// <summary>
+        /// Impact frame of a strike: the moment a hand, foot or knee is furthest from the hips horizontally,
+        /// relative to where it started (so guard-up idles do not count as reach). Reach is in metres.
+        /// </summary>
+        public static (float hit, HumanBodyBones limb, float reach) AnalyzeStrike(Animator animator, AnimationClip clip, bool legsOnly = false)
+        {
+            if (clip == null || !animator.isHuman || clip.length <= 0f)
+                return (clip != null ? clip.length * 0.4f : 0.3f, HumanBodyBones.RightHand, 0.8f);
+            var hips = animator.GetBoneTransform(HumanBodyBones.Hips);
+            var limbs = StrikeLimbs.Select(animator.GetBoneTransform).ToArray();
+            const int samples = 90;
+            float dt = clip.length / samples;
+            float scale = animator.transform.lossyScale.y;
+            var start = new float[limbs.Length];
+            float bestGain = -1f, bestT = clip.length * 0.4f, bestReach = 0.8f;
+            HumanBodyBones bestLimb = HumanBodyBones.RightHand;
+            var graph = PlayableGraph.Create("KryptonStrike");
+            try
+            {
+                var output = AnimationPlayableOutput.Create(graph, "Strike", animator);
+                var playable = AnimationClipPlayable.Create(graph, clip);
+                output.SetSourcePlayable(playable);
+                graph.SetTimeUpdateMode(DirectorUpdateMode.Manual);
+                for (int i = 0; i <= samples; i++)
+                {
+                    playable.SetTime(i * dt);
+                    graph.Evaluate();
+                    Vector3 h = animator.transform.InverseTransformPoint(hips.position);
+                    for (int k = 0; k < limbs.Length; k++)
+                    {
+                        if (limbs[k] == null || (legsOnly && k < 2)) continue;
+                        Vector3 p = animator.transform.InverseTransformPoint(limbs[k].position) - h;
+                        float reach = new Vector2(p.x, p.z).magnitude * scale;
+                        if (i == 0) { start[k] = reach; continue; }
+                        // Knees count less: a chambered leg is not yet the strike.
+                        float gain = (reach - start[k]) * (k >= 4 ? 0.8f : 1f);
+                        if (gain > bestGain)
+                        {
+                            bestGain = gain;
+                            bestT = i * dt;
+                            bestReach = reach;
+                            bestLimb = StrikeLimbs[k];
+                        }
+                    }
+                }
+            }
+            finally
+            {
+                graph.Destroy();
+            }
+            return (Mathf.Clamp(bestT, 0.06f, clip.length * 0.92f), bestLimb, bestReach);
         }
 
         static AvatarMask UpperBodyMask()
@@ -936,7 +1235,7 @@ namespace Cypher.EditorTools
             float h = bounds.size.y;
             if (h < 0.2f || h > 50f)
             {
-                Debug.LogWarning($"[MEGATRONUS] Suspicious model height {h:F2}m — leaving scale at 1.");
+                Debug.LogWarning($"[MEGATRONUS] Suspicious model height {h:F2}m â€” leaving scale at 1.");
                 return;
             }
 
@@ -973,7 +1272,7 @@ namespace Cypher.EditorTools
 
         /// <summary>
         /// Full ~1.8m military-cyber humanoid (Zenitex silhouette inspired).
-        /// All limbs present — never a half-torso. Named parts feed AppearanceApplier.
+        /// All limbs present â€” never a half-torso. Named parts feed AppearanceApplier.
         /// </summary>
         static GameObject BuildPrimitiveBody()
         {

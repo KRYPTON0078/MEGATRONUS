@@ -30,8 +30,8 @@ namespace Cypher.Core
                     DontDestroyOnLoad(hud);
             }
 
-            if (dontDestroy)
-                DontDestroyOnLoad(gameObject);
+            // The singletons above persist on their own objects. This object carries scene-specific
+            // systems (hub menu, night director...) and must die with its scene.
 
             Debug.Log("[MEGATRONUS] Bootstrap ready â€” open RC_Hub and use ResidentialCollegeHub buttons.");
         }

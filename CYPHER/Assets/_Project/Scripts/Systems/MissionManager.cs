@@ -63,6 +63,13 @@ namespace Cypher.Systems
             DontDestroyOnLoad(gameObject);
         }
 
+        // Statics are wiped by a recompile during Play while this object survives.
+        void OnEnable()
+        {
+            if (Instance == null)
+                Instance = this;
+        }
+
         public void BeginPartOne()
         {
             if (step == Ch1Step.None)
@@ -84,16 +91,36 @@ namespace Cypher.Systems
             studiedForQuiz = true;
         }
 
-        public void CompleteQuiz(ExamGrade grade)
+        /// <summary>Zhang Xian's walk-and-talk call between N6 and E11; finishing it is the quiz "study".</summary>
+        public void StartStudyCall()
         {
-            string sub = grade switch
+            Cypher.Story.DialogueDirector.Say("call", () =>
             {
-                ExamGrade.A => "Grade A - Estado de Aco primed for tonight. NIGHT unlocked (press H for the RC hub).",
-                ExamGrade.Pass => "Passed. NIGHT unlocked - return to the RC hub (press H).",
-                _ => "Failed... but the night does not wait. NIGHT unlocked (press H)."
-            };
-            ShowBanner("MISSION COMPLETED", sub, 6f, new Color(0.3f, 1f, 0.6f));
+                MarkStudied();
+                if (step <= Ch1Step.Quiz)
+                    ShowBanner("TRAPS MARKED", "Zhang Xian will strike out one wrong answer per question.", 3.5f,
+                        new Color(1f, 0.4f, 0.85f));
+            }, phoneCall: true);
+        }
+
+        /// <summary>Applies a quiz result. A fail keeps the Quiz step (retake); a pass starts nightfall.</summary>
+        public bool CompleteQuiz(ExamGrade grade)
+        {
+            if (grade == ExamGrade.Fail)
+            {
+                ShowBanner("VERSE REJECTED", "Under 3/5. Press [E] at the desk to retake the quiz.", 5f,
+                    new Color(1f, 0.35f, 0.35f));
+                Cypher.Story.DialogueDirector.Say("quiz_fail", phoneCall: true);
+                return false;
+            }
+
+            string sub = grade == ExamGrade.A
+                ? "Grade A - 5/5. Estado de Aco primed for tonight."
+                : "Passed. The Selo has read you.";
+            ShowBanner("VERSE ACCEPTED", sub, 5f, new Color(0.3f, 1f, 0.6f));
             SetStep(Ch1Step.NightUnlocked);
+            Cypher.Story.DialogueDirector.Say("quiz_pass", () => DuskTransition.Begin(), phoneCall: true);
+            return true;
         }
 
         public void SetTarget(Vector3 worldPos)
@@ -117,13 +144,13 @@ namespace Cypher.Systems
 
         public string ObjectiveText => step switch
         {
-            Ch1Step.Enroll => "Enroll in Engineering - Admissions Office (N6)",
-            Ch1Step.Study => "Study for the quiz - Central Library",
+            Ch1Step.Enroll => "Enroll at the Registry - Admissions Office (N6)",
+            Ch1Step.Study => "Walk to FST (E11) - Zhang Xian is calling",
             Ch1Step.Quiz => "Take the engineering quiz - FST (E11)",
-            Ch1Step.NightUnlocked => "Return to the RC hub (H) and enter the NIGHT",
-            Ch1Step.HuntWaves => "Defeat the awakened guards",
-            Ch1Step.HuntBoss => "SLAY THE GRUA-FERA",
-            Ch1Step.CluePickup => "Collect the glowing verse fragment",
+            Ch1Step.NightUnlocked => "Nightfall",
+            Ch1Step.HuntWaves => "Hold the fountain plaza",
+            Ch1Step.HuntBoss => "Bring down the Warden - GRUA-FERA",
+            Ch1Step.CluePickup => "Pick up the page the Warden dropped",
             Ch1Step.PartOneComplete => "Chapter 1 - Part 1 complete",
             _ => ""
         };

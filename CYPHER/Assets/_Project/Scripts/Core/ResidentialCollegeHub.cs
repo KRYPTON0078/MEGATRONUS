@@ -18,6 +18,8 @@ namespace Cypher.Core
         {
             EnsureGameState();
             GameState.Instance.SetPeriod(PlayPeriod.Day);
+            // Skipping the intro (or starting at the hub) must still start the chapter.
+            MissionManager.Instance?.BeginPartOne();
 
             var dayNight = FindAnyObjectByType<DayNightController>();
             dayNight?.Apply(PlayPeriod.Day);

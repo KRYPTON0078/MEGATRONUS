@@ -1,12 +1,13 @@
 using System.Collections;
 using UnityEngine;
+using Cypher.Combat;
 
 namespace Cypher.Player
 {
     /// <summary>
-    /// Wukong-style combat juice on Krypton: hit-stop, camera shake, spark
-    /// bursts at the hit point, staff swing trail. All effects are generated at
-    /// runtime - no external assets.
+    /// Combat juice on Krypton: hit-stop and slow motion (one owner of Time.timeScale, so they never
+    /// fight each other or the quiz freeze), camera shake and FOV punch, spark bursts, an impact flash
+    /// light and impact sounds scaled by hit weight. Effects are generated at runtime.
     /// </summary>
     public class CombatFeel : MonoBehaviour
     {
@@ -16,7 +17,9 @@ namespace Cypher.Player
 
         TrailRenderer staffTrail;
         float shakeAmp;
-        bool hitStopRunning;
+        float hitStopUntil;
+        float slowUntil, slowStart, slowScale = 1f;
+        bool ownsTime;
         static Material sparkMat;
 
         void Awake()
@@ -25,16 +28,11 @@ namespace Cypher.Player
             ResolveStaffTrail();
         }
 
-        /// <summary>
-        /// The staff may be procedurally attached (old path) OR runtime-assembled by
-        /// ModularCharacterRig after this Awake - so resolve lazily and retry on swing.
-        /// </summary>
         void ResolveStaffTrail()
         {
             var tip = transform.Find("BoStaff/StaffTip");
             if (tip == null)
             {
-                // Mixamo body / modular part: staff may be nested anywhere below us.
                 foreach (var t in GetComponentsInChildren<Transform>(true))
                     if (t.name == "StaffTip") { tip = t; break; }
             }
@@ -48,6 +46,40 @@ namespace Cypher.Player
         {
             if (Instance == this)
                 Instance = null;
+            if (ownsTime)
+            {
+                Time.timeScale = 1f;
+                Time.fixedDeltaTime = 0.02f;
+            }
+        }
+
+        void Update()
+        {
+            float now = Time.unscaledTime;
+            float target = 1f;
+            if (now < hitStopUntil) target = 0.05f;
+            else if (now < slowUntil)
+            {
+                // Hold the slow-down, then ease back to real time over the last third.
+                float u = Mathf.InverseLerp(slowStart, slowUntil, now);
+                target = u < 0.66f ? slowScale : Mathf.Lerp(slowScale, 1f, Mathf.SmoothStep(0f, 1f, (u - 0.66f) / 0.34f));
+            }
+
+            if (target < 0.999f)
+            {
+                if (Time.timeScale > 0f || ownsTime)
+                {
+                    Time.timeScale = target;
+                    Time.fixedDeltaTime = 0.02f * target;
+                    ownsTime = true;
+                }
+            }
+            else if (ownsTime)
+            {
+                Time.timeScale = 1f;
+                Time.fixedDeltaTime = 0.02f;
+                ownsTime = false;
+            }
         }
 
         void LateUpdate()
@@ -67,11 +99,11 @@ namespace Cypher.Player
             }
         }
 
-        /// <summary>Called on every attack input (even a miss): staff arc trail.</summary>
+        /// <summary>Called on every attack (even a miss): staff arc trail when a staff is equipped.</summary>
         public void OnSwing()
         {
             if (staffTrail == null)
-                ResolveStaffTrail(); // staff may have been runtime-assembled after Awake
+                ResolveStaffTrail();
             if (staffTrail != null)
                 StartCoroutine(TrailPulse());
         }
@@ -84,37 +116,47 @@ namespace Cypher.Player
                 staffTrail.emitting = false;
         }
 
-        /// <summary>Called when an attack connects.</summary>
-        public void OnHitConnect(Vector3 point, bool heavy, int comboIndex)
+        public void OnHitConnect(Vector3 point, HitKind kind)
         {
-            bool finisher = comboIndex >= 3 || heavy;
-            HitStop(finisher ? 0.09f : 0.055f);
-            Shake(finisher ? 0.35f : 0.18f);
-            SparkBurst(point, finisher
-                ? new Color(1f, 0.75f, 0.2f)
-                : new Color(0.3f, 0.95f, 1f), finisher ? 34 : 18);
+            switch (kind)
+            {
+                case HitKind.Light:
+                    HitStop(0.045f); Shake(0.13f);
+                    SparkBurst(point, new Color(0.3f, 0.95f, 1f), 14);
+                    break;
+                case HitKind.Heavy:
+                    HitStop(0.075f); Shake(0.24f); SimpleFollowCamera.Punch(-2.5f);
+                    SparkBurst(point, new Color(1f, 0.55f, 0.15f), 26);
+                    break;
+                case HitKind.Knockdown:
+                    HitStop(0.1f); Shake(0.38f); SimpleFollowCamera.Punch(-4f);
+                    SparkBurst(point, new Color(1f, 0.45f, 0.1f), 40);
+                    break;
+                default:
+                    HitStop(0.18f); Shake(0.6f); SimpleFollowCamera.Punch(-7f);
+                    SparkBurst(point, new Color(1f, 0.85f, 0.25f), 70);
+                    break;
+            }
+            ImpactFlash(point, kind);
+            CombatAudio.Impact(point, kind);
         }
 
         public void OnDodge()
         {
             AfterimageEffect.SpawnGhosts(gameObject, 4);
-            Shake(0.08f);
+            Shake(0.06f);
         }
 
         public void HitStop(float seconds)
         {
-            if (!hitStopRunning && Time.timeScale > 0.5f)
-                StartCoroutine(HitStopRoutine(seconds));
+            hitStopUntil = Mathf.Max(hitStopUntil, Time.unscaledTime + seconds);
         }
 
-        IEnumerator HitStopRoutine(float seconds)
+        public void SlowMo(float scale, float realSeconds)
         {
-            hitStopRunning = true;
-            float prev = Time.timeScale;
-            Time.timeScale = 0.04f;
-            yield return new WaitForSecondsRealtime(seconds);
-            Time.timeScale = prev;
-            hitStopRunning = false;
+            slowStart = Time.unscaledTime;
+            slowUntil = Time.unscaledTime + realSeconds;
+            slowScale = scale;
         }
 
         public void Shake(float amp)
@@ -124,12 +166,23 @@ namespace Cypher.Player
 
         // ------------------------------------------------------ static FX
 
+        static void ImpactFlash(Vector3 pos, HitKind kind)
+        {
+            var go = new GameObject("ImpactFlash");
+            go.transform.position = pos;
+            var l = go.AddComponent<Light>();
+            l.type = LightType.Point;
+            l.color = kind == HitKind.Light ? new Color(0.4f, 0.9f, 1f) : new Color(1f, 0.6f, 0.25f);
+            l.range = kind == HitKind.Light ? 3f : 5.5f;
+            l.intensity = kind == HitKind.Light ? 3f : 6f;
+            Object.Destroy(go, 0.07f);
+        }
+
         public static void SparkBurst(Vector3 pos, Color color, int count)
         {
             var go = new GameObject("SparkBurst");
             go.transform.position = pos;
             var ps = go.AddComponent<ParticleSystem>();
-            // New systems start playing immediately; duration can only be set while stopped.
             ps.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
 
             var main = ps.main;
@@ -140,6 +193,7 @@ namespace Cypher.Player
             main.gravityModifier = 1.2f;
             main.loop = false;
             main.duration = 0.5f;
+            main.useUnscaledTime = true;
             main.simulationSpace = ParticleSystemSimulationSpace.World;
 
             var emission = ps.emission;
@@ -151,7 +205,7 @@ namespace Cypher.Player
             shape.radius = 0.15f;
 
             var renderer = go.GetComponent<ParticleSystemRenderer>();
-            renderer.material = SparkMaterial(color);
+            renderer.material = SparkMaterial();
             renderer.renderMode = ParticleSystemRenderMode.Stretch;
             renderer.velocityScale = 0.08f;
 
@@ -159,7 +213,7 @@ namespace Cypher.Player
             Destroy(go, 1.2f);
         }
 
-        static Material SparkMaterial(Color color)
+        static Material SparkMaterial()
         {
             if (sparkMat == null)
             {

@@ -49,8 +49,8 @@ namespace Cypher.EditorTools
         public const double SeloLon = 113.54585;
         public const double ExtractRcLat = 22.12840;   // Alumni Avenue, Cheng Yu Tung College (W23)
         public const double ExtractRcLon = 113.54262;
-        public const double SpawnDayLat = 22.12800;    // Central Avenue, facing north
-        public const double SpawnDayLon = 113.54375;
+        public const double SpawnDayLat = 22.132144;   // Central Avenue footway (OSM way 828005751), 120 m south of N6
+        public const double SpawnDayLon = 113.543981;
         public const double SpawnNightLat = 22.12843;
         public const double SpawnNightLon = 113.54377;
 
@@ -205,7 +205,7 @@ namespace Cypher.EditorTools
             }
 
             // Ellipsoid height is only a first guess; the real tile surface decides at runtime.
-            var snap = go.GetComponent<SnapToRealGround>() ?? go.AddComponent<SnapToRealGround>();
+            if (!go.TryGetComponent<SnapToRealGround>(out var snap)) snap = go.AddComponent<SnapToRealGround>();
             snap.surface = surface;
             snap.heightOffset = (float)heightMeters;
 #endif

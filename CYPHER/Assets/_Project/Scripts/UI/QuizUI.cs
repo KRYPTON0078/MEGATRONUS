@@ -115,6 +115,20 @@ namespace Cypher.UI
             }
         }
 
+        public bool IsOpen => visible;
+
+        void Update()
+        {
+            if (!visible || feedbackFor >= 0)
+                return;
+            for (int i = 0; i < 4; i++)
+                if ((Input.GetKeyDown(KeyCode.Alpha1 + i) || Input.GetKeyDown(KeyCode.Keypad1 + i)) && i != hiddenOption)
+                {
+                    Answer(i);
+                    return;
+                }
+        }
+
         void Answer(int option)
         {
             var q = Bank[picked[current]];
@@ -143,10 +157,10 @@ namespace Cypher.UI
             }
 
             visible = false;
-            finished = true;
             Time.timeScale = 1f;
             var grade = exam.FinalizeExam();
-            MissionManager.Instance?.CompleteQuiz(grade);
+            var mm = MissionManager.Instance;
+            finished = mm == null ? grade != ExamGrade.Fail : mm.CompleteQuiz(grade);
         }
 
         void OnGUI()
@@ -180,7 +194,7 @@ namespace Cypher.UI
                 if (i == hiddenOption)
                 {
                     GUI.enabled = false;
-                    GUILayout.Button($"~~ {q.Options[i]} ~~  (ruled out while studying)", GUILayout.Height(38));
+                    GUILayout.Button($"~~ {q.Options[i]} ~~  (struck out by Z.X.)", GUILayout.Height(38));
                     GUI.enabled = true;
                     continue;
                 }
@@ -197,7 +211,7 @@ namespace Cypher.UI
                     GUI.enabled = true;
                     GUI.backgroundColor = prev;
                 }
-                else if (GUILayout.Button(q.Options[i], GUILayout.Height(38)))
+                else if (GUILayout.Button($"{i + 1})  {q.Options[i]}", GUILayout.Height(38)))
                 {
                     Answer(i);
                 }
@@ -216,7 +230,7 @@ namespace Cypher.UI
             }
             else
             {
-                GUILayout.Label($"Score so far: {correctCount}   |   5/5 = Grade A = Estado de Aco tonight");
+                GUILayout.Label($"Score so far: {correctCount}   |   3/5 to pass   |   5/5 = Grade A = Estado de Aco tonight   |   keys 1-4");
             }
             GUILayout.EndArea();
         }
