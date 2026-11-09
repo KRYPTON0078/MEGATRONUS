@@ -1,0 +1,816 @@
+{
+  "code": "ECEN2002",
+  "title": "Electric Machines",
+  "topics": [
+    "Magnetic circuits",
+    "Transformers",
+    "AC machinery fundamentals",
+    "Synchronous generators",
+    "Synchronous motors",
+    "Induction motors",
+    "DC machine fundamentals",
+    "DC motors"
+  ],
+  "questions": [
+    {
+      "id": "ECEN2002-001",
+      "topic": "Magnetic circuits",
+      "difficulty": 1,
+      "type": "mcq",
+      "text": "In the magnetic-circuit analogy to an electric circuit, magnetomotive force corresponds to:",
+      "options": [
+        "Resistance",
+        "Voltage (EMF)",
+        "Conductance",
+        "Current"
+      ],
+      "answer": 1,
+      "explanation": "F = N·i plays the role of voltage, flux φ the role of current and reluctance R = l/(μA) the role of resistance, so F = φ·R.",
+      "source": "Chapter1 magnetic circuits"
+    },
+    {
+      "id": "ECEN2002-002",
+      "topic": "Magnetic circuits",
+      "difficulty": 2,
+      "type": "numeric",
+      "text": "An air gap is 0.05 cm long with an effective area of 12 cm². What is its reluctance (A·t/Wb)?",
+      "answer": 331600,
+      "tolerance": 0.02,
+      "unit": "A·t/Wb",
+      "explanation": "R = l/(μ0·A) = 0.0005/(4π×10⁻⁷·0.0012) ≈ 331573 A·t/Wb; the gap usually dominates the core reluctance.",
+      "source": "Chapter1 magnetic circuits"
+    },
+    {
+      "id": "ECEN2002-003",
+      "topic": "Magnetic circuits",
+      "difficulty": 1,
+      "type": "numeric",
+      "text": "A straight conductor 1 m long carries 0.5 A perpendicular to a uniform 0.25 T field. What force acts on it (N)?",
+      "answer": 0.125,
+      "tolerance": 0.02,
+      "unit": "N",
+      "explanation": "F = i·l·B = 0.5·1·0.25 = 0.125 N.",
+      "source": "Chapter1 induced force"
+    },
+    {
+      "id": "ECEN2002-004",
+      "topic": "Magnetic circuits",
+      "difficulty": 1,
+      "type": "numeric",
+      "text": "The flux through a 200-turn coil changes uniformly by 0.01 Wb in 0.02 s. What average voltage is induced (V)?",
+      "answer": 100,
+      "tolerance": 0,
+      "unit": "V",
+      "explanation": "Faraday's law: e = N·Δφ/Δt = 200·0.01/0.02 = 100 V.",
+      "source": "Chapter1 Faraday's law"
+    },
+    {
+      "id": "ECEN2002-005",
+      "topic": "Magnetic circuits",
+      "difficulty": 1,
+      "type": "mcq",
+      "text": "Why are transformer and machine cores built from thin insulated laminations?",
+      "options": [
+        "To reduce hysteresis losses to zero",
+        "To reduce eddy-current losses",
+        "To increase the core's reluctance",
+        "To reduce copper losses in the windings"
+      ],
+      "answer": 1,
+      "explanation": "Laminations break up eddy-current paths; eddy loss falls roughly with the square of lamination thickness. Hysteresis loss depends on the material's B-H loop.",
+      "source": "Chapter1 core losses"
+    },
+    {
+      "id": "ECEN2002-006",
+      "topic": "Magnetic circuits",
+      "difficulty": 1,
+      "type": "mcq",
+      "text": "Which core loss is proportional to the area enclosed by the material's B-H (hysteresis) loop?",
+      "options": [
+        "Hysteresis loss",
+        "Copper loss",
+        "Eddy-current loss",
+        "Stray load loss"
+      ],
+      "answer": 0,
+      "explanation": "Each AC cycle traverses the hysteresis loop, and the energy lost per cycle equals the loop area times core volume.",
+      "source": "Chapter1 core losses"
+    },
+    {
+      "id": "ECEN2002-007",
+      "topic": "Magnetic circuits",
+      "difficulty": 1,
+      "type": "mcq",
+      "text": "In a magnetic circuit with an air gap, fringing causes the effective gap area to be:",
+      "options": [
+        "Larger than the core cross-section, lowering gap reluctance",
+        "Exactly equal to the core cross-section",
+        "Zero, so the gap carries no flux",
+        "Smaller than the core cross-section, raising gap reluctance"
+      ],
+      "answer": 0,
+      "explanation": "Flux bulges outward at the gap, so the effective area exceeds the core area (often modelled by a ~5% increase).",
+      "source": "Chapter1 magnetic circuits"
+    },
+    {
+      "id": "ECEN2002-008",
+      "topic": "Magnetic circuits",
+      "difficulty": 3,
+      "type": "mcq",
+      "text": "If the applied voltage drives a core deep into saturation, what happens to the magnetizing current?",
+      "options": [
+        "It becomes a pure DC current",
+        "It becomes much larger and strongly non-sinusoidal (peaky)",
+        "It falls to zero",
+        "It stays sinusoidal but shifts 90°"
+      ],
+      "answer": 1,
+      "explanation": "Near saturation, small flux increases need large mmf increases, so the current drawn to produce sinusoidal flux is large and rich in harmonics.",
+      "source": "Chapter2 magnetization current"
+    },
+    {
+      "id": "ECEN2002-009",
+      "topic": "Transformers",
+      "difficulty": 2,
+      "type": "numeric",
+      "text": "An ideal 10:1 step-down transformer has 2400 V on its primary and an 8 Ω load on its secondary. What is the primary current (A)?",
+      "answer": 3,
+      "tolerance": 0,
+      "unit": "A",
+      "explanation": "V2 = 2400/10 = 240 V, I2 = 240/8 = 30 A, I1 = I2/a = 3 A (equivalently Z' = a²·8 = 800 Ω).",
+      "source": "Chapter2 ideal transformer"
+    },
+    {
+      "id": "ECEN2002-010",
+      "topic": "Transformers",
+      "difficulty": 3,
+      "type": "numeric",
+      "text": "A transformer has 200 W core loss and 400 W copper loss at full load. At what fraction of full load (%) is its efficiency maximum?",
+      "answer": 70.71,
+      "tolerance": 0.02,
+      "unit": "%",
+      "explanation": "Maximum efficiency occurs when copper loss equals core loss: x²·400 = 200, so x = √0.5 ≈ 70.7%.",
+      "source": "Chapter2 transformer efficiency"
+    },
+    {
+      "id": "ECEN2002-011",
+      "topic": "Transformers",
+      "difficulty": 2,
+      "type": "mcq",
+      "text": "In a core-type transformer, why is the low-voltage winding usually wound innermost, next to the core?",
+      "options": [
+        "It eliminates leakage flux entirely",
+        "It reduces the turns ratio",
+        "It allows the core to run without laminations",
+        "It simplifies insulating the high-voltage winding from the core"
+      ],
+      "answer": 3,
+      "explanation": "Placing the low-voltage winding nearest the grounded core means only the outer high-voltage winding needs heavy insulation from it.",
+      "source": "Chapter2 transformer construction"
+    },
+    {
+      "id": "ECEN2002-012",
+      "topic": "Transformers",
+      "difficulty": 2,
+      "type": "mcq",
+      "text": "In the lab, on which side is the transformer open-circuit test normally performed?",
+      "options": [
+        "The low-voltage side, with the high-voltage side shorted",
+        "The high-voltage side, with the low-voltage side shorted",
+        "Both sides simultaneously at half voltage",
+        "The low-voltage side, with the high-voltage side open"
+      ],
+      "answer": 3,
+      "explanation": "The OC test needs rated voltage; applying it on the LV side is safer and easier. The SC test is done on the HV side, where rated current is small.",
+      "source": "Lab transformer tests"
+    },
+    {
+      "id": "ECEN2002-013",
+      "topic": "Transformers",
+      "difficulty": 1,
+      "type": "mcq",
+      "text": "For an ideal transformer with turns ratio a = N_P/N_S, how do the currents relate?",
+      "options": [
+        "I_P/I_S = a²",
+        "I_P/I_S = a",
+        "I_P = I_S always",
+        "I_P/I_S = 1/a"
+      ],
+      "answer": 3,
+      "explanation": "Power balance V_P·I_P = V_S·I_S with V_P/V_S = a gives I_P/I_S = 1/a.",
+      "source": "Chapter2 ideal transformer"
+    },
+    {
+      "id": "ECEN2002-014",
+      "topic": "Transformers",
+      "difficulty": 3,
+      "type": "mcq",
+      "text": "A 60 Hz transformer is run at 50 Hz with the same rated voltage. What is the main consequence?",
+      "options": [
+        "Peak flux falls 20%, so it can carry more load",
+        "Its turns ratio changes by 20%",
+        "Nothing changes since V is the same",
+        "Peak flux rises about 20%, increasing magnetizing current and core heating"
+      ],
+      "answer": 3,
+      "explanation": "φ_max = V/(4.44·f·N), so lowering f by a factor 50/60 raises flux by 1.2, risking saturation; the voltage must be derated accordingly.",
+      "source": "Chapter2 transformer ratings"
+    },
+    {
+      "id": "ECEN2002-015",
+      "topic": "Transformers",
+      "difficulty": 2,
+      "type": "mcq",
+      "text": "What is a key advantage of an autotransformer over a two-winding transformer of the same physical size?",
+      "options": [
+        "It provides electrical isolation between circuits",
+        "It works with DC",
+        "It can handle a much larger apparent power",
+        "It has a higher series impedance, limiting fault current"
+      ],
+      "answer": 2,
+      "explanation": "Part of the power passes by direct conduction, so the rating exceeds the winding rating; the trade-off is no isolation and lower series impedance.",
+      "source": "Chapter2 autotransformers"
+    },
+    {
+      "id": "ECEN2002-016",
+      "topic": "Transformers",
+      "difficulty": 1,
+      "type": "numeric",
+      "text": "A lab transformer rated 220/55 V has a high-voltage rated current of 0.35 A. What is its apparent power rating (VA)?",
+      "answer": 77,
+      "tolerance": 0,
+      "unit": "VA",
+      "explanation": "S = V·I = 220·0.35 = 77 VA (check: 55 V·1.4 A = 77 VA).",
+      "source": "Lab transformer tests"
+    },
+    {
+      "id": "ECEN2002-017",
+      "topic": "AC machinery fundamentals",
+      "difficulty": 1,
+      "type": "numeric",
+      "text": "What is the synchronous speed of a 6-pole, 60 Hz machine (rpm)?",
+      "answer": 1200,
+      "tolerance": 0,
+      "unit": "rpm",
+      "explanation": "n_sync = 120·f_e/P = 120·60/6 = 1200 rpm.",
+      "source": "Chapter3 rotating magnetic field"
+    },
+    {
+      "id": "ECEN2002-018",
+      "topic": "AC machinery fundamentals",
+      "difficulty": 1,
+      "type": "mcq",
+      "text": "How can the direction of rotation of a three-phase machine's rotating magnetic field be reversed?",
+      "options": [
+        "Swap any two of the three supply phases",
+        "Reverse all three phases",
+        "Double the supply frequency",
+        "Reverse the field winding DC polarity"
+      ],
+      "answer": 0,
+      "explanation": "Interchanging two phases reverses the phase sequence, so the stator field and the motor rotate the opposite way.",
+      "source": "Chapter3 rotating magnetic field"
+    },
+    {
+      "id": "ECEN2002-019",
+      "topic": "AC machinery fundamentals",
+      "difficulty": 1,
+      "type": "mcq",
+      "text": "For a machine with P poles, how are electrical angle θ_e and mechanical angle θ_m related?",
+      "options": [
+        "θ_e = (P/2)·θ_m",
+        "θ_e = P·θ_m",
+        "θ_e = 2P·θ_m",
+        "θ_e = θ_m/P"
+      ],
+      "answer": 0,
+      "explanation": "Each pole pair gives one electrical cycle per revolution, so θ_e = (P/2)θ_m and f_e = n_m·P/120.",
+      "source": "Chapter3 multi-pole machines"
+    },
+    {
+      "id": "ECEN2002-020",
+      "topic": "AC machinery fundamentals",
+      "difficulty": 3,
+      "type": "mcq",
+      "text": "Why are stator coils often wound with fractional pitch (short-pitched) in AC machines?",
+      "options": [
+        "To suppress harmonic components in the induced voltage",
+        "To raise the synchronous speed",
+        "To eliminate the need for a rotating field",
+        "To increase the fundamental voltage above full-pitch"
+      ],
+      "answer": 0,
+      "explanation": "Short pitching slightly reduces the fundamental (pitch factor < 1) but strongly reduces selected harmonics such as the 5th and 7th.",
+      "source": "Chapter3 winding factors"
+    },
+    {
+      "id": "ECEN2002-021",
+      "topic": "Synchronous generators",
+      "difficulty": 1,
+      "type": "mcq",
+      "text": "For an isolated synchronous generator, what mainly sets its output frequency?",
+      "options": [
+        "The load power factor",
+        "The field current",
+        "The shaft speed set by the prime mover's governor",
+        "The armature resistance"
+      ],
+      "answer": 2,
+      "explanation": "f_e = n_m·P/120, so frequency follows the governor-controlled speed; the field current controls the terminal voltage.",
+      "source": "Chapter4 synchronous generators"
+    },
+    {
+      "id": "ECEN2002-022",
+      "topic": "Synchronous generators",
+      "difficulty": 2,
+      "type": "mcq",
+      "text": "When paralleling an oncoming generator to a running system, its frequency should be set:",
+      "options": [
+        "As different as possible to ease synchronizing",
+        "Slightly lower than the system frequency",
+        "Slightly higher than the system frequency",
+        "Exactly half the system frequency"
+      ],
+      "answer": 2,
+      "explanation": "Slightly higher speed lets it pick up load as a generator once connected; voltage magnitude, phase sequence and phase angle must also match.",
+      "source": "Chapter4 parallel operation"
+    },
+    {
+      "id": "ECEN2002-023",
+      "topic": "Synchronous generators",
+      "difficulty": 2,
+      "type": "numeric",
+      "text": "A generator with X_s = 1.0 Ω (R_A ≈ 0) supplies 60 A at 0.8 pf lagging with V_φ = 277 V. Find |E_A| (V).",
+      "answer": 316.7,
+      "tolerance": 0.02,
+      "unit": "V",
+      "explanation": "E_A = V_φ + jX_s·I_A = 277 + j1·60∠−36.87° = 313 + j48, |E_A| ≈ 316.7 V.",
+      "source": "Chapter4 phasor diagram"
+    },
+    {
+      "id": "ECEN2002-024",
+      "topic": "Synchronous generators",
+      "difficulty": 2,
+      "type": "numeric",
+      "text": "A three-phase generator has V_φ = 277 V, E_A = 300 V, X_s = 1.5 Ω and torque angle δ = 20°. Find the output power (kW).",
+      "answer": 56.84,
+      "tolerance": 0.02,
+      "unit": "kW",
+      "explanation": "P = 3·V_φ·E_A·sin δ/X_s = 3·277·300·sin20°/1.5 ≈ 56.84 kW.",
+      "source": "Chapter4 power and torque"
+    },
+    {
+      "id": "ECEN2002-025",
+      "topic": "Synchronous generators",
+      "difficulty": 3,
+      "type": "mcq",
+      "text": "A generator is connected to an infinite bus. If its field current is increased with the governor setting unchanged, what happens?",
+      "options": [
+        "Its real power output increases",
+        "Its reactive power output increases while real power stays the same",
+        "The system frequency increases",
+        "Its terminal voltage rises above the bus voltage"
+      ],
+      "answer": 1,
+      "explanation": "The infinite bus fixes V and f; P is set by the governor, so raising E_A only increases Q supplied (E_A·sin δ stays constant).",
+      "source": "Chapter4 infinite bus"
+    },
+    {
+      "id": "ECEN2002-026",
+      "topic": "Synchronous generators",
+      "difficulty": 2,
+      "type": "mcq",
+      "text": "With constant field current and speed, how does the terminal voltage of a standalone generator respond to an increasing lagging load?",
+      "options": [
+        "It rises",
+        "It first rises, then becomes zero",
+        "It falls significantly",
+        "It stays exactly constant"
+      ],
+      "answer": 2,
+      "explanation": "Lagging current makes the jX_s·I_A drop subtract more from E_A; leading loads can make V_φ rise.",
+      "source": "Chapter4 effect of load changes"
+    },
+    {
+      "id": "ECEN2002-027",
+      "topic": "Synchronous motors",
+      "difficulty": 1,
+      "type": "mcq",
+      "text": "How does the steady-state speed of a synchronous motor change as mechanical load increases (below pull-out)?",
+      "options": [
+        "It oscillates continuously at slip frequency",
+        "It falls in proportion to load",
+        "It stays at synchronous speed",
+        "It rises slightly"
+      ],
+      "answer": 2,
+      "explanation": "The rotor locks to the rotating field, so speed is fixed at n_sync; the torque angle δ increases instead.",
+      "source": "Chapter5 synchronous motors"
+    },
+    {
+      "id": "ECEN2002-028",
+      "topic": "Synchronous motors",
+      "difficulty": 2,
+      "type": "mcq",
+      "text": "An overexcited synchronous motor (high field current) operating on the grid:",
+      "options": [
+        "Draws no current at all",
+        "Delivers real power back to the grid",
+        "Draws lagging current and absorbs reactive power",
+        "Draws leading current and supplies reactive power"
+      ],
+      "answer": 3,
+      "explanation": "On the V-curve, raising I_F beyond unity-pf excitation makes the motor look like a capacitor, which is used for pf correction (synchronous condenser).",
+      "source": "Chapter5 V-curves"
+    },
+    {
+      "id": "ECEN2002-029",
+      "topic": "Synchronous motors",
+      "difficulty": 2,
+      "type": "mcq",
+      "text": "Why can a synchronous motor not start on its own from a fixed 60 Hz supply?",
+      "options": [
+        "Its synchronous reactance is zero at standstill",
+        "Rotor torque reverses each half cycle, averaging zero",
+        "Its stator field does not rotate",
+        "Its field winding draws too much current"
+      ],
+      "answer": 1,
+      "explanation": "The stator field sweeps past the stationary rotor too fast; starting uses damper (amortisseur) windings, a reduced-frequency supply or an external prime mover.",
+      "source": "Chapter5 starting synchronous motors"
+    },
+    {
+      "id": "ECEN2002-030",
+      "topic": "Synchronous motors",
+      "difficulty": 3,
+      "type": "mcq",
+      "text": "A synchronous motor's load increases at constant field current. Which statement is correct?",
+      "options": [
+        "The motor speeds up to supply more power",
+        "δ stays fixed while speed falls",
+        "|E_A| stays constant while δ grows; pull-out occurs near δ = 90°",
+        "|E_A| grows in proportion to load"
+      ],
+      "answer": 2,
+      "explanation": "E_A depends only on I_F and speed, so only its angle changes; P = 3V_φE_A sin δ/X_s is maximum at δ = 90°.",
+      "source": "Chapter5 load changes"
+    },
+    {
+      "id": "ECEN2002-031",
+      "topic": "Synchronous motors",
+      "difficulty": 2,
+      "type": "numeric",
+      "text": "A synchronous motor has V_φ = 277 V, E_A = 350 V and X_s = 2 Ω. What is its maximum (pull-out) power (kW)?",
+      "answer": 145.4,
+      "tolerance": 0.02,
+      "unit": "kW",
+      "explanation": "P_max = 3·V_φ·E_A/X_s = 3·277·350/2 ≈ 145.43 kW, reached at δ = 90°.",
+      "source": "Chapter5 pull-out torque"
+    },
+    {
+      "id": "ECEN2002-032",
+      "topic": "Induction motors",
+      "difficulty": 1,
+      "type": "numeric",
+      "text": "A 4-pole, 50 Hz induction motor runs at 1440 rpm. What is its slip (%)?",
+      "answer": 4,
+      "tolerance": 0,
+      "unit": "%",
+      "explanation": "s = (n_sync − n_m)/n_sync = (1500 − 1440)/1500 = 4%.",
+      "source": "Chapter6 slip"
+    },
+    {
+      "id": "ECEN2002-033",
+      "topic": "Induction motors",
+      "difficulty": 3,
+      "type": "numeric",
+      "text": "An induction motor takes 12 kW; stator copper loss is 400 W, core loss 300 W, slip 4% and friction-windage 250 W (no stray). Find output power (kW).",
+      "answer": 10.6,
+      "tolerance": 0.02,
+      "unit": "kW",
+      "explanation": "P_AG = 12000−400−300 = 11300 W, P_conv = (1−s)P_AG = 10848 W, P_out = 10848−250 ≈ 10.598 kW.",
+      "source": "Chapter6 power flow"
+    },
+    {
+      "id": "ECEN2002-034",
+      "topic": "Induction motors",
+      "difficulty": 2,
+      "type": "numeric",
+      "text": "If the supply voltage of an induction motor drops to 90% at the same slip, what percentage of the original torque does it develop (%)?",
+      "answer": 81,
+      "tolerance": 0,
+      "unit": "%",
+      "explanation": "Torque is proportional to V² at a given slip: 0.9² = 0.81, i.e. 81%.",
+      "source": "Chapter6 torque-speed"
+    },
+    {
+      "id": "ECEN2002-035",
+      "topic": "Induction motors",
+      "difficulty": 1,
+      "type": "mcq",
+      "text": "Why can an induction motor never run exactly at synchronous speed while motoring?",
+      "options": [
+        "The rotor would lock to the supply frequency",
+        "The bearings would overheat",
+        "The stator voltage would collapse",
+        "With no relative motion, no rotor voltage, current or torque is induced"
+      ],
+      "answer": 3,
+      "explanation": "Torque requires induced rotor current, which requires slip; at n_sync the rotor sees a stationary field.",
+      "source": "Chapter6 induction motor concepts"
+    },
+    {
+      "id": "ECEN2002-036",
+      "topic": "Induction motors",
+      "difficulty": 2,
+      "type": "mcq",
+      "text": "What advantage does a deep-bar rotor design give an induction motor?",
+      "options": [
+        "Constant rotor resistance at all speeds",
+        "Lower synchronous speed",
+        "No need for a stator winding",
+        "High rotor resistance at start (high torque) and low resistance when running"
+      ],
+      "answer": 3,
+      "explanation": "At standstill rotor frequency is high, so current crowds into the top of the bar (high R); at low slip it spreads out (low R, high efficiency).",
+      "source": "Chapter6 rotor design"
+    },
+    {
+      "id": "ECEN2002-037",
+      "topic": "Induction motors",
+      "difficulty": 3,
+      "type": "mcq",
+      "text": "In a wound-rotor induction motor, adding external rotor resistance has what effect on the torque-speed curve?",
+      "options": [
+        "Slip at maximum torque increases while maximum torque is unchanged",
+        "Maximum torque increases in proportion",
+        "Synchronous speed decreases",
+        "Starting torque always decreases"
+      ],
+      "answer": 0,
+      "explanation": "s_max = R2/√(R_TH² + (X_TH+X2)²) rises with R2, but τ_max does not depend on R2; this can raise starting torque.",
+      "source": "Chapter6 torque-speed"
+    },
+    {
+      "id": "ECEN2002-038",
+      "topic": "Induction motors",
+      "difficulty": 2,
+      "type": "mcq",
+      "text": "Which equivalent-circuit information comes from the induction motor blocked-rotor test?",
+      "options": [
+        "The magnetizing reactance only",
+        "The series resistances and leakage reactances (R1+R2, X1+X2)",
+        "The number of poles",
+        "Friction and windage losses"
+      ],
+      "answer": 1,
+      "explanation": "With the rotor locked, s = 1 and the magnetizing branch is negligible; the no-load test gives X_M and rotational losses.",
+      "source": "Lab induction motor tests"
+    },
+    {
+      "id": "ECEN2002-039",
+      "topic": "Induction motors",
+      "difficulty": 1,
+      "type": "mcq",
+      "text": "What does the NEMA code letter on an induction motor nameplate indicate?",
+      "options": [
+        "Insulation temperature class",
+        "Full-load efficiency",
+        "Locked-rotor (starting) kVA per horsepower",
+        "Enclosure type"
+      ],
+      "answer": 2,
+      "explanation": "Code letters limit the starting inrush in kVA/hp; e.g. code letter determines the starting current a supply must provide.",
+      "source": "Chapter6 starting"
+    },
+    {
+      "id": "ECEN2002-040",
+      "topic": "Induction motors",
+      "difficulty": 2,
+      "type": "mcq",
+      "text": "Below base speed, why is the supply voltage reduced in proportion to frequency (constant V/f) in variable-frequency control?",
+      "options": [
+        "To keep the slip at exactly zero",
+        "To keep the air-gap flux constant and avoid core saturation",
+        "To raise the maximum torque above rated",
+        "To reverse the motor"
+      ],
+      "answer": 1,
+      "explanation": "Flux ∝ V/f; lowering f without lowering V would saturate the core and cause excessive magnetizing current.",
+      "source": "Chapter6 speed control"
+    },
+    {
+      "id": "ECEN2002-041",
+      "topic": "Induction motors",
+      "difficulty": 1,
+      "type": "mcq",
+      "text": "Consequent-pole (pole-changing) windings give an induction motor speeds in what ratio?",
+      "options": [
+        "2:1",
+        "√2:1",
+        "Continuously variable",
+        "3:1"
+      ],
+      "answer": 0,
+      "explanation": "Reconnecting coils doubles the number of poles, halving synchronous speed.",
+      "source": "Chapter6 speed control"
+    },
+    {
+      "id": "ECEN2002-042",
+      "topic": "DC machine fundamentals",
+      "difficulty": 1,
+      "type": "mcq",
+      "text": "What is the purpose of the commutator in a DC machine?",
+      "options": [
+        "To convert the AC voltage in armature coils into DC at the terminals",
+        "To supply field current",
+        "To change the number of poles",
+        "To reduce iron losses"
+      ],
+      "answer": 0,
+      "explanation": "As the rotor turns, the commutator segments and brushes switch coil connections so the terminal voltage keeps one polarity.",
+      "source": "Chapter7 DC machine fundamentals"
+    },
+    {
+      "id": "ECEN2002-043",
+      "topic": "DC machine fundamentals",
+      "difficulty": 2,
+      "type": "numeric",
+      "text": "A 4-pole lap-wound DC machine (a = 4) has 400 armature conductors and 0.025 Wb per pole, running at 1200 rpm. Find E_A (V).",
+      "answer": 200,
+      "tolerance": 0,
+      "unit": "V",
+      "explanation": "E_A = Z·P·φ·n/(60·a) = 400·4·0.025·1200/(60·4) = 200 V.",
+      "source": "Chapter7 internal generated voltage"
+    },
+    {
+      "id": "ECEN2002-044",
+      "topic": "DC machine fundamentals",
+      "difficulty": 2,
+      "type": "mcq",
+      "text": "What is the effect of armature reaction in a DC machine?",
+      "options": [
+        "It reverses the commutator polarity",
+        "It distorts the air-gap flux and shifts the magnetic neutral plane",
+        "It increases the main pole flux at all loads",
+        "It removes the L·di/dt voltage"
+      ],
+      "answer": 1,
+      "explanation": "Armature mmf distorts the field, shifting the neutral plane with load and causing sparking and flux weakening (saturation).",
+      "source": "Chapter7 commutation problems"
+    },
+    {
+      "id": "ECEN2002-045",
+      "topic": "DC machine fundamentals",
+      "difficulty": 2,
+      "type": "mcq",
+      "text": "Interpoles (commutating poles) in a DC machine are:",
+      "options": [
+        "Permanent magnets on the rotor",
+        "Extra brushes on the commutator",
+        "Small poles between main poles, in series with the armature",
+        "Windings in the main pole faces, in shunt with the field"
+      ],
+      "answer": 2,
+      "explanation": "Because they carry armature current, their flux tracks load and cancels the voltage in commutating coils, so commutation stays sparkless.",
+      "source": "Chapter7 interpoles"
+    },
+    {
+      "id": "ECEN2002-046",
+      "topic": "DC machine fundamentals",
+      "difficulty": 3,
+      "type": "mcq",
+      "text": "Which remedy cancels armature-reaction flux distortion across the whole pole face, at the highest cost?",
+      "options": [
+        "Shifting the brushes",
+        "Interpoles alone",
+        "Increasing the number of poles",
+        "Compensating windings in slots in the pole faces"
+      ],
+      "answer": 3,
+      "explanation": "Compensating windings carry armature current to oppose the armature mmf under the poles; brush shifting only works for one load, interpoles only fix the commutation zone.",
+      "source": "Chapter7 compensating windings"
+    },
+    {
+      "id": "ECEN2002-047",
+      "topic": "DC machine fundamentals",
+      "difficulty": 3,
+      "type": "mcq",
+      "text": "Besides armature reaction, what causes sparking at the brushes of a DC machine?",
+      "options": [
+        "Excessive field resistance",
+        "Too many commutator segments",
+        "The L·di/dt voltage as current reverses in commutating coils",
+        "Too low armature resistance"
+      ],
+      "answer": 2,
+      "explanation": "Current in a shorted coil must reverse in a very short time, so the coil inductance produces a large voltage spike.",
+      "source": "Chapter7 commutation problems"
+    },
+    {
+      "id": "ECEN2002-048",
+      "topic": "DC motors",
+      "difficulty": 2,
+      "type": "numeric",
+      "text": "A 250 V DC motor has R_A = 0.05 Ω and rated armature current 100 A. What external starting resistance limits starting current to twice rated (Ω)?",
+      "answer": 1.2,
+      "tolerance": 0.02,
+      "unit": "Ω",
+      "explanation": "At standstill E_A = 0, so R_A + R_ext = 250/200 = 1.25 Ω and R_ext ≈ 1.20 Ω.",
+      "source": "Chapter8 DC motor starters"
+    },
+    {
+      "id": "ECEN2002-049",
+      "topic": "DC motors",
+      "difficulty": 3,
+      "type": "numeric",
+      "text": "A 250 V shunt motor (R_A = 0.05 Ω) runs at 1200 rpm with I_A = 50 A. If load raises I_A to 100 A with constant flux, what is the new speed (rpm)?",
+      "answer": 1188,
+      "tolerance": 0.02,
+      "unit": "rpm",
+      "explanation": "E_A = V_T − I_A·R_A: 247.5 V → 245 V; n2 = 1200·245/247.5 ≈ 1187.9 rpm.",
+      "source": "Chapter8 shunt motor"
+    },
+    {
+      "id": "ECEN2002-050",
+      "topic": "DC motors",
+      "difficulty": 1,
+      "type": "mcq",
+      "text": "Which DC motor gives the highest starting torque but must never be run unloaded?",
+      "options": [
+        "Series motor",
+        "Shunt motor",
+        "Separately excited motor",
+        "Permanent-magnet motor"
+      ],
+      "answer": 0,
+      "explanation": "Series-motor flux rises with armature current, so τ ∝ I_A², but at light load the flux becomes tiny and speed runs away.",
+      "source": "Chapter8 series motor"
+    },
+    {
+      "id": "ECEN2002-051",
+      "topic": "DC motors",
+      "difficulty": 2,
+      "type": "mcq",
+      "text": "In a shunt DC motor, increasing the field-circuit resistance (with unchanged load) makes the speed:",
+      "options": [
+        "Drop to zero",
+        "Stay the same",
+        "Decrease",
+        "Increase"
+      ],
+      "answer": 3,
+      "explanation": "Lower I_F lowers φ; E_A ≈ V_T must be maintained, so speed rises (field weakening above base speed).",
+      "source": "Chapter8 speed control"
+    },
+    {
+      "id": "ECEN2002-052",
+      "topic": "DC motors",
+      "difficulty": 3,
+      "type": "mcq",
+      "text": "Above base speed, field-weakening speed control of a DC motor operates as which region?",
+      "options": [
+        "Constant flux, constant torque",
+        "Constant power, with torque falling as speed rises",
+        "Constant torque, with power rising as speed rises",
+        "Constant speed regardless of field"
+      ],
+      "answer": 1,
+      "explanation": "Armature voltage control below base speed keeps flux (torque capability) constant; above base speed V_A is at its limit, so P = τω stays constant.",
+      "source": "Chapter8 speed control"
+    },
+    {
+      "id": "ECEN2002-053",
+      "topic": "DC motors",
+      "difficulty": 3,
+      "type": "mcq",
+      "text": "What happens if the field circuit of a running, lightly loaded shunt DC motor opens?",
+      "options": [
+        "Speed falls slowly to half",
+        "Speed rises dangerously (runaway) as flux falls to residual",
+        "The motor stops immediately",
+        "Nothing; the armature carries on at the same speed"
+      ],
+      "answer": 1,
+      "explanation": "With only residual flux, E_A = Kφω can only balance V_T at very high speed, and armature current surges.",
+      "source": "Chapter8 shunt motor"
+    },
+    {
+      "id": "ECEN2002-054",
+      "topic": "DC motors",
+      "difficulty": 2,
+      "type": "mcq",
+      "text": "Why is a differentially compounded DC motor rarely used?",
+      "options": [
+        "Its series field weakens flux with load, making speed unstable",
+        "It requires an AC field supply",
+        "It has too high a starting torque",
+        "It cannot be reversed"
+      ],
+      "answer": 0,
+      "explanation": "As load current rises the series mmf subtracts from the shunt field, speed rises with load and the motor can run away or reverse at start.",
+      "source": "Chapter8 compound motors"
+    }
+  ]
+}

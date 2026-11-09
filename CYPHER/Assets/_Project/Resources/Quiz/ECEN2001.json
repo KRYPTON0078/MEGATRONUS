@@ -1,0 +1,825 @@
+{
+  "code": "ECEN2001",
+  "title": "Instrumentation and Measurement",
+  "topics": [
+    "Measurement errors",
+    "Error propagation and limiting error",
+    "DC meters",
+    "Probability theory",
+    "Typical distributions",
+    "Sampling and the central limit theorem",
+    "Sample variance and chi-squared",
+    "Confidence intervals and estimators",
+    "Fourier transform",
+    "Hypothesis testing"
+  ],
+  "questions": [
+    {
+      "id": "ECEN2001-001",
+      "topic": "Measurement errors",
+      "difficulty": 1,
+      "type": "mcq",
+      "text": "Which term describes how close a measured value is to the true value of the quantity?",
+      "options": [
+        "Accuracy",
+        "Sensitivity",
+        "Precision",
+        "Resolution"
+      ],
+      "answer": 0,
+      "explanation": "Accuracy is closeness to the true value; precision is agreement (reproducibility) among repeated readings, resolution is the smallest detectable change and sensitivity is output change per input change.",
+      "source": "L2 Measurement Errors: terms"
+    },
+    {
+      "id": "ECEN2001-002",
+      "topic": "Measurement errors",
+      "difficulty": 1,
+      "type": "mcq",
+      "text": "Instrument A gives 1.55 MΩ and 1.56 MΩ for a 1.385 MΩ resistor; instrument B gives 1.383 MΩ and 1.354 MΩ. Which statement is correct?",
+      "options": [
+        "A is precise but inaccurate; B is more accurate but less precise",
+        "Both are equally accurate because both read in MΩ",
+        "A is accurate but imprecise; B is precise but inaccurate",
+        "A is accurate and precise; B is neither"
+      ],
+      "answer": 0,
+      "explanation": "A's two readings agree closely (high precision) but are far from the true value (low accuracy). B's readings straddle the true value (higher accuracy) but disagree more (lower precision). Precision is necessary but not sufficient for accuracy.",
+      "source": "L2 Measurement Errors: accuracy vs precision quiz"
+    },
+    {
+      "id": "ECEN2001-003",
+      "topic": "Measurement errors",
+      "difficulty": 1,
+      "type": "mcq",
+      "text": "A voltmeter's pointer rests at +0.2 V when its leads are shorted, and every reading is shifted by that amount. This is an example of:",
+      "options": [
+        "A random error",
+        "A gross error",
+        "A probable error",
+        "A systematic (zero/offset) error"
+      ],
+      "answer": 3,
+      "explanation": "Systematic errors stay constant over repeated measurements (zero error, scale error, loading, calibration). Random errors vary unpredictably; gross errors are human mistakes.",
+      "source": "L2 Measurement Errors: systematic errors"
+    },
+    {
+      "id": "ECEN2001-004",
+      "topic": "Measurement errors",
+      "difficulty": 2,
+      "type": "mcq",
+      "text": "The expected voltage across a resistor is 80 V but a voltmeter reads 79 V. What is the percent error?",
+      "options": [
+        "1.27 %",
+        "1 %",
+        "1.25 %",
+        "98.75 %"
+      ],
+      "answer": 2,
+      "explanation": "Percent error = |Yn − Xn|/Yn × 100 = |80 − 79|/80 × 100 = 1.25 %. The relative accuracy is 1 − 0.0125 = 0.9875.",
+      "source": "L2 Measurement Errors: error calculation"
+    },
+    {
+      "id": "ECEN2001-005",
+      "topic": "Measurement errors",
+      "difficulty": 2,
+      "type": "numeric",
+      "text": "Five readings of a voltage are 98, 101, 102, 97 and 100 V. Using precision = 1 − |Xn − X̄|/X̄, what is the precision of the 101 V reading? (give a value between 0 and 1)",
+      "answer": 0.985944,
+      "tolerance": 0.002,
+      "explanation": "X̄ = 498/5 = 99.6 V, so precision = 1 − |101 − 99.6|/99.6 = 1 − 0.01406 ≈ 0.9859.",
+      "source": "L2 Measurement Errors: precision formula"
+    },
+    {
+      "id": "ECEN2001-006",
+      "topic": "Measurement errors",
+      "difficulty": 1,
+      "type": "mcq",
+      "text": "Following the significant-figure rules for addition, 3.42 + 3.7 should be reported as:",
+      "options": [
+        "7.120",
+        "7.12",
+        "7.1",
+        "7"
+      ],
+      "answer": 2,
+      "explanation": "In addition the result is only as precise as the least precise term; 3.7 is known to one decimal place, so 7.12 is rounded to 7.1.",
+      "source": "L2 Measurement Errors: significant figures"
+    },
+    {
+      "id": "ECEN2001-007",
+      "topic": "Measurement errors",
+      "difficulty": 2,
+      "type": "mcq",
+      "text": "For normally distributed random errors with standard deviation s, the probable error r (the bound that 50 % of readings fall within) is:",
+      "options": [
+        "r = 0.5 s",
+        "r = 0.6745 s",
+        "r = s/√n",
+        "r = 1.96 s"
+      ],
+      "answer": 1,
+      "explanation": "Half the area of a normal curve lies within ±0.6745σ of the mean, so the probable error is 0.6745 s. 1.96 s would contain 95 %.",
+      "source": "L2 Measurement Errors: statistical analysis"
+    },
+    {
+      "id": "ECEN2001-008",
+      "topic": "Error propagation and limiting error",
+      "difficulty": 2,
+      "type": "numeric",
+      "text": "Resistors of 4.7 kΩ ± 5 % and 10 kΩ ± 2 % are connected in series. What is the worst-case absolute uncertainty of the total resistance, in kΩ?",
+      "answer": 0.435,
+      "tolerance": 0.02,
+      "unit": "kΩ",
+      "explanation": "For R = R1 + R2 both partial derivatives are 1, so worst case δR = |δR1| + |δR2| = 0.235 + 0.2 = 0.435 kΩ.",
+      "source": "L2 Measurement Errors: propagation of error (series)"
+    },
+    {
+      "id": "ECEN2001-009",
+      "topic": "Error propagation and limiting error",
+      "difficulty": 3,
+      "type": "numeric",
+      "text": "Resistors 3.3 kΩ ± 5 % and 6.8 kΩ ± 10 % are connected in parallel. Using partial derivatives, what is the worst-case uncertainty of the equivalent resistance, in kΩ?",
+      "answer": 0.147386,
+      "tolerance": 0.02,
+      "unit": "kΩ",
+      "explanation": "R = R1R2/(R1+R2) ≈ 2.222 kΩ. ∂R/∂R1 = R2²/(R1+R2)² ≈ 0.4533, ∂R/∂R2 = R1²/(R1+R2)² ≈ 0.1068; δR = 0.4533×0.165 + 0.1068×0.68 ≈ 0.147 kΩ.",
+      "source": "L2 Measurement Errors: propagation of error (parallel)"
+    },
+    {
+      "id": "ECEN2001-010",
+      "topic": "Error propagation and limiting error",
+      "difficulty": 2,
+      "type": "mcq",
+      "text": "Power is computed as P = V·I with V known to ±1 % and I to ±2 % (independent errors). What is the statistical estimate of the relative error in P?",
+      "options": [
+        "±1.5 %",
+        "±3 %",
+        "≈ ±2.24 %",
+        "±2 %"
+      ],
+      "answer": 2,
+      "explanation": "For a product, relative errors combine: worst case adds them (3 %), while independent errors combine as √(1² + 2²) ≈ 2.24 %.",
+      "source": "L2 Measurement Errors: propagation of error"
+    },
+    {
+      "id": "ECEN2001-011",
+      "topic": "Error propagation and limiting error",
+      "difficulty": 3,
+      "type": "mcq",
+      "text": "A 150 V full-scale voltmeter is guaranteed accurate to ±1 % of full scale. It reads 40 V. What is the limiting error expressed as a percentage of the reading?",
+      "options": [
+        "±1 %",
+        "±0.4 %",
+        "±2.67 %",
+        "±3.75 %"
+      ],
+      "answer": 3,
+      "explanation": "Limiting error = 1 % × 150 V = ±1.5 V regardless of reading. At 40 V this is 1.5/40 × 100 = 3.75 %, which is why readings should be taken as close to full scale as possible.",
+      "source": "L2 Measurement Errors: limiting error"
+    },
+    {
+      "id": "ECEN2001-012",
+      "topic": "Error propagation and limiting error",
+      "difficulty": 2,
+      "type": "mcq",
+      "text": "A meter with ±1 % of full-scale limiting error has 50 V, 100 V and 150 V ranges. To measure about 40 V with the smallest percentage error you should use:",
+      "options": [
+        "The 150 V range",
+        "The 100 V range",
+        "The 50 V range",
+        "Any range: the percentage error is the same"
+      ],
+      "answer": 2,
+      "explanation": "The absolute guarantee is 1 % of the selected full scale: 0.5 V, 1 V or 1.5 V. At 40 V these are 1.25 %, 2.5 % and 3.75 %, so the lowest range that covers the reading is best.",
+      "source": "L2 Measurement Errors: limiting error"
+    },
+    {
+      "id": "ECEN2001-013",
+      "topic": "DC meters",
+      "difficulty": 1,
+      "type": "mcq",
+      "text": "Why does a PMMC (D'Arsonval) meter have a linear scale?",
+      "options": [
+        "Deflecting torque ∝ I², so the scale is square-law",
+        "Deflecting torque ∝ coil current and spring controlling torque ∝ deflection, so θ ∝ I",
+        "The iron vane moves to the position of minimum reluctance",
+        "The thermocouple voltage is proportional to temperature"
+      ],
+      "answer": 1,
+      "explanation": "T = BANI is balanced by the spring torque Kθ, giving θ = (BAN/K)·I. Because θ ∝ I the scale is linear, but it responds only to the average (DC) current.",
+      "source": "L3 DC Meters: PMMC meter"
+    },
+    {
+      "id": "ECEN2001-014",
+      "topic": "DC meters",
+      "difficulty": 1,
+      "type": "mcq",
+      "text": "An electrodynamometer movement has deflection proportional to:",
+      "options": [
+        "The square of the current (mean of i²), giving a square-law scale usable on AC",
+        "The logarithm of the current",
+        "The average current only, so it reads zero on sinusoidal AC",
+        "The peak current"
+      ],
+      "answer": 0,
+      "explanation": "Both fields are produced by the measured current, so torque ∝ i², and the average deflection ∝ mean of i². This makes it usable for AC and for power measurement (fixed coil = current, moving coil = voltage).",
+      "source": "L3 DC Meters: electrodynamometer"
+    },
+    {
+      "id": "ECEN2001-015",
+      "topic": "DC meters",
+      "difficulty": 2,
+      "type": "numeric",
+      "text": "A galvanometer has full-scale current 1 mA and internal resistance 50 Ω. What shunt resistance, in mΩ, makes it a 5 A full-scale ammeter?",
+      "answer": 10.002,
+      "tolerance": 0.02,
+      "unit": "mΩ",
+      "explanation": "The shunt carries I − IG while having the same voltage: R_sh = IG·r/(I − IG) = 0.001×50/4.999 ≈ 10.00 mΩ.",
+      "source": "L3 DC Meters: ammeter design with shunt"
+    },
+    {
+      "id": "ECEN2001-016",
+      "topic": "DC meters",
+      "difficulty": 2,
+      "type": "mcq",
+      "text": "A 50 μA, 1 kΩ movement is to be used as a 50 V full-scale voltmeter. What series multiplier resistance is needed?",
+      "options": [
+        "999 kΩ",
+        "1.0 Ω",
+        "1 MΩ",
+        "1.001 MΩ"
+      ],
+      "answer": 0,
+      "explanation": "Total resistance = V/IG = 50/50×10⁻⁶ = 1 MΩ, so R = 1000 kΩ − 1 kΩ = 999 kΩ.",
+      "source": "L3 DC Meters: voltmeter design with multiplier"
+    },
+    {
+      "id": "ECEN2001-017",
+      "topic": "DC meters",
+      "difficulty": 3,
+      "type": "numeric",
+      "text": "A 20 V source feeds two 50 kΩ resistors in series. A voltmeter with sensitivity 10 kΩ/V on its 10 V range is connected across the lower resistor. What does it read, in V?",
+      "answer": 8.0,
+      "tolerance": 0.02,
+      "unit": "V",
+      "explanation": "Meter resistance = 10 kΩ/V × 10 V = 100 kΩ. 50 kΩ ∥ 100 kΩ = 33.3 kΩ, so V = 20 × 33.3/(50 + 33.3) = 8.00 V instead of the true 10 V: a 20 % loading error.",
+      "source": "L3 DC Meters: loading effect"
+    },
+    {
+      "id": "ECEN2001-018",
+      "topic": "DC meters",
+      "difficulty": 3,
+      "type": "numeric",
+      "text": "A 10 V source drives a 1 kΩ load. An ammeter with 50 Ω internal resistance is inserted in series. What current does it read, in mA?",
+      "answer": 9.52381,
+      "tolerance": 0.02,
+      "unit": "mA",
+      "explanation": "I = 10/(1000 + 50) ≈ 9.52 mA instead of 10 mA (≈ 4.8 % insertion error). Inserting an ammeter always increases circuit resistance and reduces the current.",
+      "source": "L3 DC Meters: insertion effect"
+    },
+    {
+      "id": "ECEN2001-019",
+      "topic": "DC meters",
+      "difficulty": 2,
+      "type": "mcq",
+      "text": "In a series-type ohmmeter, half-scale deflection occurs when the unknown resistance equals:",
+      "options": [
+        "The ohmmeter's internal resistance",
+        "Infinity (open leads)",
+        "Twice the internal resistance",
+        "Zero ohms"
+      ],
+      "answer": 0,
+      "explanation": "Current = E/(R_int + Rx). Full scale is at Rx = 0, so half the current flows when Rx = R_int. This is also why the ohmmeter scale is non-linear.",
+      "source": "L3 DC Meters: ohmmeter"
+    },
+    {
+      "id": "ECEN2001-020",
+      "topic": "DC meters",
+      "difficulty": 1,
+      "type": "mcq",
+      "text": "A thermocouple produces its voltage because:",
+      "options": [
+        "A permanent magnet moves a coil when heated",
+        "Two iron vanes repel each other as they warm up",
+        "The junction of two dissimilar metals generates an EMF that depends on the temperature difference",
+        "Heat changes the resistance of a single wire, which is read by a bridge"
+      ],
+      "answer": 2,
+      "explanation": "Heating creates a temperature gradient that drives electrons toward the cooler end; with two different metals a net voltage appears. The voltage–temperature map is found by calibration against known temperatures.",
+      "source": "L3 DC Meters: thermocouple meter"
+    },
+    {
+      "id": "ECEN2001-021",
+      "topic": "Probability theory",
+      "difficulty": 1,
+      "type": "mcq",
+      "text": "Bayes' theorem states that P(A|B) equals:",
+      "options": [
+        "P(A∩B)/P(A)",
+        "P(A|B)·P(B)/P(A)",
+        "P(A)·P(B)",
+        "P(B|A)·P(A)/P(B)"
+      ],
+      "answer": 3,
+      "explanation": "From P(A∩B) = P(A|B)P(B) = P(B|A)P(A), dividing by P(B) gives Bayes' rule.",
+      "source": "L4 Data Processing Preliminaries: Bayes theorem"
+    },
+    {
+      "id": "ECEN2001-022",
+      "topic": "Probability theory",
+      "difficulty": 2,
+      "type": "numeric",
+      "text": "2 % of sensors from a line are defective. A test flags a defective sensor with probability 0.95 and wrongly flags a good one with probability 0.05. A sensor is flagged. What is the probability it is actually defective?",
+      "answer": 0.279412,
+      "tolerance": 0.01,
+      "explanation": "P(D|+) = 0.02×0.95/(0.02×0.95 + 0.98×0.05) = 0.019/0.068 ≈ 0.279. Most flags are false alarms because defects are rare.",
+      "source": "L4 Data Processing Preliminaries: Bayes theorem"
+    },
+    {
+      "id": "ECEN2001-023",
+      "topic": "Probability theory",
+      "difficulty": 2,
+      "type": "mcq",
+      "text": "By Chebyshev's inequality, for any distribution the probability that a measurement lies 2 or more standard deviations from its mean is:",
+      "options": [
+        "At least 75 %",
+        "At most 5 %",
+        "At most 25 %",
+        "Exactly 5 %"
+      ],
+      "answer": 2,
+      "explanation": "Chebyshev: P(|X − μ| ≥ kσ) ≤ 1/k². With k = 2 the bound is 1/4. The 5 % figure only holds for a normal distribution.",
+      "source": "L4 Data Processing Preliminaries: Chebyshev inequality"
+    },
+    {
+      "id": "ECEN2001-024",
+      "topic": "Probability theory",
+      "difficulty": 3,
+      "type": "numeric",
+      "text": "100 independent readings have standard deviation σ = 2 mV each. Using Chebyshev's inequality on the sample mean, what is the upper bound on P(|X̄ − μ| ≥ 1 mV)?",
+      "answer": 0.04,
+      "tolerance": 0.01,
+      "explanation": "Var(X̄) = σ²/n = 4/100 = 0.04 mV². Chebyshev: P(|X̄ − μ| ≥ ε) ≤ Var(X̄)/ε² = 0.04/1 = 0.04. This bound → 0 as n grows (weak law of large numbers).",
+      "source": "L4 Data Processing Preliminaries: law of large numbers"
+    },
+    {
+      "id": "ECEN2001-025",
+      "topic": "Typical distributions",
+      "difficulty": 1,
+      "type": "mcq",
+      "text": "For a binomial random variable X ~ Bin(n, p), the mean and variance are:",
+      "options": [
+        "n/p and n(1 − p)/p²",
+        "np and np(1 − p)",
+        "np and √(np(1 − p))",
+        "np and np"
+      ],
+      "answer": 1,
+      "explanation": "X is a sum of n independent Bernoulli(p) trials, each with mean p and variance p(1 − p); summing gives np and np(1 − p).",
+      "source": "L5 Typical Distributions: binomial"
+    },
+    {
+      "id": "ECEN2001-026",
+      "topic": "Typical distributions",
+      "difficulty": 2,
+      "type": "numeric",
+      "text": "A component fails with probability 1/1000 and a batch has 2000 components. Using the Poisson approximation, what is the probability that exactly 3 fail?",
+      "answer": 0.180447,
+      "tolerance": 0.01,
+      "explanation": "λ = np = 2000/1000 = 2. P(X = 3) = e⁻²·2³/3! ≈ 0.1804.",
+      "source": "L5 Typical Distributions: Poisson approximation"
+    },
+    {
+      "id": "ECEN2001-027",
+      "topic": "Typical distributions",
+      "difficulty": 1,
+      "type": "mcq",
+      "text": "The Poisson distribution with λ = np is a good approximation to Bin(n, p) when:",
+      "options": [
+        "n is large and p is small",
+        "p is close to 1",
+        "n is small and p is close to 0.5",
+        "n = 1"
+      ],
+      "answer": 0,
+      "explanation": "Taking n → ∞ and p → 0 with np = λ fixed turns the binomial pmf into e^(−λ)λᵏ/k!.",
+      "source": "L5 Typical Distributions: Poisson"
+    },
+    {
+      "id": "ECEN2001-028",
+      "topic": "Typical distributions",
+      "difficulty": 2,
+      "type": "mcq",
+      "text": "X1, …, XN are i.i.d. N(μ, σ²). What is the distribution of their average (1/N)ΣXn?",
+      "options": [
+        "N(0, 1)",
+        "N(μ, σ²/N)",
+        "N(μ, σ²)",
+        "N(Nμ, Nσ²)"
+      ],
+      "answer": 1,
+      "explanation": "A sum of independent Gaussians is Gaussian; the mean stays μ and the variance is Nσ²/N² = σ²/N.",
+      "source": "L5 Typical Distributions: Gaussian"
+    },
+    {
+      "id": "ECEN2001-029",
+      "topic": "Typical distributions",
+      "difficulty": 3,
+      "type": "numeric",
+      "text": "A fair coin is tossed 400 times. Using the normal approximation N(np, np(1 − p)) without continuity correction, what is P(at least 220 heads)?",
+      "answer": 0.0227501,
+      "tolerance": 0.03,
+      "explanation": "μ = 200, σ = √(400×0.5×0.5) = 10, so z = (220 − 200)/10 = 2 and P(Z ≥ 2) ≈ 0.0228.",
+      "source": "L5 Typical Distributions: normal approximation to binomial"
+    },
+    {
+      "id": "ECEN2001-030",
+      "topic": "Sampling and the central limit theorem",
+      "difficulty": 1,
+      "type": "mcq",
+      "text": "As the sample size n → ∞, what happens to the standard error σ/√n of X̄ and to the sample standard deviation s?",
+      "options": [
+        "σ/√n → 0 while s → σ",
+        "σ/√n → σ while s → 0",
+        "Both tend to 0",
+        "Both tend to σ"
+      ],
+      "answer": 0,
+      "explanation": "The spread of the sample mean shrinks like 1/√n, but s estimates the spread of individual observations, which converges to the population σ.",
+      "source": "L6 Sample Statistics: sampling distribution of x̄"
+    },
+    {
+      "id": "ECEN2001-031",
+      "topic": "Sampling and the central limit theorem",
+      "difficulty": 2,
+      "type": "mcq",
+      "text": "Exam marks have mean 70 and standard deviation 12 and are approximately normal. What is the probability that one randomly chosen student scores above 82?",
+      "options": [
+        "≈ 0.023",
+        "≈ 0.317",
+        "≈ 0.841",
+        "≈ 0.159"
+      ],
+      "answer": 3,
+      "explanation": "z = (82 − 70)/12 = 1, so P(Z > 1) = 1 − 0.8413 ≈ 0.1587.",
+      "source": "L6 Sample Statistics: z-scores"
+    },
+    {
+      "id": "ECEN2001-032",
+      "topic": "Sampling and the central limit theorem",
+      "difficulty": 3,
+      "type": "numeric",
+      "text": "Marks have mean 70 and standard deviation 12. For a random sample of 36 students, what is the probability that their average exceeds 73?",
+      "answer": 0.0668072,
+      "tolerance": 0.03,
+      "explanation": "By the CLT X̄ ~ N(70, 12²/36), so σ_X̄ = 2, z = (73 − 70)/2 = 1.5, P(Z > 1.5) ≈ 0.0668.",
+      "source": "L6 Sample Statistics: central limit theorem"
+    },
+    {
+      "id": "ECEN2001-033",
+      "topic": "Sampling and the central limit theorem",
+      "difficulty": 1,
+      "type": "mcq",
+      "text": "The central limit theorem says that, for large n, the sample mean of i.i.d. observations is approximately normal:",
+      "options": [
+        "Only for exponential populations",
+        "Whatever the population distribution, provided it has finite variance",
+        "Only when n is smaller than 30",
+        "Only if the population itself is normal"
+      ],
+      "answer": 1,
+      "explanation": "The CLT applies to any population with finite mean and variance; normality of the population is only needed for X̄ to be exactly normal for small n.",
+      "source": "L6 Sample Statistics: CLT"
+    },
+    {
+      "id": "ECEN2001-034",
+      "topic": "Sample variance and chi-squared",
+      "difficulty": 1,
+      "type": "mcq",
+      "text": "Why does the sample variance s² divide by n − 1 instead of n?",
+      "options": [
+        "Because one observation is always discarded",
+        "It only matters for non-normal populations",
+        "Deviations are measured from X̄ rather than μ, so dividing by n underestimates σ²; n − 1 makes E[s²] = σ²",
+        "To make s² larger than the true variance on purpose"
+      ],
+      "answer": 2,
+      "explanation": "Σ(xi − X̄)² is smaller than Σ(xi − μ)² because X̄ is fitted to the data. The proof gives E[Σ(xi − X̄)²] = (n − 1)σ², so dividing by n − 1 is unbiased for any population.",
+      "source": "L7 Sample Statistics 2: unbiased sample variance"
+    },
+    {
+      "id": "ECEN2001-035",
+      "topic": "Sample variance and chi-squared",
+      "difficulty": 2,
+      "type": "mcq",
+      "text": "For n independent samples from a normal population with variance σ², the statistic (n − 1)s²/σ² follows:",
+      "options": [
+        "A standard normal distribution",
+        "A t-distribution with n − 1 degrees of freedom",
+        "A chi-squared distribution with n degrees of freedom",
+        "A chi-squared distribution with n − 1 degrees of freedom"
+      ],
+      "answer": 3,
+      "explanation": "Σ((xi − μ)/σ)² ~ χ²(n) splits into (n − 1)s²/σ² plus ((X̄ − μ)/(σ/√n))² ~ χ²(1); one degree of freedom is used by estimating μ with X̄.",
+      "source": "L7 Sample Statistics 2: chi-squared"
+    },
+    {
+      "id": "ECEN2001-036",
+      "topic": "Sample variance and chi-squared",
+      "difficulty": 2,
+      "type": "numeric",
+      "text": "A sample of 16 readings from a normal population with σ² = 4 has s² = 6.4. What is the value of the chi-squared statistic (n − 1)s²/σ²?",
+      "answer": 24,
+      "tolerance": 0.02,
+      "explanation": "(16 − 1) × 6.4/4 = 15 × 1.6 = 24, to be compared with χ² tables at 15 degrees of freedom.",
+      "source": "L7 Sample Statistics 2: chi-squared statistic"
+    },
+    {
+      "id": "ECEN2001-037",
+      "topic": "Sample variance and chi-squared",
+      "difficulty": 3,
+      "type": "mcq",
+      "text": "Consider r² = (1/n)Σ(xi − X̄)² as an estimator of σ². What is its bias E[r²] − σ²?",
+      "options": [
+        "−σ²/(n − 1)",
+        "+σ²/n",
+        "0",
+        "−σ²/n"
+      ],
+      "answer": 3,
+      "explanation": "r² = (n − 1)s²/n and E[s²] = σ², so E[r²] = (n − 1)σ²/n = σ² − σ²/n. It is biased low, but the bias vanishes as n grows.",
+      "source": "L8 Confidence Interval: evaluating estimators"
+    },
+    {
+      "id": "ECEN2001-038",
+      "topic": "Confidence intervals and estimators",
+      "difficulty": 2,
+      "type": "numeric",
+      "text": "100 measurements give X̄ = 50.2 mm from a population with known σ = 1.5 mm. What is the margin of error of the 95 % confidence interval for μ, in mm?",
+      "answer": 0.294,
+      "tolerance": 0.02,
+      "unit": "mm",
+      "explanation": "Margin = z(0.025)·σ/√n = 1.96 × 1.5/10 ≈ 0.294 mm, so the CI is 50.2 ± 0.294 mm.",
+      "source": "L8 Confidence Interval: known σ"
+    },
+    {
+      "id": "ECEN2001-039",
+      "topic": "Confidence intervals and estimators",
+      "difficulty": 3,
+      "type": "numeric",
+      "text": "With σ = 4 Ω known, what is the minimum sample size so the 95 % confidence interval for the mean resistance has a margin of error no larger than 0.5 Ω?",
+      "answer": 246,
+      "tolerance": 0.005,
+      "explanation": "Require 1.96·4/√n ≤ 0.5 → √n ≥ 15.68 → n ≥ 245.9, so n = 246 (always round up).",
+      "source": "L8 Confidence Interval: length of the interval"
+    },
+    {
+      "id": "ECEN2001-040",
+      "topic": "Confidence intervals and estimators",
+      "difficulty": 1,
+      "type": "mcq",
+      "text": "To cut the margin of error of a confidence interval for μ in half (same confidence level), the sample size must be:",
+      "options": [
+        "Halved",
+        "Multiplied by 4",
+        "Doubled",
+        "Multiplied by √2"
+      ],
+      "answer": 1,
+      "explanation": "The margin is z·σ/√n, so halving it requires √n to double, i.e. n to quadruple.",
+      "source": "L8 Confidence Interval: length of the interval"
+    },
+    {
+      "id": "ECEN2001-041",
+      "topic": "Confidence intervals and estimators",
+      "difficulty": 2,
+      "type": "mcq",
+      "text": "A confidence interval for μ is built from a small sample of a normal population whose σ is unknown. Which interval is correct?",
+      "options": [
+        "X̄ ± t(α/2, n−1)·s/√n",
+        "X̄ ± t(α/2, n)·s/n",
+        "X̄ ± z(α/2)·s/√n",
+        "X̄ ± z(α/2)·σ/n"
+      ],
+      "answer": 0,
+      "explanation": "Replacing σ by s adds uncertainty, so (X̄ − μ)/(s/√n) follows Student's t with n − 1 degrees of freedom, which has heavier tails than N(0,1).",
+      "source": "L8 Confidence Interval: unknown σ"
+    },
+    {
+      "id": "ECEN2001-042",
+      "topic": "Confidence intervals and estimators",
+      "difficulty": 1,
+      "type": "mcq",
+      "text": "Which statement correctly interprets a 95 % confidence interval for μ?",
+      "options": [
+        "μ falls inside this particular interval with probability 0.95 because μ is random",
+        "If sampling were repeated many times, about 95 % of the intervals built this way would contain μ",
+        "95 % of the sample data lie inside the interval",
+        "The sample mean is 95 % likely to equal μ"
+      ],
+      "answer": 1,
+      "explanation": "μ is fixed; the interval is random. The 95 % refers to the long-run capture rate of the procedure.",
+      "source": "L8 Confidence Interval: interpretation"
+    },
+    {
+      "id": "ECEN2001-043",
+      "topic": "Confidence intervals and estimators",
+      "difficulty": 2,
+      "type": "mcq",
+      "text": "The mean squared error of an estimator θ̂ can be decomposed as:",
+      "options": [
+        "MSE = Var(θ̂) + (bias)²",
+        "MSE = Var(θ̂) − (bias)²",
+        "MSE = Var(θ̂)·bias",
+        "MSE = bias + standard error"
+      ],
+      "answer": 0,
+      "explanation": "E[(θ̂ − θ)²] = E[(θ̂ − E θ̂)²] + (E θ̂ − θ)². For an unbiased estimator the MSE equals the variance.",
+      "source": "L8 Confidence Interval: evaluating the goodness of an estimate"
+    },
+    {
+      "id": "ECEN2001-044",
+      "topic": "Confidence intervals and estimators",
+      "difficulty": 3,
+      "type": "mcq",
+      "text": "For n i.i.d. samples from N(μ, σ²) with σ known, the Cramér–Rao lower bound on the variance of any unbiased estimator of μ is σ²/n. What does this imply about X̄?",
+      "options": [
+        "Some unbiased estimator can have variance below σ²/(2n)",
+        "X̄ is biased, so the bound does not apply",
+        "X̄ attains the bound, so it is the minimum-MSE unbiased (efficient) estimator of μ",
+        "The bound shows X̄ has variance σ²"
+      ],
+      "answer": 2,
+      "explanation": "The Fisher information per sample is 1/σ², so the CRLB is 1/(n·I) = σ²/n. Var(X̄) = σ²/n equals it, proving X̄ is optimal in MSE among unbiased estimators.",
+      "source": "L9 CRLB"
+    },
+    {
+      "id": "ECEN2001-045",
+      "topic": "Fourier transform",
+      "difficulty": 1,
+      "type": "mcq",
+      "text": "Using F(ω) = ∫ f(t)e^(−iωt) dt over all t, what does F(0) represent?",
+      "options": [
+        "The total area under f(t)",
+        "The value f(0)",
+        "The energy of f(t)",
+        "The peak value of f(t)"
+      ],
+      "answer": 0,
+      "explanation": "At ω = 0, e^(−iωt) = 1, so F(0) = ∫ f(t) dt, the area (DC content) of the signal.",
+      "source": "L10 Fourier Transform: definition"
+    },
+    {
+      "id": "ECEN2001-046",
+      "topic": "Fourier transform",
+      "difficulty": 2,
+      "type": "mcq",
+      "text": "For a real-valued signal f(t), its Fourier transform satisfies:",
+      "options": [
+        "F(ω) is always purely real",
+        "F(ω) = −F(−ω)",
+        "F(ω) = 0 for ω < 0",
+        "F(ω) = F*(−ω), so |F(ω)| is even"
+      ],
+      "answer": 3,
+      "explanation": "Conjugating the integral with real f(t) flips the sign of ω in the exponent. The magnitude is even and the phase is odd; F is purely real only if f is also even.",
+      "source": "L10 Fourier Transform: conjugate symmetry"
+    },
+    {
+      "id": "ECEN2001-047",
+      "topic": "Fourier transform",
+      "difficulty": 2,
+      "type": "mcq",
+      "text": "A rectangular pulse has amplitude 3 V for −1 s ≤ t ≤ 1 s and is zero elsewhere. What is the value of its Fourier transform at ω = 0?",
+      "options": [
+        "3 V·s",
+        "0",
+        "6 V·s",
+        "1.5 V·s"
+      ],
+      "answer": 2,
+      "explanation": "F(0) is the area under the pulse: 3 V × 2 s = 6 V·s. In general the gate transform is 2A·sin(ωT/2)/ω with T the width.",
+      "source": "L10 Fourier Transform: gate function"
+    },
+    {
+      "id": "ECEN2001-048",
+      "topic": "Fourier transform",
+      "difficulty": 3,
+      "type": "numeric",
+      "text": "A rectangular pulse of width T = 0.5 ms is centred at t = 0. At what positive frequency (in kHz) does its Fourier transform first become zero?",
+      "answer": 2,
+      "tolerance": 0.02,
+      "unit": "kHz",
+      "explanation": "F(ω) = 2A·sin(ωT/2)/ω first vanishes when ωT/2 = π, i.e. ω = 2π/T, so f = 1/T = 1/0.5 ms = 2 kHz.",
+      "source": "L10 Fourier Transform: gate function spectrum"
+    },
+    {
+      "id": "ECEN2001-049",
+      "topic": "Fourier transform",
+      "difficulty": 1,
+      "type": "mcq",
+      "text": "f(t) = cos 2t + cos 4t + cos 8t. Scanning ∫ f(t)·cos(ωt) dt over ω shows spikes (deltas) at:",
+      "options": [
+        "ω = 0 only",
+        "Every ω, since the integral of cos is never zero",
+        "ω = 2, 4 and 8 only",
+        "ω = 14 only"
+      ],
+      "answer": 2,
+      "explanation": "Orthogonality: ∫cos(ω1 t)cos(ω2 t) dt is zero unless ω1 = ω2, where it diverges like a delta. The transform acts as a scanner revealing the three frequencies.",
+      "source": "L10 Fourier Transform: orthogonality of cosines"
+    },
+    {
+      "id": "ECEN2001-050",
+      "topic": "Hypothesis testing",
+      "difficulty": 1,
+      "type": "mcq",
+      "text": "The p-value of a hypothesis test is:",
+      "options": [
+        "The chosen significance level α",
+        "The probability, assuming H0 is true, of a test statistic at least as extreme as the one observed",
+        "The probability that H0 is true",
+        "The probability that Ha is true"
+      ],
+      "answer": 1,
+      "explanation": "The p-value measures evidence against H0: the smaller it is, the less compatible the data are with H0. Reject H0 when p ≤ α.",
+      "source": "L11 Hypothesis Testing: p-value approach"
+    },
+    {
+      "id": "ECEN2001-051",
+      "topic": "Hypothesis testing",
+      "difficulty": 1,
+      "type": "mcq",
+      "text": "In the rejection-region approach, the significance level α is:",
+      "options": [
+        "The p-value of the observed data",
+        "The probability that the alternative is false",
+        "The probability of accepting Ha when it is true",
+        "The probability of rejecting H0 when H0 is actually true"
+      ],
+      "answer": 3,
+      "explanation": "α is the Type I error rate fixed before the test, commonly 0.05. Hypotheses are always statements about parameters, never statistics.",
+      "source": "L11 Hypothesis Testing: rejection region"
+    },
+    {
+      "id": "ECEN2001-052",
+      "topic": "Hypothesis testing",
+      "difficulty": 2,
+      "type": "mcq",
+      "text": "A box label says the mean resistance is 500 Ω, with known σ = 20 Ω. 25 resistors are measured and give X̄ = 508 Ω. What is the z test statistic?",
+      "options": [
+        "10",
+        "0.4",
+        "0.08",
+        "2.0"
+      ],
+      "answer": 3,
+      "explanation": "Z = (X̄ − c)/(σ/√n) = (508 − 500)/(20/5) = 8/4 = 2.0.",
+      "source": "L11 Hypothesis Testing: z test"
+    },
+    {
+      "id": "ECEN2001-053",
+      "topic": "Hypothesis testing",
+      "difficulty": 3,
+      "type": "mcq",
+      "text": "A two-sided z test (H0: μ = c vs Ha: μ ≠ c) at α = 0.05 gives Z = 2.0. What is the conclusion?",
+      "options": [
+        "Reject H0, because the one-sided p-value is 0.95",
+        "Reject H0: |Z| > 1.96 and the two-sided p-value ≈ 0.046 < 0.05",
+        "Do not reject H0, because Z < 3",
+        "Cannot decide without the sample variance"
+      ],
+      "answer": 1,
+      "explanation": "The two-sided critical values are ±1.96. p = 2·P(Z ≥ 2) = 2 × 0.0228 ≈ 0.046, which is below α, so the evidence against H0 is significant at the 5 % level.",
+      "source": "L11 Hypothesis Testing: two-sided test"
+    },
+    {
+      "id": "ECEN2001-054",
+      "topic": "Hypothesis testing",
+      "difficulty": 2,
+      "type": "mcq",
+      "text": "A two-sided z test gives Z = −1.5. What is the p-value and the decision at α = 0.05?",
+      "options": [
+        "p ≈ 0.933; reject H0",
+        "p ≈ 0.134; do not reject H0",
+        "p ≈ 0.134; reject H0",
+        "p ≈ 0.067; reject H0"
+      ],
+      "answer": 1,
+      "explanation": "p = 2·P(Z ≥ 1.5) = 2 × 0.0668 ≈ 0.134 > 0.05, so the evidence against H0 is not significant.",
+      "source": "L11 Hypothesis Testing: p-value approach"
+    },
+    {
+      "id": "ECEN2001-055",
+      "topic": "Hypothesis testing",
+      "difficulty": 3,
+      "type": "numeric",
+      "text": "A manager claims a factory's mean temperature is 40 °C (σ = 2 °C known). 16 readings average 41 °C. For H0: μ = 40 vs Ha: μ > 40, what is the p-value?",
+      "answer": 0.0227501,
+      "tolerance": 0.03,
+      "explanation": "Z = (41 − 40)/(2/√16) = 1/0.5 = 2. One-sided p = P(Z ≥ 2) ≈ 0.0228, so H0 would be rejected at α = 0.05.",
+      "source": "L11 Hypothesis Testing: one-sided test"
+    }
+  ]
+}

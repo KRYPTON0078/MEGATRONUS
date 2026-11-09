@@ -1,0 +1,782 @@
+{
+  "code": "ECEN2017",
+  "title": "Signals and Systems",
+  "topics": [
+    "Signals and Transformations",
+    "System Properties",
+    "LTI Systems and Convolution",
+    "Differential Equations",
+    "Fourier Series",
+    "Continuous-Time Fourier Transform",
+    "Frequency Response and Bode Plots",
+    "Laplace Transform"
+  ],
+  "questions": [
+    {
+      "id": "ECEN2017-001",
+      "topic": "Signals and Transformations",
+      "difficulty": 1,
+      "type": "mcq",
+      "text": "What is the fundamental period of x(t) = 3cos(4t + π/3)?",
+      "options": [
+        "π/2",
+        "π/4",
+        "2π",
+        "4π/3"
+      ],
+      "answer": 0,
+      "explanation": "For cos(ω0 t + φ) the fundamental period is T = 2π/ω0 = 2π/4 = π/2.",
+      "source": "Ch1 assignment 1.25(a)"
+    },
+    {
+      "id": "ECEN2017-002",
+      "topic": "Signals and Transformations",
+      "difficulty": 1,
+      "type": "mcq",
+      "text": "Which expression gives the even part Ev{x(t)} of a signal x(t)?",
+      "options": [
+        "½[x(t) − x(−t)]",
+        "½[x(t) + x(−t)]",
+        "x(t) + x(−t)",
+        "½[x(−t) − x(t)]"
+      ],
+      "answer": 1,
+      "explanation": "Any signal splits as x = Ev + Od with Ev{x(t)} = ½[x(t) + x(−t)] and Od{x(t)} = ½[x(t) − x(−t)].",
+      "source": "Chapter 1"
+    },
+    {
+      "id": "ECEN2017-003",
+      "topic": "Signals and Transformations",
+      "difficulty": 2,
+      "type": "numeric",
+      "text": "x(t) = 2 + cos(πt/3) + 4sin(πt/2). What is the fundamental period of x(t)?",
+      "answer": 12,
+      "tolerance": 0,
+      "explanation": "The periods are 2π/(π/3) = 6 s and 2π/(π/2) = 4 s; the common period is lcm(6, 4) = 12 s, so ω0 = π/6.",
+      "source": "Tutorial 3a",
+      "unit": "s"
+    },
+    {
+      "id": "ECEN2017-004",
+      "topic": "Signals and Transformations",
+      "difficulty": 1,
+      "type": "mcq",
+      "text": "By Euler's relation, cos(ω0 t) equals:",
+      "options": [
+        "(e^(jω0t) − e^(−jω0t))/(2j)",
+        "e^(jω0t) + e^(−jω0t)",
+        "(e^(jω0t) + e^(−jω0t))/2",
+        "(e^(jω0t) + e^(−jω0t))/(2j)"
+      ],
+      "answer": 2,
+      "explanation": "e^(jθ) = cosθ + j sinθ, so cosθ = (e^(jθ) + e^(−jθ))/2 and sinθ = (e^(jθ) − e^(−jθ))/(2j).",
+      "source": "Chapter 1"
+    },
+    {
+      "id": "ECEN2017-005",
+      "topic": "Signals and Transformations",
+      "difficulty": 1,
+      "type": "mcq",
+      "text": "How is the continuous-time unit impulse related to the unit step?",
+      "options": [
+        "u(t) = dδ(t)/dt",
+        "δ(t) = u(t) − u(t − 1)",
+        "δ(t) = ∫ u(τ)dτ from −∞ to t",
+        "δ(t) = du(t)/dt"
+      ],
+      "answer": 3,
+      "explanation": "The impulse is the derivative of the step, and u(t) = ∫ δ(τ)dτ from −∞ to t is the running integral of the impulse.",
+      "source": "Chapter 1"
+    },
+    {
+      "id": "ECEN2017-006",
+      "topic": "Signals and Transformations",
+      "difficulty": 2,
+      "type": "numeric",
+      "text": "What is the fundamental period N (in samples) of x[n] = cos(3πn/8)?",
+      "answer": 16,
+      "tolerance": 0,
+      "explanation": "Need (3π/8)N = 2πk, i.e. N = 16k/3. The smallest integer N occurs for k = 3, giving N = 16.",
+      "source": "Chapter 1",
+      "unit": "samples"
+    },
+    {
+      "id": "ECEN2017-007",
+      "topic": "System Properties",
+      "difficulty": 1,
+      "type": "mcq",
+      "text": "Which of these systems is memoryless?",
+      "options": [
+        "y[n] = n·x[n]",
+        "y[n] = x[n − 1]",
+        "y(t) = x(t/3)",
+        "y[n] = x[n] + x[n + 1]"
+      ],
+      "answer": 0,
+      "explanation": "A memoryless output depends only on the input at the same instant; y[n] = n·x[n] uses only x[n].",
+      "source": "Ch1 assignment 1.28(c)"
+    },
+    {
+      "id": "ECEN2017-008",
+      "topic": "System Properties",
+      "difficulty": 2,
+      "type": "mcq",
+      "text": "The system y(t) = t²·x(t − 1) is:",
+      "options": [
+        "Linear and time-invariant",
+        "Linear but time-varying",
+        "Nonlinear but time-invariant",
+        "Nonlinear and time-varying"
+      ],
+      "answer": 1,
+      "explanation": "Superposition holds, but a shifted input gives t²x(t − t0 − 1) ≠ y(t − t0) = (t − t0)²x(t − t0 − 1), so it is time-varying.",
+      "source": "Ch1 assignment 1.19(a)"
+    },
+    {
+      "id": "ECEN2017-009",
+      "topic": "System Properties",
+      "difficulty": 2,
+      "type": "mcq",
+      "text": "The discrete-time system y[n] = n·x[n] is:",
+      "options": [
+        "Stable and causal",
+        "Stable but non-causal",
+        "Unstable but causal",
+        "Unstable and non-causal"
+      ],
+      "answer": 2,
+      "explanation": "It uses only the present input (causal), but a bounded input such as x[n] = 1 gives |y[n]| = |n| → ∞, so it is not BIBO stable.",
+      "source": "Ch1 assignment 1.28(c)"
+    },
+    {
+      "id": "ECEN2017-010",
+      "topic": "System Properties",
+      "difficulty": 2,
+      "type": "mcq",
+      "text": "The system y(t) = x(t/3) is:",
+      "options": [
+        "Causal and time-invariant",
+        "Causal and time-varying",
+        "Non-causal and time-invariant",
+        "Non-causal and time-varying"
+      ],
+      "answer": 3,
+      "explanation": "For t < 0, t/3 > t so the output depends on future input (non-causal); shifting the input gives x(t/3 − t0) ≠ x((t − t0)/3), so it is time-varying.",
+      "source": "Ch1 assignment 1.27(f)"
+    },
+    {
+      "id": "ECEN2017-011",
+      "topic": "System Properties",
+      "difficulty": 1,
+      "type": "mcq",
+      "text": "A system is BIBO stable when:",
+      "options": [
+        "Every bounded input produces a bounded output",
+        "The output depends only on present and past inputs",
+        "Distinct inputs always give distinct outputs",
+        "A time shift of the input only time-shifts the output"
+      ],
+      "answer": 0,
+      "explanation": "BIBO: |x| ≤ Bx for all time implies |y| ≤ By for all time. The other options define causality, invertibility and time invariance.",
+      "source": "Chapter 1"
+    },
+    {
+      "id": "ECEN2017-012",
+      "topic": "System Properties",
+      "difficulty": 2,
+      "type": "mcq",
+      "text": "The system y[n] = 2x[n] + 3 is best described as:",
+      "options": [
+        "Linear",
+        "Incrementally linear but not linear",
+        "Nonlinear and not incrementally linear",
+        "Linear because each term is linear in x[n]"
+      ],
+      "answer": 1,
+      "explanation": "Zero input gives y = 3 ≠ 0, so it is not linear; but y1 − y2 = 2(x1 − x2) is linear in the input difference (incrementally linear).",
+      "source": "Chapter 1"
+    },
+    {
+      "id": "ECEN2017-013",
+      "topic": "LTI Systems and Convolution",
+      "difficulty": 2,
+      "type": "mcq",
+      "text": "An LTI system is a pure delay, h(t) = δ(t − t0). What is the impulse response of its inverse system?",
+      "options": [
+        "δ(t − t0)",
+        "−δ(t − t0)",
+        "δ(t + t0)",
+        "u(t + t0)"
+      ],
+      "answer": 2,
+      "explanation": "The inverse must satisfy h(t) * h1(t) = δ(t); δ(t − t0) * δ(t + t0) = δ(t), so h1(t) = δ(t + t0) (a time advance).",
+      "source": "Chapter 2"
+    },
+    {
+      "id": "ECEN2017-014",
+      "topic": "LTI Systems and Convolution",
+      "difficulty": 3,
+      "type": "numeric",
+      "text": "x[n] = 1 for 0 ≤ n ≤ 4 (else 0) and h[n] = 1 for 2 ≤ n ≤ 7 (else 0). Find y[4] for y[n] = x[n] * h[n].",
+      "answer": 3,
+      "tolerance": 0,
+      "explanation": "y[4] = Σ x[k]h[4 − k]; h[4 − k] ≠ 0 needs 2 ≤ 4 − k ≤ 7, i.e. k ≤ 2. With 0 ≤ k ≤ 4 that leaves k = 0, 1, 2, so y[4] = 3. The full output is {1,2,3,4,5,5,4,3,2,1} starting at n = 2.",
+      "source": "Tutorial 2a Q1"
+    },
+    {
+      "id": "ECEN2017-015",
+      "topic": "LTI Systems and Convolution",
+      "difficulty": 1,
+      "type": "mcq",
+      "text": "For any signal x[n], the convolution x[n] * δ[n − n0] equals:",
+      "options": [
+        "x[n]·δ[n − n0]",
+        "x[n0]",
+        "x[n + n0]",
+        "x[n − n0]"
+      ],
+      "answer": 3,
+      "explanation": "Convolving with a shifted impulse shifts the signal: Σ x[k]δ[n − n0 − k] = x[n − n0].",
+      "source": "Chapter 2"
+    },
+    {
+      "id": "ECEN2017-016",
+      "topic": "LTI Systems and Convolution",
+      "difficulty": 1,
+      "type": "mcq",
+      "text": "A discrete-time LTI system is causal if and only if:",
+      "options": [
+        "h[n] = 0 for n < 0",
+        "h[n] = 0 for n > 0",
+        "Σ|h[n]| < ∞",
+        "h[n] is even"
+      ],
+      "answer": 0,
+      "explanation": "Since y[n] = Σ h[k]x[n − k], future inputs (k < 0) are excluded exactly when h[k] = 0 for k < 0. Absolute summability is the stability condition.",
+      "source": "Chapter 2"
+    },
+    {
+      "id": "ECEN2017-017",
+      "topic": "LTI Systems and Convolution",
+      "difficulty": 2,
+      "type": "mcq",
+      "text": "An LTI system has h[n] = (1/2)^n u[−n]. The system is:",
+      "options": [
+        "Causal and stable",
+        "Non-causal and unstable",
+        "Causal and unstable",
+        "Non-causal and stable"
+      ],
+      "answer": 1,
+      "explanation": "h[−1] = 2 ≠ 0, so it is non-causal. Σ|h[n]| = Σ over k ≥ 0 of 2^k diverges, so it is unstable.",
+      "source": "Ch2 assignment 2.28(c)"
+    },
+    {
+      "id": "ECEN2017-018",
+      "topic": "LTI Systems and Convolution",
+      "difficulty": 2,
+      "type": "numeric",
+      "text": "An LTI system has h(t) = e^(−6|t|). Compute ∫|h(t)|dt over all t (the stability test).",
+      "answer": 0.3333,
+      "tolerance": 0.01,
+      "explanation": "∫ e^(−6|t|)dt = 2∫ from 0 to ∞ of e^(−6t)dt = 2/6 = 1/3. The integral is finite, so the system is stable (but non-causal).",
+      "source": "Ch2 assignment 2.29(e)"
+    },
+    {
+      "id": "ECEN2017-019",
+      "topic": "LTI Systems and Convolution",
+      "difficulty": 3,
+      "type": "numeric",
+      "text": "x(t) = u(t − 3) − u(t − 5) is applied to h(t) = e^(−3t)u(t). Find y(4).",
+      "answer": 0.3167,
+      "tolerance": 0.02,
+      "explanation": "For 3 ≤ t ≤ 5, y(t) = ∫ from 3 to t of e^(−3(t − τ))dτ = (1 − e^(−3(t − 3)))/3. At t = 4: (1 − e^(−3))/3 ≈ 0.3167.",
+      "source": "Ch2 assignment 2.11"
+    },
+    {
+      "id": "ECEN2017-020",
+      "topic": "LTI Systems and Convolution",
+      "difficulty": 3,
+      "type": "numeric",
+      "text": "x[n] = (0.5)^n u[n] is the input to an LTI system with h[n] = u[n]. Find y[2].",
+      "answer": 1.75,
+      "tolerance": 0,
+      "explanation": "y[n] = Σ from k = 0 to n of α^k = (1 − α^(n+1))/(1 − α). For α = 0.5, n = 2: (1 − 0.125)/0.5 = 1.75.",
+      "source": "Chapter 2 Example 3.1"
+    },
+    {
+      "id": "ECEN2017-021",
+      "topic": "LTI Systems and Convolution",
+      "difficulty": 2,
+      "type": "mcq",
+      "text": "x(t) is nonzero only on (a1, a2) and h(t) only on (b1, b2). On which interval can y(t) = x(t) * h(t) be nonzero?",
+      "options": [
+        "(a1 − b1, a2 − b2)",
+        "(a1, b2)",
+        "(a1 + b1, a2 + b2)",
+        "(a1·b1, a2·b2)"
+      ],
+      "answer": 2,
+      "explanation": "The supports add under convolution: the output starts at a1 + b1 and ends at a2 + b2 (same rule for sequences).",
+      "source": "Tutorial 2a supplement"
+    },
+    {
+      "id": "ECEN2017-022",
+      "topic": "LTI Systems and Convolution",
+      "difficulty": 3,
+      "type": "mcq",
+      "text": "Input x(t) = e^(−at)u(t), a > 0, drives an LTI system with h(t) = u(t). The output is:",
+      "options": [
+        "e^(−at)u(t)/a",
+        "(1 − e^(−at))u(t)",
+        "a(1 − e^(−at))u(t)",
+        "(1/a)(1 − e^(−at))u(t)"
+      ],
+      "answer": 3,
+      "explanation": "For t > 0, y(t) = ∫ from 0 to t of e^(−aτ)dτ = (1 − e^(−at))/a; for t < 0 there is no overlap, so y = 0.",
+      "source": "Chapter 2 example"
+    },
+    {
+      "id": "ECEN2017-023",
+      "topic": "Differential Equations",
+      "difficulty": 1,
+      "type": "mcq",
+      "text": "The characteristic equation of a homogeneous ODE has complex roots m = p ± jq. The homogeneous solution has the form:",
+      "options": [
+        "e^(pt)(c1 cos qt + c2 sin qt)",
+        "c1e^(pt) + c2te^(pt)",
+        "c1 cos pt + c2 sin qt",
+        "e^(qt)(c1 cos pt + c2 sin pt)"
+      ],
+      "answer": 0,
+      "explanation": "e^((p ± jq)t) = e^(pt)(cos qt ± j sin qt), so the real solution is e^(pt)(c1 cos qt + c2 sin qt).",
+      "source": "Chapter 2"
+    },
+    {
+      "id": "ECEN2017-024",
+      "topic": "Differential Equations",
+      "difficulty": 2,
+      "type": "mcq",
+      "text": "For y''' + 5y'' + 7y' + 3y = e^(−t), which trial particular solution should be used?",
+      "options": [
+        "A e^(−t)",
+        "A t² e^(−t)",
+        "A t e^(−t)",
+        "(A + Bt) e^(−t)"
+      ],
+      "answer": 1,
+      "explanation": "m³ + 5m² + 7m + 3 = (m + 1)²(m + 3), so −1 is a double root. The forcing e^(−t) already appears twice in yh, so multiply by t²: yp = A t² e^(−t).",
+      "source": "Chapter 2"
+    },
+    {
+      "id": "ECEN2017-025",
+      "topic": "Differential Equations",
+      "difficulty": 3,
+      "type": "numeric",
+      "text": "Solve y'' + 3y' + 2y = 0 with y(0) = 0, y'(0) = 2. What is y(1)?",
+      "answer": 0.4651,
+      "tolerance": 0.02,
+      "explanation": "Roots −1, −2: y = Ae^(−2t) + Be^(−t). y(0) = A + B = 0 and y'(0) = −2A − B = 2 give A = −2, B = 2, so y(1) = 2(e^(−1) − e^(−2)) ≈ 0.465.",
+      "source": "Ch2 assignment 2.53(c)"
+    },
+    {
+      "id": "ECEN2017-026",
+      "topic": "Differential Equations",
+      "difficulty": 1,
+      "type": "mcq",
+      "text": "What does the condition of initial rest mean for a system described by a differential equation?",
+      "options": [
+        "y(t) = 0 for all t",
+        "All roots of the characteristic equation are negative",
+        "If x(t) = 0 for t ≤ t0, then y(t) = 0 for t ≤ t0",
+        "All initial conditions equal 1"
+      ],
+      "answer": 2,
+      "explanation": "Initial rest means the output stays zero until the input becomes nonzero; this makes the system causal and LTI.",
+      "source": "Chapter 2"
+    },
+    {
+      "id": "ECEN2017-027",
+      "topic": "Fourier Series",
+      "difficulty": 1,
+      "type": "mcq",
+      "text": "Which is the Fourier series analysis equation for a periodic x(t) with period T?",
+      "options": [
+        "ak = ∫ x(t)e^(jkω0t)dt over all t",
+        "ak = (1/T)∫ over T of x(t)e^(jkω0t)dt",
+        "ak = T∫ over T of x(t)e^(−jkω0t)dt",
+        "ak = (1/T)∫ over T of x(t)e^(−jkω0t)dt"
+      ],
+      "answer": 3,
+      "explanation": "Synthesis: x(t) = Σ ak e^(jkω0t). Analysis: ak = (1/T)∫ over T of x(t)e^(−jkω0t)dt, with ω0 = 2π/T.",
+      "source": "Chapter 3"
+    },
+    {
+      "id": "ECEN2017-028",
+      "topic": "Fourier Series",
+      "difficulty": 1,
+      "type": "mcq",
+      "text": "If x(t) is a real periodic signal, its Fourier series coefficients satisfy:",
+      "options": [
+        "a−k = ak*",
+        "a−k = −ak",
+        "All ak are real",
+        "ak = 0 for k < 0"
+      ],
+      "answer": 0,
+      "explanation": "x = x* gives Σ ak e^(jkω0t) = Σ ak* e^(−jkω0t); replacing k by −k gives a−k = ak* (conjugate symmetry).",
+      "source": "Chapter 3"
+    },
+    {
+      "id": "ECEN2017-029",
+      "topic": "Fourier Series",
+      "difficulty": 2,
+      "type": "mcq",
+      "text": "A periodic square wave equals 1 for |t| < T1 and 0 elsewhere in the period, with T = 4T1. Which coefficients ak are zero?",
+      "options": [
+        "Odd k",
+        "Even k ≠ 0",
+        "All k ≠ 0",
+        "None of them"
+      ],
+      "answer": 1,
+      "explanation": "ak = sin(kω0T1)/(kπ) with ω0T1 = 2π/4 = π/2, so ak = sin(kπ/2)/(kπ), which is 0 for every even k ≠ 0 (a0 = 1/2).",
+      "source": "Chapter 3 Example 3.5"
+    },
+    {
+      "id": "ECEN2017-030",
+      "topic": "Fourier Series",
+      "difficulty": 2,
+      "type": "numeric",
+      "text": "For the square wave with T = 4T1 (value 1 for |t| < T1, 0 elsewhere in the period), compute a1.",
+      "answer": 0.3183,
+      "tolerance": 0.02,
+      "explanation": "ak = sin(kω0T1)/(kπ) and ω0T1 = π/2, so a1 = sin(π/2)/π = 1/π ≈ 0.318.",
+      "source": "Chapter 3 Example 3.5"
+    },
+    {
+      "id": "ECEN2017-031",
+      "topic": "Fourier Series",
+      "difficulty": 2,
+      "type": "mcq",
+      "text": "If x(t) has Fourier series coefficients ak, then x(t − t0) has coefficients:",
+      "options": [
+        "ak e^(jkω0t0)",
+        "ak − t0",
+        "ak e^(−jkω0t0)",
+        "ak/t0"
+      ],
+      "answer": 2,
+      "explanation": "Time shifting multiplies each coefficient by e^(−jkω0t0); magnitudes are unchanged and only the phases change.",
+      "source": "Chapter 3 Example 3.6"
+    },
+    {
+      "id": "ECEN2017-032",
+      "topic": "Fourier Series",
+      "difficulty": 3,
+      "type": "numeric",
+      "text": "x(t) has period 1 with a1 = 1/4 and is applied to an LTI system with h(t) = e^(−t)u(t). Find |b1|, the magnitude of the output's k = 1 coefficient.",
+      "answer": 0.03929,
+      "tolerance": 0.02,
+      "explanation": "bk = ak H(jkω0) with H(jω) = 1/(1 + jω) and ω0 = 2π. |b1| = 0.25/√(1 + 4π²) ≈ 0.0393.",
+      "source": "Chapter 3 Example 3.16"
+    },
+    {
+      "id": "ECEN2017-033",
+      "topic": "Fourier Series",
+      "difficulty": 1,
+      "type": "mcq",
+      "text": "If x(t) has Fourier series coefficients ak, the coefficients of dx(t)/dt are:",
+      "options": [
+        "ak/(jkω0)",
+        "−jkω0 ak",
+        "kω0 ak",
+        "jkω0 ak"
+      ],
+      "answer": 3,
+      "explanation": "Differentiating e^(jkω0t) multiplies it by jkω0, so dx/dt has coefficients jkω0 ak.",
+      "source": "Chapter 3 / Tutorial 3b"
+    },
+    {
+      "id": "ECEN2017-034",
+      "topic": "Continuous-Time Fourier Transform",
+      "difficulty": 1,
+      "type": "mcq",
+      "text": "What is the Fourier transform of e^(−at)u(t) for a > 0?",
+      "options": [
+        "1/(a + jω)",
+        "1/(a − jω)",
+        "2a/(a² + ω²)",
+        "1/(jω)"
+      ],
+      "answer": 0,
+      "explanation": "∫ from 0 to ∞ of e^(−at)e^(−jωt)dt = 1/(a + jω). 2a/(a² + ω²) is the transform of e^(−a|t|).",
+      "source": "Chapter 4"
+    },
+    {
+      "id": "ECEN2017-035",
+      "topic": "Continuous-Time Fourier Transform",
+      "difficulty": 2,
+      "type": "mcq",
+      "text": "x(t) = 1 for |t| < T1 and 0 otherwise. Its Fourier transform X(jω) is:",
+      "options": [
+        "2sin(ωT1)/ω²",
+        "2sin(ωT1)/ω",
+        "sin(ωT1)/(πω)",
+        "T1 sin(ωT1)e^(−jωT1)"
+      ],
+      "answer": 1,
+      "explanation": "X(jω) = ∫ from −T1 to T1 of e^(−jωt)dt = 2sin(ωT1)/ω = 2T1 Sa(ωT1).",
+      "source": "Chapter 4 Example 4.4"
+    },
+    {
+      "id": "ECEN2017-036",
+      "topic": "Continuous-Time Fourier Transform",
+      "difficulty": 3,
+      "type": "mcq",
+      "text": "y(t) = x(t) * h(t) and g(t) = x(3t) * h(3t). Then g(t) = A·y(Bt) with:",
+      "options": [
+        "A = 3, B = 3",
+        "A = 1/9, B = 3",
+        "A = 1/3, B = 3",
+        "A = 1/3, B = 1/3"
+      ],
+      "answer": 2,
+      "explanation": "x(3t) ↔ (1/3)X(jω/3), so G(jω) = (1/9)X(jω/3)H(jω/3) = (1/9)Y(jω/3), which is the transform of (1/3)y(3t).",
+      "source": "Ch4 assignment 4.11"
+    },
+    {
+      "id": "ECEN2017-037",
+      "topic": "Continuous-Time Fourier Transform",
+      "difficulty": 3,
+      "type": "mcq",
+      "text": "A causal LTI system has H(jω) = 1/(jω + 3). The output is y(t) = e^(−3t)u(t) − e^(−4t)u(t). What was the input x(t)?",
+      "options": [
+        "e^(−3t)u(t)",
+        "δ(t) − e^(−4t)u(t)",
+        "e^(−t)u(t)",
+        "e^(−4t)u(t)"
+      ],
+      "answer": 3,
+      "explanation": "Y(jω) = 1/(jω + 3) − 1/(jω + 4) = 1/((jω + 3)(jω + 4)), so X = Y/H = 1/(jω + 4), which gives x(t) = e^(−4t)u(t).",
+      "source": "Ch4 assignment 4.19"
+    },
+    {
+      "id": "ECEN2017-038",
+      "topic": "Continuous-Time Fourier Transform",
+      "difficulty": 3,
+      "type": "numeric",
+      "text": "A causal stable LTI system satisfies y'' + 6y' + 8y = 2x(t). Find its impulse response at t = 0.5 s, h(0.5).",
+      "answer": 0.2325,
+      "tolerance": 0.02,
+      "explanation": "H(jω) = 2/((jω + 2)(jω + 4)) = 1/(jω + 2) − 1/(jω + 4), so h(t) = (e^(−2t) − e^(−4t))u(t) and h(0.5) = e^(−1) − e^(−2) ≈ 0.2325.",
+      "source": "Ch4 assignment 4.33(a)"
+    },
+    {
+      "id": "ECEN2017-039",
+      "topic": "Continuous-Time Fourier Transform",
+      "difficulty": 1,
+      "type": "mcq",
+      "text": "What is the Fourier transform of a periodic signal with Fourier series coefficients ak?",
+      "options": [
+        "A train of impulses at kω0 with areas 2πak",
+        "A continuous sinc-shaped envelope",
+        "Impulses at kω0 with areas ak/T",
+        "Zero everywhere except at ω = 0"
+      ],
+      "answer": 0,
+      "explanation": "X(jω) = Σ 2πak δ(ω − kω0), because e^(jkω0t) ↔ 2πδ(ω − kω0).",
+      "source": "Chapter 4"
+    },
+    {
+      "id": "ECEN2017-040",
+      "topic": "Continuous-Time Fourier Transform",
+      "difficulty": 2,
+      "type": "mcq",
+      "text": "By the multiplication (modulation) property, r(t) = s(t)cos(ω0t) has spectrum R(jω) equal to:",
+      "options": [
+        "S(jω)cos(ω0)",
+        "½S(j(ω − ω0)) + ½S(j(ω + ω0))",
+        "S(j(ω − ω0)) + S(j(ω + ω0))",
+        "2πS(jω)δ(ω − ω0)"
+      ],
+      "answer": 1,
+      "explanation": "cos(ω0t) ↔ π[δ(ω − ω0) + δ(ω + ω0)] and R = (1/2π)S * P, so the spectrum is shifted to ±ω0 with half the amplitude.",
+      "source": "Chapter 4 Example 4.19"
+    },
+    {
+      "id": "ECEN2017-041",
+      "topic": "Frequency Response and Bode Plots",
+      "difficulty": 1,
+      "type": "mcq",
+      "text": "Above its break frequency, the Bode magnitude of H(jω) = 1/(1 + jωτ) falls at:",
+      "options": [
+        "−40 dB/decade",
+        "+20 dB/decade",
+        "−20 dB/decade",
+        "−6 dB/decade"
+      ],
+      "answer": 2,
+      "explanation": "For ωτ >> 1, 20log|H| ≈ −20log(ωτ), which drops 20 dB per decade (about 6 dB per octave).",
+      "source": "Chapter 6"
+    },
+    {
+      "id": "ECEN2017-042",
+      "topic": "Frequency Response and Bode Plots",
+      "difficulty": 2,
+      "type": "numeric",
+      "text": "What is 20log10|H| at the break frequency ω = 1/τ for H(jω) = 1/(1 + jωτ)?",
+      "answer": -3.01,
+      "tolerance": 0.02,
+      "explanation": "|H(j/τ)| = 1/√2, so 20log10(1/√2) = −10log10(2) ≈ −3.01 dB.",
+      "source": "Chapter 6",
+      "unit": "dB"
+    },
+    {
+      "id": "ECEN2017-043",
+      "topic": "Frequency Response and Bode Plots",
+      "difficulty": 2,
+      "type": "mcq",
+      "text": "What is the phase of H(jω) = 1/(1 + jωτ) at ω = 1/τ?",
+      "options": [
+        "0",
+        "−π/2",
+        "π/4",
+        "−π/4"
+      ],
+      "answer": 3,
+      "explanation": "∠H = −tan⁻¹(ωτ) = −tan⁻¹(1) = −π/4. The phase goes from 0 (ω << 1/τ) to −π/2 (ω >> 1/τ).",
+      "source": "Chapter 6"
+    },
+    {
+      "id": "ECEN2017-044",
+      "topic": "Frequency Response and Bode Plots",
+      "difficulty": 1,
+      "type": "mcq",
+      "text": "A second-order system with damping ratio ζ = 1 is:",
+      "options": [
+        "Critically damped",
+        "Underdamped",
+        "Overdamped",
+        "Undamped"
+      ],
+      "answer": 0,
+      "explanation": "ζ = 1 gives a double real pole at −ωn (critically damped, fastest response without overshoot); 0 < ζ < 1 is underdamped and ζ > 1 is overdamped.",
+      "source": "Chapter 6"
+    },
+    {
+      "id": "ECEN2017-045",
+      "topic": "Frequency Response and Bode Plots",
+      "difficulty": 3,
+      "type": "numeric",
+      "text": "A second-order lowpass has ωn = 4 rad/s and ζ = 0.25 (unity DC gain). Find the peak magnitude |H(jω)|max.",
+      "answer": 2.066,
+      "tolerance": 0.02,
+      "explanation": "For ζ < 0.707, |H|max = 1/(2ζ√(1 − ζ²)) = 1/(0.5·√0.9375) ≈ 2.066, which occurs at ωmax = ωn√(1 − 2ζ²).",
+      "source": "Tutorial 6 exercise"
+    },
+    {
+      "id": "ECEN2017-046",
+      "topic": "Frequency Response and Bode Plots",
+      "difficulty": 2,
+      "type": "mcq",
+      "text": "A first-order right-half-plane zero, H(jω) = 1 − jωτ, contributes at high frequency:",
+      "options": [
+        "+20 dB/decade magnitude and +90° phase",
+        "+20 dB/decade magnitude and −90° phase",
+        "−20 dB/decade magnitude and −90° phase",
+        "−20 dB/decade magnitude and +90° phase"
+      ],
+      "answer": 1,
+      "explanation": "Its magnitude matches the LHP zero (+20 dB/dec), but the phase is −tan⁻¹(ωτ), which tends to −90°.",
+      "source": "Tutorial 6 summary"
+    },
+    {
+      "id": "ECEN2017-047",
+      "topic": "Frequency Response and Bode Plots",
+      "difficulty": 3,
+      "type": "numeric",
+      "text": "H(jω) = 640(jω + 1)/((jω + 8)(jω + 40)). What is the low-frequency (DC) Bode magnitude in dB?",
+      "answer": 6.02,
+      "tolerance": 0.02,
+      "explanation": "H(0) = 640·1/(8·40) = 2, so 20log10(2) ≈ 6.02 dB. The breaks at 1, 8 and 40 rad/s then shape the straight-line plot.",
+      "source": "Ch6 assignment 6.12",
+      "unit": "dB"
+    },
+    {
+      "id": "ECEN2017-048",
+      "topic": "Laplace Transform",
+      "difficulty": 1,
+      "type": "mcq",
+      "text": "For a right-sided signal with a rational Laplace transform, the ROC is:",
+      "options": [
+        "The half-plane to the left of the leftmost pole",
+        "A strip between two poles",
+        "The half-plane to the right of the rightmost pole",
+        "Always the entire s-plane"
+      ],
+      "answer": 2,
+      "explanation": "Right-sided signals have ROC Re{s} > σmax, where σmax is the real part of the rightmost pole. The ROC never contains poles.",
+      "source": "Chapter 9 ROC property 4"
+    },
+    {
+      "id": "ECEN2017-049",
+      "topic": "Laplace Transform",
+      "difficulty": 2,
+      "type": "mcq",
+      "text": "An LTI system with rational H(s) is both causal and stable exactly when:",
+      "options": [
+        "All zeros lie in the left half-plane",
+        "The ROC includes only s = 0",
+        "All poles lie on the jω-axis",
+        "All poles lie in the left half of the s-plane"
+      ],
+      "answer": 3,
+      "explanation": "Causal means ROC to the right of the rightmost pole; stable means the ROC contains the jω-axis. Both hold only if every pole has Re < 0.",
+      "source": "Chapter 9"
+    },
+    {
+      "id": "ECEN2017-050",
+      "topic": "Laplace Transform",
+      "difficulty": 3,
+      "type": "mcq",
+      "text": "X(s) = 1/((s + 1)(s + 2)) with ROC −2 < Re{s} < −1. Then x(t) is:",
+      "options": [
+        "−e^(−t)u(−t) − e^(−2t)u(t)",
+        "e^(−t)u(t) − e^(−2t)u(t)",
+        "−e^(−t)u(−t) + e^(−2t)u(−t)",
+        "e^(−t)u(t) + e^(−2t)u(−t)"
+      ],
+      "answer": 0,
+      "explanation": "X = 1/(s + 1) − 1/(s + 2). The ROC lies left of −1 (left-sided term −e^(−t)u(−t)) and right of −2 (right-sided term −e^(−2t)u(t)).",
+      "source": "Chapter 9 inverse LT example"
+    },
+    {
+      "id": "ECEN2017-051",
+      "topic": "Laplace Transform",
+      "difficulty": 2,
+      "type": "mcq",
+      "text": "Under the unilateral Laplace transform, dx(t)/dt transforms to:",
+      "options": [
+        "sX(s)",
+        "sX(s) − x(0−)",
+        "sX(s) + x(0−)",
+        "X(s)/s − x(0−)"
+      ],
+      "answer": 1,
+      "explanation": "Integrating by parts gives sX(s) − x(0−); the initial condition is what lets the unilateral transform solve ODEs with non-zero initial state.",
+      "source": "Chapter 9"
+    },
+    {
+      "id": "ECEN2017-052",
+      "topic": "Laplace Transform",
+      "difficulty": 3,
+      "type": "numeric",
+      "text": "Causal system y'' + 3y' + 2y = x(t), x(t) = 2u(t), y(0−) = 3, y'(0−) = −5. Using the unilateral Laplace transform, find y(1).",
+      "answer": 1.038,
+      "tolerance": 0.02,
+      "explanation": "Y(s) = (3s² + 4s + 2)/(s(s + 1)(s + 2)) = 1/s − 1/(s + 1) + 3/(s + 2), so y(t) = 1 − e^(−t) + 3e^(−2t) and y(1) ≈ 1.038.",
+      "source": "Chapter 9 unilateral LT example"
+    }
+  ]
+}

@@ -682,6 +682,12 @@ namespace Cypher.EditorTools
             AddMissionTrigger("Trigger_Quiz_FST", MissionTriggerKind.Quiz,
                 new Vector3(26f, 1.5f, -3f), new Vector3(8f, 3f, 5f), UmLandmark.FstE11);
 
+            // Chapter 2: the loan desk and study room 3-17 are both reached through the Library's west door (E2).
+            AddMissionTrigger("Ch2_Trigger_LibraryDesk", MissionTriggerKind.Enroll,
+                new Vector3(60f, 1.5f, -240f), new Vector3(9f, 3f, 7f), UmLandmark.Library, chapter: 2);
+            AddMissionTrigger("Ch2_Trigger_StudyRoom", MissionTriggerKind.Quiz,
+                new Vector3(60f, 1.5f, -240f), new Vector3(9f, 3f, 7f), UmLandmark.Library, chapter: 2);
+
             // Daniel's redacted case file near N6.
             var caseFile = CaseFilePickup.Spawn(new Vector3(17f, 0f, -22f));
             TryAnchorLandmark(caseFile.gameObject, UmLandmark.CaseFileN6, 1.0);
@@ -730,6 +736,12 @@ namespace Cypher.EditorTools
             plaza.AddComponent<NeonPlazaMarker>();
             plaza.AddComponent<NightDressing>();
             TryAnchorLandmark(plaza, UmLandmark.Plaza, 0.2);
+
+            // Chapter 2 night: the open lawn east of the Library (NightHuntDirector moves the fight here).
+            var lawn = new GameObject("Ch2_LibraryLawn");
+            lawn.transform.position = new Vector3(232f, 0.1f, 173f);
+            TryAnchorLandmark(lawn, UmLandmark.Selo, 0.2);
+            AddReflectionProbe("Probe_LibraryLawn", lawn.transform.position + Vector3.up * 3f, new Vector3(30f, 10f, 30f));
 
             new GameObject("NightRain").AddComponent<NightRain>();
 
@@ -790,7 +802,7 @@ namespace Cypher.EditorTools
         }
 
         static void AddMissionTrigger(string name, MissionTriggerKind kind, Vector3 pos, Vector3 size,
-            UmLandmark? landmark = null)
+            UmLandmark? landmark = null, int chapter = 1)
         {
             var go = new GameObject(name);
             go.transform.position = pos;
@@ -799,6 +811,7 @@ namespace Cypher.EditorTools
             col.size = size;
             var trig = go.AddComponent<MissionTrigger>();
             trig.SetKind(kind);
+            trig.SetChapter(chapter);
             if (landmark.HasValue)
                 TryAnchorLandmark(go, landmark.Value, 1.5);
         }

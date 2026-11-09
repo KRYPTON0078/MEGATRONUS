@@ -19,7 +19,11 @@ namespace Cypher.UI
 
         void Start()
         {
-            Invoke(nameof(TriggerBeat), 1.5f);
+            var mm = MissionManager.Instance;
+            if (mm != null && mm.Chapter > 1 && mm.Step == Ch1Step.Enroll)
+                DialogueDirector.Say("intro", TriggerBeat);
+            else
+                Invoke(nameof(TriggerBeat), 1.5f);
         }
 
         public void TriggerBeat()

@@ -72,6 +72,9 @@ namespace Cypher.Systems
             Apply();
         }
 
+        /// <summary>Re-apply emission rates after a GraphicsQuality change.</summary>
+        public void RefreshQuality() => Apply();
+
         ParticleSystem MakeSystem(string name, int max)
         {
             var go = new GameObject(name);
@@ -121,8 +124,10 @@ namespace Cypher.Systems
             sh.randomDirectionAmount = 0f;
             rain.transform.localPosition = new Vector3(0f, upward ? -0.4f : height, 0f);
 
+            float density = storm * GraphicsQuality.RainScale;
             var em = rain.emission;
-            em.rateOverTime = (upward ? 1500f : 3200f) * storm;
+            em.rateOverTime = (upward ? 1500f : 3200f) * density;
+            m.maxParticles = Mathf.Max(500, Mathf.RoundToInt(14000 * GraphicsQuality.RainScale));
 
             // Splash: impact rings in rain; slow seeping motes when it rises.
             var sm = splash.main;
@@ -155,7 +160,7 @@ namespace Cypher.Systems
                 sr.renderMode = ParticleSystemRenderMode.Billboard;
                 sol.size = new ParticleSystem.MinMaxCurve(1f, AnimationCurve.Linear(0f, 1f, 1f, 0.2f));
                 var e = splash.emission;
-                e.rateOverTime = 260f * storm;
+                e.rateOverTime = 260f * density;
             }
             else
             {
@@ -165,7 +170,7 @@ namespace Cypher.Systems
                 sr.renderMode = ParticleSystemRenderMode.HorizontalBillboard;
                 sol.size = new ParticleSystem.MinMaxCurve(1f, AnimationCurve.Linear(0f, 0.3f, 1f, 1f));
                 var e = splash.emission;
-                e.rateOverTime = 900f * storm;
+                e.rateOverTime = 900f * density;
             }
             splash.transform.localPosition = new Vector3(0f, 0.04f, 0f);
 

@@ -1,0 +1,666 @@
+{
+  "code": "ECEN3009",
+  "title": "Power Quality and Energy Saving",
+  "topics": [
+    "Distribution systems",
+    "Power quality terms",
+    "Voltage sag and mitigation",
+    "Harmonics fundamentals",
+    "Harmonic standards and sources",
+    "Harmonic effects and resonance",
+    "Passive filters",
+    "APF and UPS",
+    "Energy saving and audit",
+    "Energy-efficient buildings and technologies"
+  ],
+  "questions": [
+    {
+      "id": "ECEN3009-001",
+      "topic": "Distribution systems",
+      "difficulty": 1,
+      "type": "mcq",
+      "text": "Which distribution configuration is the simplest with the lowest initial cost, but the least reliable?",
+      "options": [
+        "Loop system",
+        "Radial system",
+        "Primary-selective system",
+        "Secondary spot network"
+      ],
+      "answer": 1,
+      "explanation": "A single radial path means any fault on it interrupts all downstream customers; loops and networks add paths and cost.",
+      "source": "Lecture2 distribution systems"
+    },
+    {
+      "id": "ECEN3009-002",
+      "topic": "Distribution systems",
+      "difficulty": 1,
+      "type": "mcq",
+      "text": "Which configuration gives the highest service reliability, at the highest cost, for dense downtown loads?",
+      "options": [
+        "Single-phase lateral",
+        "Secondary network (grid) system",
+        "Open-loop system with manual switching",
+        "Simple radial system"
+      ],
+      "answer": 1,
+      "explanation": "Networks feed loads from several primary feeders and transformers in parallel, so losing one feeder does not interrupt service.",
+      "source": "Lecture2 distribution systems"
+    },
+    {
+      "id": "ECEN3009-003",
+      "topic": "Power quality terms",
+      "difficulty": 1,
+      "type": "mcq",
+      "text": "A drop in rms voltage to between 0.1 and 0.9 pu lasting from half a cycle up to one minute is called a:",
+      "options": [
+        "Undervoltage",
+        "Notch",
+        "Interruption",
+        "Voltage sag (dip)"
+      ],
+      "answer": 3,
+      "explanation": "Below 0.1 pu is an interruption; a reduction lasting longer than one minute is an undervoltage.",
+      "source": "Lecture3 terms and definitions"
+    },
+    {
+      "id": "ECEN3009-004",
+      "topic": "Power quality terms",
+      "difficulty": 1,
+      "type": "mcq",
+      "text": "Which disturbance carries very little energy but can still damage sensitive electronic equipment?",
+      "options": [
+        "Sustained undervoltage",
+        "Impulsive transients, e.g. from lightning",
+        "DC offset of a few millivolts",
+        "Frequency deviation"
+      ],
+      "answer": 1,
+      "explanation": "Transients are very short, high-magnitude events from lightning or switching; surge protection is used against them.",
+      "source": "Lecture3 transients"
+    },
+    {
+      "id": "ECEN3009-005",
+      "topic": "Power quality terms",
+      "difficulty": 2,
+      "type": "mcq",
+      "text": "Around what modulation frequency is the human eye most sensitive to lamp flicker?",
+      "options": [
+        "50–60 Hz",
+        "200–300 Hz",
+        "0.1–0.5 Hz",
+        "6–8 Hz"
+      ],
+      "answer": 3,
+      "explanation": "Flicker is the perceived variation in light from voltage fluctuations; sensitivity peaks for modulation around 6–8 Hz.",
+      "source": "Lecture3 voltage fluctuation and flicker"
+    },
+    {
+      "id": "ECEN3009-006",
+      "topic": "Power quality terms",
+      "difficulty": 2,
+      "type": "mcq",
+      "text": "What typically causes a voltage swell on the unfaulted phases?",
+      "options": [
+        "A single line-to-ground fault on the system",
+        "Starting a large induction motor",
+        "Connecting a large inductive load",
+        "A three-phase balanced fault"
+      ],
+      "answer": 0,
+      "explanation": "An SLG fault shifts the neutral, raising the healthy phases' voltages; switching off large loads or energizing capacitors can also cause swells.",
+      "source": "Lecture3 terms and definitions"
+    },
+    {
+      "id": "ECEN3009-007",
+      "topic": "Power quality terms",
+      "difficulty": 2,
+      "type": "mcq",
+      "text": "Voltage notching is mainly produced by:",
+      "options": [
+        "Slow load growth over a day",
+        "Commutation of power-electronic converters (momentary phase-to-phase shorts)",
+        "Lightning strikes on the line",
+        "Capacitor bank switching only"
+      ],
+      "answer": 1,
+      "explanation": "During commutation in a rectifier two phases conduct together, cutting notches into the voltage waveform each cycle.",
+      "source": "Lecture3 waveform distortion"
+    },
+    {
+      "id": "ECEN3009-008",
+      "topic": "Power quality terms",
+      "difficulty": 1,
+      "type": "numeric",
+      "text": "A utility has SAIDI = 90 minutes/yr and SAIFI = 1.5 interruptions/yr. What is CAIDI (minutes)?",
+      "answer": 60,
+      "tolerance": 0,
+      "unit": "min",
+      "explanation": "CAIDI = SAIDI/SAIFI = 90/1.5 = 60 minutes per interruption.",
+      "source": "Lecture3 reliability indices"
+    },
+    {
+      "id": "ECEN3009-009",
+      "topic": "Voltage sag and mitigation",
+      "difficulty": 1,
+      "type": "mcq",
+      "text": "What is the most common cause of voltage sags on distribution systems?",
+      "options": [
+        "Short-circuit faults on the utility or plant system",
+        "Daily load growth",
+        "Capacitor bank energization",
+        "Harmonics from LED lighting"
+      ],
+      "answer": 0,
+      "explanation": "Faults on feeders, even remote ones, depress voltage for customers until protection clears them; motor starting is another cause.",
+      "source": "Lecture4 voltage sag sources"
+    },
+    {
+      "id": "ECEN3009-010",
+      "topic": "Voltage sag and mitigation",
+      "difficulty": 2,
+      "type": "mcq",
+      "text": "What does the ITI (CBEMA) curve describe?",
+      "options": [
+        "A transformer's derating with harmonics",
+        "The voltage magnitude-duration envelope that IT equipment should tolerate",
+        "The harmonic current limits at the PCC",
+        "The recloser time-current characteristic"
+      ],
+      "answer": 1,
+      "explanation": "Events inside the envelope (e.g. sag to 70% for up to 0.5 s) should not disturb compliant equipment; outside it, malfunction may occur.",
+      "source": "Lecture4 equipment sensitivity"
+    },
+    {
+      "id": "ECEN3009-011",
+      "topic": "Voltage sag and mitigation",
+      "difficulty": 3,
+      "type": "mcq",
+      "text": "Customers on a faulted feeder see momentary interruptions during fast reclosing. What do customers on adjacent feeders from the same substation see?",
+      "options": [
+        "A voltage sag lasting until the fault is cleared",
+        "No disturbance at all",
+        "A sustained interruption",
+        "A long overvoltage"
+      ],
+      "answer": 0,
+      "explanation": "The fault depresses the shared substation bus voltage, so parallel feeders sag; only the faulted feeder's breaker or recloser opens.",
+      "source": "Lecture4 fault clearing and reclosing"
+    },
+    {
+      "id": "ECEN3009-012",
+      "topic": "Voltage sag and mitigation",
+      "difficulty": 2,
+      "type": "mcq",
+      "text": "Which device gives voltage sag ride-through by holding a regulated output using a saturated core, mainly for small loads?",
+      "options": [
+        "Delta-wye isolation transformer",
+        "Current-limiting fuse",
+        "Shunt capacitor bank",
+        "Ferroresonant (constant-voltage) transformer"
+      ],
+      "answer": 3,
+      "explanation": "Ferroresonant transformers hold output nearly constant during deep input sags, especially when lightly loaded, and suit low-power constant loads.",
+      "source": "Lecture4 mitigation devices"
+    },
+    {
+      "id": "ECEN3009-013",
+      "topic": "Voltage sag and mitigation",
+      "difficulty": 3,
+      "type": "mcq",
+      "text": "How does a dynamic voltage restorer (DVR) mitigate a sag?",
+      "options": [
+        "It injects harmonic current in parallel with the load",
+        "It disconnects the load until the sag ends",
+        "It injects a compensating voltage in series with the supply",
+        "It changes the transformer tap mechanically"
+      ],
+      "answer": 2,
+      "explanation": "The series inverter adds the missing voltage in magnitude and phase within milliseconds; energy comes from storage or the remaining supply.",
+      "source": "Lecture4 mitigation devices"
+    },
+    {
+      "id": "ECEN3009-014",
+      "topic": "Voltage sag and mitigation",
+      "difficulty": 2,
+      "type": "numeric",
+      "text": "A plant's momentary interruption costs 40,000 dollars. Per year it sees 3 interruptions, 8 sags with weighting 0.8 and 10 sags with weighting 0.4. Total annual cost (dollars)?",
+      "answer": 536000,
+      "tolerance": 0,
+      "unit": "dollars",
+      "explanation": "Equivalent interruptions = 3·1 + 8·0.8 + 10·0.4 = 13.4; cost = 13.4·40000 = 536,000 dollars.",
+      "source": "Lecture4 sag economics"
+    },
+    {
+      "id": "ECEN3009-015",
+      "topic": "Voltage sag and mitigation",
+      "difficulty": 3,
+      "type": "numeric",
+      "text": "A sag-mitigation solution costs 500,000 dollars initially. Using 10% interest over a 15-year life, what is its annualized cost (dollars/yr)?",
+      "answer": 65740,
+      "tolerance": 0.02,
+      "unit": "dollars/yr",
+      "explanation": "Capital recovery factor = i(1+i)^n/((1+i)^n − 1) = 0.13147; 500000·0.13147 ≈ 65,737 per year.",
+      "source": "Lecture4 sag economics"
+    },
+    {
+      "id": "ECEN3009-016",
+      "topic": "Harmonics fundamentals",
+      "difficulty": 1,
+      "type": "mcq",
+      "text": "In a balanced three-phase system, the 5th harmonic currents form which sequence?",
+      "options": [
+        "Positive sequence",
+        "No defined sequence",
+        "Negative sequence",
+        "Zero sequence"
+      ],
+      "answer": 2,
+      "explanation": "Orders 1, 7, 13… are positive, 5, 11, 17… negative, and triplens 3, 9, 15… zero sequence.",
+      "source": "Lecture5 harmonic phase sequence"
+    },
+    {
+      "id": "ECEN3009-017",
+      "topic": "Harmonics fundamentals",
+      "difficulty": 3,
+      "type": "mcq",
+      "text": "Balanced triplen harmonic currents drawn on the wye side of a Δ-Y transformer:",
+      "options": [
+        "Pass straight through to the primary lines",
+        "Are converted into the 5th harmonic",
+        "Circulate in the delta winding and do not appear in the primary lines",
+        "Are cancelled in the wye neutral"
+      ],
+      "answer": 2,
+      "explanation": "Zero-sequence triplens are in phase, so they circulate inside the delta; measurements on the primary side will not show them.",
+      "source": "Lecture5 triplen harmonics"
+    },
+    {
+      "id": "ECEN3009-018",
+      "topic": "Harmonics fundamentals",
+      "difficulty": 2,
+      "type": "numeric",
+      "text": "A load current has a 20 A fundamental and harmonics of 6.5 A, 4.5 A and 3 A. What is its current THD (%)?",
+      "answer": 42.28,
+      "tolerance": 0.02,
+      "unit": "%",
+      "explanation": "THD = √(6.5² + 4.5² + 3²)/20 = 8.456/20 ≈ 42.28%.",
+      "source": "Lecture5 harmonic indices"
+    },
+    {
+      "id": "ECEN3009-019",
+      "topic": "Harmonics fundamentals",
+      "difficulty": 1,
+      "type": "numeric",
+      "text": "Each phase of a balanced four-wire system carries 20 A of third-harmonic current. What third-harmonic current flows in the neutral (A)?",
+      "answer": 60,
+      "tolerance": 0,
+      "unit": "A",
+      "explanation": "Triplens are zero sequence and add in the neutral: 3·20 = 60 A.",
+      "source": "Lecture5 triplen harmonics"
+    },
+    {
+      "id": "ECEN3009-020",
+      "topic": "Harmonics fundamentals",
+      "difficulty": 2,
+      "type": "numeric",
+      "text": "A nonlinear load has displacement power factor 0.95 and current THD of 100%. Neglecting voltage distortion, what is its true power factor?",
+      "answer": 0.6718,
+      "tolerance": 0.02,
+      "unit": "",
+      "explanation": "PF = DPF/√(1 + THD²) = 0.95/√2 ≈ 0.6718.",
+      "source": "Lecture5 power factor with harmonics"
+    },
+    {
+      "id": "ECEN3009-021",
+      "topic": "Harmonics fundamentals",
+      "difficulty": 2,
+      "type": "mcq",
+      "text": "How does TDD differ from current THD?",
+      "options": [
+        "TDD includes only triplen harmonics",
+        "TDD is measured in volts",
+        "TDD ignores harmonics above the 5th",
+        "TDD divides harmonic current by the maximum demand load current instead of the fundamental"
+      ],
+      "answer": 3,
+      "explanation": "At light load THD can look large while the harmonic amperes are small; TDD normalizes to the maximum demand current, as IEEE 519 uses.",
+      "source": "Lecture6 IEEE 519"
+    },
+    {
+      "id": "ECEN3009-022",
+      "topic": "Harmonic standards and sources",
+      "difficulty": 1,
+      "type": "mcq",
+      "text": "Where are the IEEE 519 harmonic limits applied?",
+      "options": [
+        "At the point of common coupling (PCC) between utility and customer",
+        "At every individual load terminal",
+        "At the generator terminals only",
+        "Inside each motor winding"
+      ],
+      "answer": 0,
+      "explanation": "The customer limits current injection at the PCC; the utility is responsible for voltage distortion there.",
+      "source": "Lecture6 IEEE 519"
+    },
+    {
+      "id": "ECEN3009-023",
+      "topic": "Harmonic standards and sources",
+      "difficulty": 3,
+      "type": "mcq",
+      "text": "Under IEEE 519, how do the allowed harmonic current limits change as the ratio I_sc/I_L at the PCC increases?",
+      "options": [
+        "Limits are the same for every ratio",
+        "Limits apply only to voltage, not current",
+        "Lower limits apply to stiffer systems",
+        "Higher limits are allowed, since a stiff system is less distorted by the same current"
+      ],
+      "answer": 3,
+      "explanation": "A small customer on a strong system (large I_sc/I_L) causes little voltage distortion, so the permitted TDD rises with I_sc/I_L.",
+      "source": "Lecture6 IEEE 519"
+    },
+    {
+      "id": "ECEN3009-024",
+      "topic": "Harmonic standards and sources",
+      "difficulty": 1,
+      "type": "mcq",
+      "text": "Which load is NOT a significant source of harmonic current?",
+      "options": [
+        "Arc furnace",
+        "Variable-frequency drive",
+        "Resistive water heater",
+        "Switch-mode computer power supply"
+      ],
+      "answer": 2,
+      "explanation": "Linear resistive loads draw sinusoidal current; power electronics, arcing devices and saturated magnetics generate harmonics.",
+      "source": "Lecture6 harmonic sources"
+    },
+    {
+      "id": "ECEN3009-025",
+      "topic": "Harmonic effects and resonance",
+      "difficulty": 2,
+      "type": "mcq",
+      "text": "Why do transformers supplying nonlinear loads use a K-factor rating?",
+      "options": [
+        "Harmonic currents increase eddy-current heating roughly with h², so extra capacity is needed",
+        "They reduce no-load core loss to zero",
+        "They raise its turns ratio",
+        "They make the transformer immune to sags"
+      ],
+      "answer": 0,
+      "explanation": "K-factor weights each harmonic current by h²; UL 1561 also requires K-rated units to have neutrals rated about 200% of full-load amps.",
+      "source": "Lecture7 transformer derating"
+    },
+    {
+      "id": "ECEN3009-026",
+      "topic": "Harmonic effects and resonance",
+      "difficulty": 3,
+      "type": "numeric",
+      "text": "A load current has, relative to the fundamental, 20% fifth and 10% seventh harmonic. Find its K-factor, K = Σ(I_h²·h²)/Σ(I_h²).",
+      "answer": 2.371,
+      "tolerance": 0.02,
+      "unit": "",
+      "explanation": "Numerator = 1 + 0.04·25 + 0.01·49 = 2.49; denominator = 1.05; K ≈ 2.371.",
+      "source": "Lecture7 K-factor example"
+    },
+    {
+      "id": "ECEN3009-027",
+      "topic": "Harmonic effects and resonance",
+      "difficulty": 2,
+      "type": "mcq",
+      "text": "What is parallel harmonic resonance in a distribution system?",
+      "options": [
+        "Capacitors absorb all harmonic currents, eliminating distortion",
+        "Power-factor capacitors and system inductance form a high impedance at a harmonic, amplifying voltage distortion",
+        "The transformer saturates at the fundamental",
+        "Two generators oscillate against each other"
+      ],
+      "answer": 1,
+      "explanation": "Seen from a harmonic source, the capacitor in parallel with the source inductance has a peak impedance, so injected harmonic current creates large voltages.",
+      "source": "Lecture7 resonance"
+    },
+    {
+      "id": "ECEN3009-028",
+      "topic": "Harmonic effects and resonance",
+      "difficulty": 2,
+      "type": "numeric",
+      "text": "A bus has short-circuit capacity 30 MVA and a 1.2 Mvar capacitor bank. Estimate the parallel resonant harmonic order.",
+      "answer": 5,
+      "tolerance": 0.01,
+      "unit": "",
+      "explanation": "h_r ≈ √(MVA_sc/Mvar_cap) = √(30/1.2) = √25 = 5, dangerously close to the 5th harmonic.",
+      "source": "Lecture7 resonance"
+    },
+    {
+      "id": "ECEN3009-029",
+      "topic": "Harmonic effects and resonance",
+      "difficulty": 3,
+      "type": "mcq",
+      "text": "Increasing the size of a power-factor capacitor bank on a bus (same short-circuit capacity) moves the parallel resonance:",
+      "options": [
+        "To a higher harmonic order",
+        "To exactly the fundamental frequency",
+        "To a lower harmonic order",
+        "Not at all"
+      ],
+      "answer": 2,
+      "explanation": "h_r ≈ √(MVA_sc/Mvar_cap) falls as Mvar_cap grows, which can land the resonance on a characteristic harmonic such as the 5th.",
+      "source": "Lecture7 resonance"
+    },
+    {
+      "id": "ECEN3009-030",
+      "topic": "Passive filters",
+      "difficulty": 2,
+      "type": "mcq",
+      "text": "Why is a single-tuned 5th harmonic filter typically tuned to about the 4.7th harmonic?",
+      "options": [
+        "IEEE 519 requires tuning to 4.7 exactly",
+        "The 4.7th harmonic is the largest current component",
+        "It doubles the filter's reactive output",
+        "Component tolerances and capacitor ageing could otherwise shift tuning above the 5th, causing resonance problems"
+      ],
+      "answer": 3,
+      "explanation": "Detuning slightly below the target keeps the filter effective while avoiding a sharp parallel resonance at the harmonic itself as values drift.",
+      "source": "Lecture8 filter design"
+    },
+    {
+      "id": "ECEN3009-031",
+      "topic": "Passive filters",
+      "difficulty": 1,
+      "type": "mcq",
+      "text": "What are typical quality factor (Q = X_L/R) values for single-tuned harmonic filters?",
+      "options": [
+        "1000 to 5000",
+        "1 to 2",
+        "0.1 to 0.5",
+        "30 to 50"
+      ],
+      "answer": 3,
+      "explanation": "A high Q gives a sharp, deep notch at the tuned frequency; lower Q broadens it.",
+      "source": "Lecture8 filter design"
+    },
+    {
+      "id": "ECEN3009-032",
+      "topic": "Passive filters",
+      "difficulty": 3,
+      "type": "numeric",
+      "text": "A 1200 kW load at 0.75 pf is to be raised to 0.98 by a filter. What reactive power must the filter supply (kvar)?",
+      "answer": 814.6,
+      "tolerance": 0.02,
+      "unit": "kvar",
+      "explanation": "Q = P(tan φ1 − tan φ2) = 1200(0.8819 − 0.2031) ≈ 814.6 kvar.",
+      "source": "Lecture8 filter design example"
+    },
+    {
+      "id": "ECEN3009-033",
+      "topic": "Passive filters",
+      "difficulty": 3,
+      "type": "numeric",
+      "text": "A filter capacitor has wye-equivalent reactance 0.3072 Ω at 60 Hz. What fundamental reactor reactance tunes it to the 4.7th harmonic (Ω)?",
+      "answer": 0.01391,
+      "tolerance": 0.02,
+      "unit": "Ω",
+      "explanation": "Tuning: h²·X_L = X_C, so X_L = 0.3072/4.7² ≈ 0.01391 Ω (resonant frequency 4.7·60 = 282 Hz).",
+      "source": "Lecture8 filter design example"
+    },
+    {
+      "id": "ECEN3009-034",
+      "topic": "APF and UPS",
+      "difficulty": 2,
+      "type": "mcq",
+      "text": "Which UPS topology continuously conditions the load with no transfer time on utility failure?",
+      "options": [
+        "Manual bypass only",
+        "Double-conversion (online)",
+        "Line-interactive with mechanical switch",
+        "Offline (standby)"
+      ],
+      "answer": 1,
+      "explanation": "The load always runs from the inverter fed by rectifier and battery, so outages cause no break; offline units must transfer within a few ms.",
+      "source": "Lecture9 UPS"
+    },
+    {
+      "id": "ECEN3009-035",
+      "topic": "APF and UPS",
+      "difficulty": 3,
+      "type": "mcq",
+      "text": "What is a key advantage of a shunt active power filter (APF) over passive filters?",
+      "options": [
+        "It only works at a single harmonic",
+        "It is always cheaper",
+        "It adapts to changing harmonic content and cannot resonate with the system",
+        "It needs no power electronics"
+      ],
+      "answer": 2,
+      "explanation": "An APF measures the load current (e.g. via p-q theory) and injects the opposite harmonic current, so it tracks load changes without tuned-circuit resonance.",
+      "source": "Lecture9 active power filters"
+    },
+    {
+      "id": "ECEN3009-036",
+      "topic": "APF and UPS",
+      "difficulty": 1,
+      "type": "mcq",
+      "text": "Which data center tier is fault tolerant, with multiple active paths and redundant components?",
+      "options": [
+        "Tier 3",
+        "Tier 4",
+        "Tier 1",
+        "Tier 2"
+      ],
+      "answer": 1,
+      "explanation": "Tier 4 offers 99.995% availability (about 0.44 h/yr of downtime); Tier 3 is concurrently maintainable.",
+      "source": "Lecture9 data center tiers"
+    },
+    {
+      "id": "ECEN3009-037",
+      "topic": "APF and UPS",
+      "difficulty": 2,
+      "type": "numeric",
+      "text": "A Tier 3 data center has 99.982% availability. About how many hours of downtime does that allow per year (8760 h)?",
+      "answer": 1.577,
+      "tolerance": 0.02,
+      "unit": "h",
+      "explanation": "Downtime = (1 − 0.99982)·8760 ≈ 1.58 h per year.",
+      "source": "Lecture9 data center tiers"
+    },
+    {
+      "id": "ECEN3009-038",
+      "topic": "Energy saving and audit",
+      "difficulty": 1,
+      "type": "numeric",
+      "text": "An energy-saving project costs 10,000 dollars and saves 2,500 dollars per year. What is its simple payback period (years)?",
+      "answer": 4,
+      "tolerance": 0,
+      "unit": "years",
+      "explanation": "Y = CF0/A = 10000/2500 = 4 years.",
+      "source": "Lecture10 energy audit economics"
+    },
+    {
+      "id": "ECEN3009-039",
+      "topic": "Energy saving and audit",
+      "difficulty": 2,
+      "type": "numeric",
+      "text": "A building uses 1 GWh of energy a year and has 20,000 m² of floor area. What is its energy use index (MJ/m²)?",
+      "answer": 180,
+      "tolerance": 0,
+      "unit": "MJ/m²",
+      "explanation": "1 GWh = 3.6×10⁶ MJ; EUI = 3.6×10⁶/20000 = 180 MJ/m².",
+      "source": "Lecture10 energy audit"
+    },
+    {
+      "id": "ECEN3009-040",
+      "topic": "Energy saving and audit",
+      "difficulty": 3,
+      "type": "numeric",
+      "text": "A fully loaded 40 hp motor runs 5000 h/yr. Replacing an 88% efficient unit with a 93.5% one at 0.07 dollars/kWh saves how much per year (dollars)?",
+      "answer": 698.1,
+      "tolerance": 0.02,
+      "unit": "dollars/yr",
+      "explanation": "Savings = hp·0.746·h·rate·(1/η_old − 1/η_new) = 10444·(1.1364 − 1.0695) ≈ 698 dollars.",
+      "source": "Lecture11 energy-efficient motors"
+    },
+    {
+      "id": "ECEN3009-041",
+      "topic": "Energy saving and audit",
+      "difficulty": 2,
+      "type": "mcq",
+      "text": "According to the course, a 2% voltage unbalance at an induction motor's terminals can increase its losses by about:",
+      "options": [
+        "25%",
+        "5%",
+        "2%",
+        "100%"
+      ],
+      "answer": 0,
+      "explanation": "Unbalance creates negative-sequence currents that heat the motor disproportionately, so supplying balanced, rated voltage matters for efficiency.",
+      "source": "Lecture11 motor efficiency"
+    },
+    {
+      "id": "ECEN3009-042",
+      "topic": "Energy-efficient buildings and technologies",
+      "difficulty": 1,
+      "type": "mcq",
+      "text": "A heat pump typically delivers how much heating or cooling energy per unit of electrical energy consumed (COP)?",
+      "options": [
+        "About 2 to 4",
+        "About 0.3 to 0.5",
+        "Exactly 1",
+        "About 50"
+      ],
+      "answer": 0,
+      "explanation": "Heat pumps move heat rather than generate it, so COP = heat delivered/electrical input is typically 2–4.",
+      "source": "Lecture12 heat pumps"
+    },
+    {
+      "id": "ECEN3009-043",
+      "topic": "Energy-efficient buildings and technologies",
+      "difficulty": 1,
+      "type": "mcq",
+      "text": "Power Usage Effectiveness (PUE) of a data centre is defined as:",
+      "options": [
+        "Total facility energy divided by IT equipment energy",
+        "IT equipment energy divided by total facility energy",
+        "Peak demand divided by average demand",
+        "Cooling energy divided by lighting energy"
+      ],
+      "answer": 0,
+      "explanation": "PUE ≥ 1; an ideal facility spends all energy on IT. Efficient sites aim for about 1.2.",
+      "source": "Lecture12 data centre efficiency"
+    },
+    {
+      "id": "ECEN3009-044",
+      "topic": "Energy-efficient buildings and technologies",
+      "difficulty": 2,
+      "type": "mcq",
+      "text": "Why do electronic ballasts improve fluorescent lamp efficacy compared with magnetic ballasts?",
+      "options": [
+        "They reduce the lamp voltage to zero",
+        "They add more phosphor",
+        "They drive the lamp at high frequency (20 kHz or more)",
+        "They operate the lamp from DC with a resistor"
+      ],
+      "answer": 2,
+      "explanation": "High-frequency operation raises efficacy by roughly 9%, removes visible flicker and cuts ballast losses.",
+      "source": "Lecture13 lighting"
+    }
+  ]
+}

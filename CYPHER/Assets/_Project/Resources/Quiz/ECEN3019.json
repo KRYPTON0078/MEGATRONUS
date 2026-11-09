@@ -1,0 +1,628 @@
+{
+  "code": "ECEN3019",
+  "title": "Introduction to RF Circuits and Systems",
+  "topics": [
+    "RF basics and modulation",
+    "Nonlinearity and IP3",
+    "Noise and noise figure",
+    "MOSFET review",
+    "Wireless standards",
+    "Transceiver architectures",
+    "Passives and matching",
+    "LNA design"
+  ],
+  "questions": [
+    {
+      "id": "ECEN3019-001",
+      "topic": "RF basics and modulation",
+      "difficulty": 1,
+      "type": "mcq",
+      "text": "Why is a baseband voice signal modulated onto a high-frequency carrier before wireless transmission?",
+      "options": [
+        "Low-frequency signals cannot carry any information",
+        "Modulation removes all noise from the signal",
+        "Efficient antennas need a size near λ/2, and separate carriers let many users share the spectrum",
+        "High-frequency signals always travel farther through walls"
+      ],
+      "answer": 2,
+      "explanation": "A 10 kHz signal would need an antenna kilometres long; moving to a carrier shrinks the antenna and allows frequency multiplexing of users.",
+      "source": "L1 - Modulation and demodulation"
+    },
+    {
+      "id": "ECEN3019-002",
+      "topic": "RF basics and modulation",
+      "difficulty": 1,
+      "type": "mcq",
+      "text": "For the same peak signal power, binary PSK is less susceptible to noise than binary ASK (OOK) because:",
+      "options": [
+        "it uses a higher carrier frequency",
+        "its constant envelope stops the channel from adding noise",
+        "its constellation points are farther apart",
+        "it carries two bits per symbol"
+      ],
+      "answer": 2,
+      "explanation": "PSK points sit at ±A (distance 2A) while OOK points sit at 0 and A (distance A), so noise is less likely to cause a wrong decision.",
+      "source": "L1 - Signal constellations"
+    },
+    {
+      "id": "ECEN3019-003",
+      "topic": "RF basics and modulation",
+      "difficulty": 1,
+      "type": "mcq",
+      "text": "In QPSK, how does the symbol rate compare with the bit rate?",
+      "options": [
+        "It equals the bit rate",
+        "It is half the bit rate",
+        "It is twice the bit rate",
+        "It is a quarter of the bit rate"
+      ],
+      "answer": 1,
+      "explanation": "QPSK maps two consecutive bits onto the I and Q carriers, so each symbol carries 2 bits and the occupied bandwidth halves.",
+      "source": "L1 - Quadrature modulation"
+    },
+    {
+      "id": "ECEN3019-004",
+      "topic": "RF basics and modulation",
+      "difficulty": 2,
+      "type": "numeric",
+      "text": "A −100 dBm narrowband signal is received in a 50 Ω system. If the front-end amplifier gives 15 dB voltage gain, what is the output peak-to-peak voltage?",
+      "answer": 35.6,
+      "tolerance": 0.02,
+      "unit": "μVpp",
+      "explanation": "P = 10⁻¹³ W → Vrms = √(PR) = 2.24 μV, Vpp = 2√2·Vrms = 6.32 μV; 15 dB = ×5.62, so Vout ≈ 35.6 μVpp.",
+      "source": "L2 - Units in RF design"
+    },
+    {
+      "id": "ECEN3019-005",
+      "topic": "Nonlinearity and IP3",
+      "difficulty": 1,
+      "type": "mcq",
+      "text": "Which nonlinear effect is described as the modulation of a strong interferer being transferred onto a weak desired signal?",
+      "options": [
+        "Harmonic distortion",
+        "Gain compression",
+        "Intermodulation between two tones",
+        "Cross modulation"
+      ],
+      "answer": 3,
+      "explanation": "With x = A1cosω1t + A2(1 + m cosωmt)cosω2t, the α3 term makes the gain at ω1 vary with the interferer's envelope.",
+      "source": "L3 - Cross modulation"
+    },
+    {
+      "id": "ECEN3019-006",
+      "topic": "Nonlinearity and IP3",
+      "difficulty": 1,
+      "type": "mcq",
+      "text": "An ideal fully differential circuit suppresses which nonlinear terms?",
+      "options": [
+        "Odd-order terms",
+        "Even-order terms",
+        "All nonlinear terms",
+        "Only the fundamental"
+      ],
+      "answer": 1,
+      "explanation": "With Vin+ = −Vin−, subtracting the two outputs cancels the α2 (even) terms: Vout = −α1·Vin for the second-order model.",
+      "source": "L2 - Differential circuits"
+    },
+    {
+      "id": "ECEN3019-007",
+      "topic": "Nonlinearity and IP3",
+      "difficulty": 2,
+      "type": "mcq",
+      "text": "For a memoryless third-order system, the input IP3 lies roughly how far above the input 1-dB compression point?",
+      "options": [
+        "About 3 dB",
+        "About 9.6 dB",
+        "About 1 dB",
+        "About 20 dB"
+      ],
+      "answer": 1,
+      "explanation": "A_IIP3 = √(4/3·|α1/α3|) and A_1dB = √(0.145·|α1/α3|); the ratio √(1.333/0.145) ≈ 3.03 ≈ 9.6 dB.",
+      "source": "L3 - Third intercept point"
+    },
+    {
+      "id": "ECEN3019-008",
+      "topic": "Nonlinearity and IP3",
+      "difficulty": 2,
+      "type": "mcq",
+      "text": "In a two-tone test well below compression, if each input tone rises by 1 dB, the output IM3 products rise by:",
+      "options": [
+        "1 dB",
+        "2 dB",
+        "9.6 dB",
+        "3 dB"
+      ],
+      "answer": 3,
+      "explanation": "IM3 amplitude is (3/4)α3A³, so it grows with slope 3 on a log-log plot versus slope 1 for the fundamental; this checks that the measurement is below compression.",
+      "source": "L3 - Third intercept point"
+    },
+    {
+      "id": "ECEN3019-009",
+      "topic": "Nonlinearity and IP3",
+      "difficulty": 2,
+      "type": "mcq",
+      "text": "A Wi-Fi receiver's desired signal is at 5000 MHz, with interferers at 5050 MHz and 5100 MHz. Which IM3 product falls on the desired channel?",
+      "options": [
+        "2×5100 − 5050 = 5150 MHz",
+        "5100 − 5050 = 50 MHz",
+        "2×5050 − 5100 = 5000 MHz",
+        "5050 + 5100 = 10150 MHz"
+      ],
+      "answer": 2,
+      "explanation": "Third-order products appear at 2f1 − f2 and 2f2 − f1, i.e. 5000 and 5150 MHz; the 5000 MHz one corrupts the signal.",
+      "source": "Final exam Q5 - IM3 frequencies"
+    },
+    {
+      "id": "ECEN3019-010",
+      "topic": "Nonlinearity and IP3",
+      "difficulty": 2,
+      "type": "numeric",
+      "text": "In a two-tone test, each input tone is −30 dBm and the output IM3 products are 40 dB below the output fundamentals. What is the IIP3?",
+      "answer": -10.0,
+      "tolerance": 0.02,
+      "unit": "dBm",
+      "explanation": "Shortcut: IIP3 = ΔP/2 + Pin = 40/2 + (−30) = −10 dBm.",
+      "source": "L3 - IP3 estimation from one measurement"
+    },
+    {
+      "id": "ECEN3019-011",
+      "topic": "Nonlinearity and IP3",
+      "difficulty": 3,
+      "type": "numeric",
+      "text": "Matched 50 Ω chain: passive filter (gain −2 dB, IIP3 = ∞), LNA (gain 15 dB, IIP3 = −5 dBm), mixer (IIP3 = +5 dBm). What is the overall IIP3?",
+      "answer": -9.19,
+      "tolerance": 0.02,
+      "unit": "dBm",
+      "explanation": "1/IIP3 = Ap1/IIP3,2 + Ap1·Ap2/IIP3,3 = 0.631/0.316 + 19.95/3.16 = 2.00 + 6.31 = 8.31 mW⁻¹ → 0.120 mW = −9.2 dBm (mixer dominates).",
+      "source": "Tutorial 1 Q5 - Cascaded IIP3"
+    },
+    {
+      "id": "ECEN3019-012",
+      "topic": "Nonlinearity and IP3",
+      "difficulty": 3,
+      "type": "mcq",
+      "text": "An LNA (gain 20 dB, IIP3 = 0 dBm) is followed by a mixer with IIP3 = +10 dBm. Which stage limits the cascade IIP3?",
+      "options": [
+        "The mixer: referred to the input its IIP3 is 10 − 20 = −10 dBm",
+        "The LNA, because it comes first",
+        "Both contribute equally",
+        "Neither; the cascade IIP3 equals the larger of the two"
+      ],
+      "answer": 0,
+      "explanation": "A later stage's IIP3 is divided by the preceding gain: 1/IIP3 = 1/IIP3,1 + G1/IIP3,2, so the mixer's −10 dBm equivalent dominates.",
+      "source": "L3 - Cascaded nonlinear stages"
+    },
+    {
+      "id": "ECEN3019-013",
+      "topic": "Noise and noise figure",
+      "difficulty": 1,
+      "type": "mcq",
+      "text": "What is the noise figure of a lossless, noiseless circuit?",
+      "options": [
+        "3 dB (NF = 2)",
+        "0 dB (NF = 1)",
+        "Infinite",
+        "−3 dB"
+      ],
+      "answer": 1,
+      "explanation": "NF = SNRin/SNRout; if the circuit adds no noise, the SNR is unchanged and NF = 1 = 0 dB.",
+      "source": "L5 - Noise figure"
+    },
+    {
+      "id": "ECEN3019-014",
+      "topic": "Noise and noise figure",
+      "difficulty": 2,
+      "type": "mcq",
+      "text": "According to Friis' equation, the noise contribution of a later stage is:",
+      "options": [
+        "multiplied by the gain of the preceding stages",
+        "divided by the available power gain of all preceding stages",
+        "independent of the preceding stages",
+        "added directly in dB to the first stage's NF"
+      ],
+      "answer": 1,
+      "explanation": "NFtot = NF1 + (NF2 − 1)/Ap1 + (NF3 − 1)/(Ap1·Ap2) + …, so a high-gain first stage suppresses later stages' noise.",
+      "source": "L5 - Noise figure of cascaded stages"
+    },
+    {
+      "id": "ECEN3019-015",
+      "topic": "Noise and noise figure",
+      "difficulty": 2,
+      "type": "numeric",
+      "text": "A shunt resistor RP = 200 Ω is placed across the input of a circuit driven from RS = 50 Ω. What is the noise figure of this shunt resistor?",
+      "answer": 0.97,
+      "tolerance": 0.02,
+      "unit": "dB",
+      "explanation": "For a shunt resistor, NF = 1 + RS/RP = 1 + 50/200 = 1.25 → 10·log(1.25) = 0.97 dB.",
+      "source": "L5 - Noise figure example"
+    },
+    {
+      "id": "ECEN3019-016",
+      "topic": "Noise and noise figure",
+      "difficulty": 3,
+      "type": "numeric",
+      "text": "Matched chain: filter loss 1.5 dB, then an LNA (NF 2 dB, gain 15 dB), then a mixer (NF 10 dB). What is the overall noise figure from Friis' equation?",
+      "answer": 4.22,
+      "tolerance": 0.02,
+      "unit": "dB",
+      "explanation": "Linear: F = 1.413 + (1.585 − 1)/0.708 + (10 − 1)/(0.708 × 31.6) = 1.413 + 0.826 + 0.402 = 2.64 → 4.22 dB. A passive loss has NF = L.",
+      "source": "L5 - Friis equation"
+    },
+    {
+      "id": "ECEN3019-017",
+      "topic": "MOSFET review",
+      "difficulty": 1,
+      "type": "mcq",
+      "text": "An NMOS transistor operates in the saturation region when:",
+      "options": [
+        "VGS > VTH and VDS < VGS − VTH",
+        "VGS > VTH and VDS ≥ VGS − VTH",
+        "VGS < VTH",
+        "VDS = 0"
+      ],
+      "answer": 1,
+      "explanation": "Above VTH the channel forms; once VDS ≥ VGS − VTH the channel pinches off at the drain and ID ≈ ½μnCox(W/L)(VGS − VTH)².",
+      "source": "L4 - Review of MOS transistors"
+    },
+    {
+      "id": "ECEN3019-018",
+      "topic": "MOSFET review",
+      "difficulty": 2,
+      "type": "mcq",
+      "text": "For a MOSFET in saturation biased at a fixed drain current, increasing the overdrive VGS − VTH will:",
+      "options": [
+        "increase gm proportionally",
+        "leave gm unchanged",
+        "make gm negative",
+        "decrease gm, since gm = 2ID/(VGS − VTH)"
+      ],
+      "answer": 3,
+      "explanation": "At constant ID, gm = 2ID/(VGS − VTH) is inversely proportional to the overdrive; at constant W/L, gm rises with overdrive instead.",
+      "source": "L4 - Transconductance"
+    },
+    {
+      "id": "ECEN3019-019",
+      "topic": "Wireless standards",
+      "difficulty": 1,
+      "type": "mcq",
+      "text": "Receiver sensitivity is defined as:",
+      "options": [
+        "the minimum input signal level detectable with the required SNR",
+        "the maximum input level before 1-dB compression",
+        "the ratio of output power to input power",
+        "the largest blocker the receiver can tolerate"
+      ],
+      "answer": 0,
+      "explanation": "Psen = −174 dBm/Hz + 10·logB + NF + SNRmin: the weakest signal that still meets the required bit error rate.",
+      "source": "L6 - Sensitivity"
+    },
+    {
+      "id": "ECEN3019-020",
+      "topic": "Wireless standards",
+      "difficulty": 1,
+      "type": "mcq",
+      "text": "Bluetooth classic operates in which band and channel plan?",
+      "options": [
+        "2.400–2.480 GHz ISM band with 1 MHz channels",
+        "935–960 MHz with 200 kHz channels",
+        "5.15–5.35 GHz with 20 MHz channels",
+        "58–63 GHz with 2 GHz channels"
+      ],
+      "answer": 0,
+      "explanation": "Bluetooth uses the 2.4 GHz ISM band, 1 MHz channels (about 80 channels), TDD duplexing and about 1 Mb/s.",
+      "source": "L6 - Contents of wireless standards"
+    },
+    {
+      "id": "ECEN3019-021",
+      "topic": "Wireless standards",
+      "difficulty": 2,
+      "type": "numeric",
+      "text": "A Wi-Fi mode requires SNRmin = 23 dB over a 5 MHz bandwidth and a sensitivity of −77 dBm. What is the maximum allowed noise figure?",
+      "answer": 7.0,
+      "tolerance": 0.02,
+      "unit": "dB",
+      "explanation": "NF = Psen + 174 − 10·logB − SNRmin = −77 + 174 − 67.0 − 23 ≈ 7.0 dB.",
+      "source": "L6 - Exercise (1)"
+    },
+    {
+      "id": "ECEN3019-022",
+      "topic": "Wireless standards",
+      "difficulty": 3,
+      "type": "numeric",
+      "text": "A receiver needs a sensitivity of −100 dBm with SNRmin = 10 dB. In the IM test two −45 dBm interferers are applied. Setting the input IM3 equal to the integrated noise, what IIP3 is needed?",
+      "answer": -12.5,
+      "tolerance": 0.02,
+      "unit": "dBm",
+      "explanation": "Integrated noise = Psen − SNRmin = −110 dBm = PIM. IIP3 = (PF − PIM)/2 + PF = (−45 + 110)/2 − 45 = −12.5 dBm.",
+      "source": "Tutorial 1 Q8 - IIP3 requirement"
+    },
+    {
+      "id": "ECEN3019-023",
+      "topic": "Wireless standards",
+      "difficulty": 3,
+      "type": "mcq",
+      "text": "GSM (SNRmin 12 dB, B = 200 kHz, NF 7 dB) has Psen ≈ −102 dBm. For Wi-Fi with SNRmin 20 dB, B = 20 MHz and the same NF, the sensitivity is about:",
+      "options": [
+        "−74 dBm, worse because of the wider bandwidth and higher SNR",
+        "−110 dBm, better due to the higher data rate",
+        "−102 dBm, since the NF is the same",
+        "−94 dBm, since only the bandwidth changes"
+      ],
+      "answer": 0,
+      "explanation": "Psen = −174 + 10·log(20 MHz) + 7 + 20 = −174 + 73 + 27 = −74 dBm; high data rate trades away sensitivity and range.",
+      "source": "L6 - Sensitivity"
+    },
+    {
+      "id": "ECEN3019-024",
+      "topic": "Transceiver architectures",
+      "difficulty": 1,
+      "type": "mcq",
+      "text": "In a heterodyne receiver, the image frequency is:",
+      "options": [
+        "the second harmonic of the LO",
+        "the frequency of LO leakage at the antenna",
+        "the DC component after mixing",
+        "the frequency mirrored from the desired signal about the LO, which down-converts to the same IF"
+      ],
+      "answer": 3,
+      "explanation": "Both ωin and ωim = 2ωLO − ωin give |ω − ωLO| = ωIF, so the image must be filtered before the mixer.",
+      "source": "L7 - Problem of image"
+    },
+    {
+      "id": "ECEN3019-025",
+      "topic": "Transceiver architectures",
+      "difficulty": 1,
+      "type": "mcq",
+      "text": "A direct-conversion (zero-IF) receiver is also known as a:",
+      "options": [
+        "superheterodyne receiver",
+        "sliding-IF receiver",
+        "Hartley receiver",
+        "homodyne receiver"
+      ],
+      "answer": 3,
+      "explanation": "With ωLO = ωin the IF is zero, so there is no separate image; the receiver is called homodyne or zero-IF.",
+      "source": "L7 - Direct-conversion receivers"
+    },
+    {
+      "id": "ECEN3019-026",
+      "topic": "Transceiver architectures",
+      "difficulty": 2,
+      "type": "mcq",
+      "text": "Why is the image-reject filter usually placed between the LNA and the mixer rather than before the LNA?",
+      "options": [
+        "The filter would otherwise increase the LNA gain",
+        "The LNA gain reduces the filter loss's contribution to the overall noise figure",
+        "Image signals only appear after the LNA",
+        "It improves the LO phase noise"
+      ],
+      "answer": 1,
+      "explanation": "By Friis, losses after a high-gain stage are divided by that gain, so the filter's loss adds little noise there.",
+      "source": "L7 - Image rejection"
+    },
+    {
+      "id": "ECEN3019-027",
+      "topic": "Transceiver architectures",
+      "difficulty": 2,
+      "type": "mcq",
+      "text": "In a heterodyne receiver, choosing a high IF instead of a low IF trades:",
+      "options": [
+        "lower LO power for higher LNA gain",
+        "better linearity for more flicker noise in the LNA",
+        "better image rejection (sensitivity) for harder channel selection (selectivity)",
+        "a smaller antenna for a larger battery"
+      ],
+      "answer": 2,
+      "explanation": "A high IF moves the image far away (easy to filter) but needs a high-Q channel filter; a low IF does the reverse.",
+      "source": "L7 - Image rejection vs channel selection"
+    },
+    {
+      "id": "ECEN3019-028",
+      "topic": "Transceiver architectures",
+      "difficulty": 2,
+      "type": "mcq",
+      "text": "Comparing BPF-first and LNA-first receiver front-ends, which statement is correct?",
+      "options": [
+        "BPF-first gives a lower NF but needs a more linear LNA",
+        "LNA-first always gives both better NF and better linearity",
+        "BPF-first rejects interferers better and relaxes LNA linearity but raises the NF",
+        "The order has no effect on the NF"
+      ],
+      "answer": 2,
+      "explanation": "The filter's insertion loss adds directly to NF when it comes first; practical receivers still put the BPF first because interferers are the bigger problem.",
+      "source": "L7 / Final exam Q3 - BPF first or LNA first"
+    },
+    {
+      "id": "ECEN3019-029",
+      "topic": "Transceiver architectures",
+      "difficulty": 2,
+      "type": "mcq",
+      "text": "Which is a major drawback of direct-conversion receivers?",
+      "options": [
+        "A strong image located 2·fIF away from the signal",
+        "The need for a high-Q off-chip image-reject filter",
+        "DC offsets (e.g. LO self-mixing) and flicker noise in the baseband",
+        "The need for two separate VCOs"
+      ],
+      "answer": 2,
+      "explanation": "LO leakage, strong interferers and even-order distortion produce DC offsets, and 1/f noise falls on the signal; wide-bandwidth standards suffer less.",
+      "source": "L7 - Pros and cons of direct conversion"
+    },
+    {
+      "id": "ECEN3019-030",
+      "topic": "Transceiver architectures",
+      "difficulty": 3,
+      "type": "mcq",
+      "text": "A BLE heterodyne receiver takes a 2440 MHz signal to a 2 MHz IF using a high-side LO. Where are the LO and the image?",
+      "options": [
+        "LO 2438 MHz, image 2436 MHz",
+        "LO 2442 MHz, image 2438 MHz",
+        "LO 2442 MHz, image 2444 MHz",
+        "LO 2444 MHz, image 2446 MHz"
+      ],
+      "answer": 2,
+      "explanation": "High-side: fLO = fRF + fIF = 2442 MHz; image fim = 2fLO − fRF = 2444 MHz.",
+      "source": "Tutorial 2 Q8/Q10 - LO and image frequency"
+    },
+    {
+      "id": "ECEN3019-031",
+      "topic": "Transceiver architectures",
+      "difficulty": 3,
+      "type": "mcq",
+      "text": "In a direct-conversion receiver, the DC offset is 10 mV, the down-converted signal is 0.5 mV and the ADC full scale is 500 mV, so the IF gain is 1000. What happens?",
+      "options": [
+        "The signal reaches full scale and the offset is negligible",
+        "The ADC removes the offset automatically",
+        "The gain must be raised to 10,000 to fix it",
+        "The offset becomes about 10 V and saturates the ADC, so offset cancellation is needed"
+      ],
+      "answer": 3,
+      "explanation": "Gain × offset = 1000 × 10 mV = 10 V ≫ 500 mV full scale; AC coupling or offset-cancellation loops are used.",
+      "source": "L7 - The problem of DC offset"
+    },
+    {
+      "id": "ECEN3019-032",
+      "topic": "Transceiver architectures",
+      "difficulty": 3,
+      "type": "numeric",
+      "text": "A Hartley image-reject receiver has 5% I/Q gain imbalance and 1° phase mismatch. Using IRR ≈ 4/(ε² + θ²), what is the image rejection ratio?",
+      "answer": 31.5,
+      "tolerance": 0.02,
+      "unit": "dB",
+      "explanation": "θ = 1° = 0.01745 rad: IRR = 4/(0.0025 + 0.000305) = 1426 → 10·log(1426) ≈ 31.5 dB.",
+      "source": "L7 - IRR degradation due to I/Q mismatch"
+    },
+    {
+      "id": "ECEN3019-033",
+      "topic": "Transceiver architectures",
+      "difficulty": 2,
+      "type": "numeric",
+      "text": "A sliding-IF transmitter mixes the VCO output with its divide-by-2 version so that fRF = 1.5·fLO. For fRF = 5.4 GHz, what VCO frequency is needed?",
+      "answer": 3.6,
+      "tolerance": 0.01,
+      "unit": "GHz",
+      "explanation": "fRF = fLO + fLO/2 = 1.5·fLO → fLO = (2/3) × 5.4 = 3.6 GHz.",
+      "source": "Tutorial 2 Q9 - Sliding-IF frequency plan"
+    },
+    {
+      "id": "ECEN3019-034",
+      "topic": "Passives and matching",
+      "difficulty": 1,
+      "type": "mcq",
+      "text": "Above its self-resonance frequency, an on-chip spiral inductor behaves like a:",
+      "options": [
+        "capacitor",
+        "ideal inductor",
+        "lossless short circuit",
+        "negative resistor"
+      ],
+      "answer": 0,
+      "explanation": "Bottom-plate and inter-winding capacitances resonate with L at fRSN; above it the capacitive reactance dominates.",
+      "source": "L8 - Parasitic capacitance of integrated inductors"
+    },
+    {
+      "id": "ECEN3019-035",
+      "topic": "Passives and matching",
+      "difficulty": 1,
+      "type": "mcq",
+      "text": "Maximum power is delivered from a source impedance ZS to a load ZL when:",
+      "options": [
+        "ZL equals the complex conjugate of ZS",
+        "ZL equals ZS exactly",
+        "ZL is zero",
+        "ZL is infinite"
+      ],
+      "answer": 0,
+      "explanation": "Conjugate matching cancels the reactances (XL = −XS) and sets RL = RS, giving PL,max = |Vs|²/(8RL).",
+      "source": "L8 - Maximum power transfer"
+    },
+    {
+      "id": "ECEN3019-036",
+      "topic": "Passives and matching",
+      "difficulty": 2,
+      "type": "mcq",
+      "text": "For N identical, tightly coupled spiral inductors stacked in series, the total inductance is about:",
+      "options": [
+        "N² times one spiral",
+        "N times one spiral",
+        "√N times one spiral",
+        "the same as one spiral"
+      ],
+      "answer": 0,
+      "explanation": "With M ≈ L, two stacked spirals give L + L + 2M = 4L; in general N stacked spirals give about N²L.",
+      "source": "L8 - Stacked inductors"
+    },
+    {
+      "id": "ECEN3019-037",
+      "topic": "Passives and matching",
+      "difficulty": 3,
+      "type": "numeric",
+      "text": "An L-match transforms RL = 450 Ω down to 50 Ω at 2 GHz using a capacitor in parallel with RL and a series inductor. Using Q ≈ √(RL/Rin), what capacitance is needed?",
+      "answer": 0.531,
+      "tolerance": 0.02,
+      "unit": "pF",
+      "explanation": "Q = √(450/50) = 3; Q = ωC·RL → C = 3/(2π × 2×10⁹ × 450) = 0.53 pF; then L = 1/(ω²C) ≈ 11.9 nH.",
+      "source": "Tutorial 2 Q14 - Matching network design"
+    },
+    {
+      "id": "ECEN3019-038",
+      "topic": "LNA design",
+      "difficulty": 1,
+      "type": "mcq",
+      "text": "Which S-parameter represents the reverse isolation of an LNA?",
+      "options": [
+        "S11",
+        "S12",
+        "S21",
+        "S22"
+      ],
+      "answer": 1,
+      "explanation": "S11 = input match, S21 = gain, S22 = output match, S12 = reverse transmission (isolation).",
+      "source": "L9 - Scattering parameters"
+    },
+    {
+      "id": "ECEN3019-039",
+      "topic": "LNA design",
+      "difficulty": 2,
+      "type": "mcq",
+      "text": "A common-source LNA is matched to 50 Ω by a physical shunt resistor RP at its input. Its noise figure is:",
+      "options": [
+        "always above 3 dB, because the matching resistor is itself noisy",
+        "always below 1 dB",
+        "exactly 0 dB at perfect match",
+        "independent of RP"
+      ],
+      "answer": 0,
+      "explanation": "At match NF = 2 + (4/(gmRP))(γ + 1/(gmRL)) > 2 = 3 dB; a noisy real input impedance sets the 3 dB floor.",
+      "source": "L9 - Common-source LNA"
+    },
+    {
+      "id": "ECEN3019-040",
+      "topic": "LNA design",
+      "difficulty": 2,
+      "type": "mcq",
+      "text": "A complementary resistive-feedback LNA (gm1 = gm2 = gm) has Rin ≈ 1/(2gm). For a 50 Ω input match, gm must be:",
+      "options": [
+        "20 mS",
+        "5 mS",
+        "40 mS",
+        "10 mS"
+      ],
+      "answer": 3,
+      "explanation": "1/(2gm) = 50 Ω → gm = 1/(2 × 50) = 10 mS.",
+      "source": "Final exam Q10 - Resistive-feedback LNA"
+    },
+    {
+      "id": "ECEN3019-041",
+      "topic": "LNA design",
+      "difficulty": 3,
+      "type": "numeric",
+      "text": "Inductively degenerated LNA: gm = 20 mS, CGS = 0.2 pF, RS = 50 Ω, f0 = 2.4 GHz. With gm·L1/CGS = RS and ω0² = 1/((L1 + LG)·CGS), what is LG?",
+      "answer": 21.5,
+      "tolerance": 0.02,
+      "unit": "nH",
+      "explanation": "ωT = gm/CGS = 10¹¹ rad/s → L1 = 50/10¹¹ = 0.5 nH; L1 + LG = 1/((2π·2.4 GHz)² × 0.2 pF) = 22.0 nH → LG ≈ 21.5 nH.",
+      "source": "Final exam Q9 - Series-feedback LNA"
+    }
+  ]
+}

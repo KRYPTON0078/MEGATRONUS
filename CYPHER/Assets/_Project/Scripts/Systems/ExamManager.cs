@@ -3,8 +3,8 @@
 namespace Cypher.Systems
 {
     /// <summary>
-    /// Chapter exam gate. Pass = story continues. A = Estado de AÃ§o that night.
-    /// Fail = retry + Stressado (does not skip the Selo).
+    /// Chapter exam gate. Pass = story continues. A = Estado de Aco that night.
+    /// Fail = retry + Stressado (does not skip the Selo). Thresholds come from the chapter's QuizRules.
     /// </summary>
     public class ExamManager : MonoBehaviour
     {
@@ -13,6 +13,17 @@ namespace Cypher.Systems
         [SerializeField] int minimumForA = 5;
 
         int correctAnswers;
+
+        public int TotalQuestions => totalQuestions;
+        public int MinimumToPass => minimumToPass;
+        public int CorrectAnswers => correctAnswers;
+
+        public void Configure(int total, int pass, int gradeA)
+        {
+            totalQuestions = total;
+            minimumToPass = pass;
+            minimumForA = gradeA;
+        }
 
         public void ResetExam()
         {
@@ -26,7 +37,6 @@ namespace Cypher.Systems
 
         public void AnswerWrong()
         {
-            // Reserved for future feedback UX.
         }
 
         public ExamGrade FinalizeExam()

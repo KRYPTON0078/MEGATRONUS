@@ -6,7 +6,7 @@ using Cypher.Systems;
 
 namespace Cypher.Combat
 {
-    public enum MonsterArchetype { Swarmer, Brute, Leaper, Warden }
+    public enum MonsterArchetype { Swarmer, Brute, Leaper, Warden, Shield, Ranged, Curator }
 
     [System.Serializable]
     public class MonsterAttack
@@ -26,6 +26,9 @@ namespace Cypher.Combat
         public bool unblockable;
         public int minPhase = 1;
         public float weight = 1f;
+        /// <summary>Throws burning pages on the impact frame instead of striking (range = max throw distance).</summary>
+        public bool projectile;
+        public int projectiles = 1;
     }
 
     /// <summary>
@@ -60,6 +63,10 @@ namespace Cypher.Combat
         [Header("Look")]
         public Color glow = new Color(0.85f, 0.2f, 1f);
 
+        [Header("Guard")]
+        /// <summary>Carries a door shield (child "DoorShield"): frontal hits glance off unless they knock down.</summary>
+        public bool shielded;
+
         enum State { Spawning, Chase, Circle, Attack, Flinch, Stagger, Downed, Roar, Dead }
 
         public event System.Action<MonsterBrain> Died;
@@ -73,7 +80,9 @@ namespace Cypher.Combat
         public float HpFraction => Mathf.Clamp01(hp / maxHp);
         public float Radius => radius;
         public int Phase { get; private set; } = 1;
-        public bool IsBoss => archetype == MonsterArchetype.Warden;
+        public bool IsBoss => archetype == MonsterArchetype.Warden || archetype == MonsterArchetype.Curator;
+        bool Armored => archetype == MonsterArchetype.Brute || archetype == MonsterArchetype.Shield;
+        static float lastGuardHint = -99f;
 
         static readonly List<MonsterBrain> living = new List<MonsterBrain>();
         static readonly HashSet<MonsterBrain> tokens = new HashSet<MonsterBrain>();
@@ -195,9 +204,9 @@ namespace Cypher.Combat
                             break;
                         }
                         var pick = PickAttack(dist);
-                        if (pick != null && (IsBoss || pick.leap || TryToken()))
+                        if (pick != null && (IsBoss || pick.leap || pick.projectile || TryToken()))
                         {
-                            if (dist <= pick.range * 0.95f || pick.leap)
+                            if (dist <= pick.range * 0.95f || pick.leap || pick.projectile)
                             {
                                 action = StartCoroutine(AttackRoutine(pick));
                                 break;
@@ -295,7 +304,7 @@ namespace Cypher.Combat
             {
                 if (a == null || a.minPhase > Phase) continue;
                 if (ready.TryGetValue(a, out float at) && Time.time < at) continue;
-                if (a.leap ? (dist < a.minRange || dist > a.range) : dist > engageRadius + 1.5f) continue;
+                if (a.leap || a.projectile ? (dist < a.minRange || dist > a.range) : dist > engageRadius + 1.5f) continue;
                 // Weighted pick, leaps favoured whenever they are in range.
                 float w = a.weight * (a.leap ? 3f : 1f);
                 total += w;
@@ -367,6 +376,20 @@ namespace Cypher.Combat
             if (player == null || playerHp == null || playerHp.IsDead) return;
             Vector3 to = CombatTargets.Flat(player.position - transform.position);
             float dist = to.magnitude;
+
+            if (a.projectile)
+            {
+                Vector3 from = transform.position + Vector3.up * (cc.height * 0.7f) + transform.forward * (radius + 0.4f);
+                Vector3 aim = player.position + Vector3.up * 1.2f - from;
+                int n = Mathf.Max(1, a.projectiles);
+                for (int i = 0; i < n; i++)
+                {
+                    float spread = n == 1 ? 0f : Mathf.Lerp(-18f, 18f, i / (float)(n - 1));
+                    PageProjectile.Launch(from, Quaternion.Euler(0f, spread, 0f) * aim, a.damage, gameObject, glow, heavy: IsBoss);
+                }
+                CombatAudio.Whoosh(from, IsBoss);
+                return;
+            }
             bool inRange = a.aoe || a.leap
                 ? dist <= a.aoeRadius
                 : dist <= a.range + 0.35f && Vector3.Angle(transform.forward, to) < 70f;
@@ -411,6 +434,8 @@ namespace Cypher.Combat
                 dmg = IsBoss ? maxHp * 0.12f : hp + 1f;
             if (state == State.Stagger && IsBoss) dmg *= 1.5f;
             if (state == State.Spawning || state == State.Roar && IsBoss) dmg *= 0.25f;
+            if (GuardBlocks(hit))
+                return;
 
             hp -= dmg;
             lastDamaged = Time.time;
@@ -438,7 +463,7 @@ namespace Cypher.Combat
                 return;
             }
 
-            bool armored = archetype == MonsterArchetype.Brute && state == State.Attack;
+            bool armored = Armored && state == State.Attack;
             if (armored)
             {
                 if (hit.kind == HitKind.Light || ++lightHitsWhileArmored < 3) return;
@@ -448,19 +473,68 @@ namespace Cypher.Combat
             switch (hit.kind)
             {
                 case HitKind.Light:
-                    if (archetype == MonsterArchetype.Brute) { knock += hit.direction * 1.2f; return; }
+                    if (Armored) { knock += hit.direction * 1.2f; return; }
                     React("hit", hitLength * 0.8f, State.Stagger, hit.direction * 3f, staggerFlag: false);
                     break;
                 case HitKind.Heavy:
-                    React("hit_big", hitBigLength * 0.85f, State.Stagger, hit.direction * (archetype == MonsterArchetype.Brute ? 3f : 6f));
+                    React("hit_big", hitBigLength * 0.85f, State.Stagger, hit.direction * (Armored ? 3f : 6f));
                     break;
                 default:
-                    if (archetype == MonsterArchetype.Brute)
+                    if (Armored)
                         React("hit_big", hitBigLength, State.Stagger, hit.direction * 6f);
                     else
                         StartAction(KnockdownRoutine(hit.direction));
                     break;
             }
+        }
+
+        /// <summary>
+        /// Door shield: hits from the front glance off while it is guarding. Knockdown kicks break the guard
+        /// (a long stagger), finishers and hits from behind or mid-swing go through.
+        /// </summary>
+        bool GuardBlocks(HitInfo hit)
+        {
+            if (!shielded || hit.kind == HitKind.Finisher) return false;
+            if (state == State.Attack || state == State.Stagger || state == State.Downed || state == State.Spawning) return false;
+            if (Vector3.Angle(transform.forward, -CombatTargets.Flat(hit.direction)) > 75f) return false;
+
+            CombatAudio.Block(hit.point);
+            CombatFeel.SparkBurst(hit.point, new Color(1f, 0.85f, 0.4f), 16);
+            knock += CombatTargets.Flat(hit.direction).normalized * 1.5f;
+            if (hit.kind == HitKind.Knockdown)
+            {
+                React("hit_big", Mathf.Max(1.8f, hitBigLength * 1.3f), State.Stagger, hit.direction * 3f);
+                MissionManager.Instance?.ShowBanner("GUARD BROKEN", "Punish it now!", 1.6f, new Color(1f, 0.9f, 0.3f));
+            }
+            else if (Time.time - lastGuardHint > 20f)
+            {
+                lastGuardHint = Time.time;
+                MissionManager.Instance?.ShowBanner("SHIELDED", "Get behind it, wait for its swing, or break the guard with a heavy kick.", 3f, new Color(1f, 0.85f, 0.4f));
+            }
+            return true;
+        }
+
+        /// <summary>The Curator throws its door away when it starts to lose.</summary>
+        void DropShield()
+        {
+            shielded = false;
+            var door = transform.Find("Model") is Transform m ? FindDeep(m, "DoorShield") : null;
+            if (door == null) return;
+            door.SetParent(null, true);
+            var col = door.gameObject.AddComponent<BoxCollider>();
+            col.size = Vector3.one;
+            var rb = door.gameObject.AddComponent<Rigidbody>();
+            rb.mass = 40f;
+            rb.AddForce((Vector3.up * 3f - transform.forward * 4f) * rb.mass, ForceMode.Impulse);
+            rb.AddTorque(Random.onUnitSphere * 30f, ForceMode.Impulse);
+            Destroy(door.gameObject, 10f);
+        }
+
+        static Transform FindDeep(Transform root, string name)
+        {
+            foreach (var t in root.GetComponentsInChildren<Transform>(true))
+                if (t.name == name) return t;
+            return null;
         }
 
         void React(string clip, float seconds, State s, Vector3 push, bool staggerFlag = true)
@@ -514,6 +588,7 @@ namespace Cypher.Combat
             rateScale = p == 3 ? 1.22f : 1.08f;
             runSpeed *= p == 3 ? 1.2f : 1.05f;
             if (p == 3) glow = new Color(1f, 0.15f, 0.1f);
+            if (p >= 2 && archetype == MonsterArchetype.Curator && shielded) DropShield();
             StopAction();
             state = State.Roar;
             stateUntil = Time.time + roarLength;
@@ -533,7 +608,15 @@ namespace Cypher.Combat
             CombatTargets.Unregister(this);
             living.Remove(this);
             Died?.Invoke(this);
-            EssenceWallet.Instance?.AddUnbanked(IsBoss ? 40 : archetype == MonsterArchetype.Brute ? 12 : 5);
+            EssenceWallet.Instance?.AddUnbanked(archetype switch
+            {
+                MonsterArchetype.Curator => 60,
+                MonsterArchetype.Warden => 40,
+                MonsterArchetype.Brute => 12,
+                MonsterArchetype.Shield => 10,
+                MonsterArchetype.Ranged => 7,
+                _ => 5,
+            });
             NightFeedClout.Instance?.AddClout(IsBoss ? 20 : 2);
 
             float force = hit.kind == HitKind.Light ? 3f : hit.kind == HitKind.Heavy ? 6f : hit.kind == HitKind.Knockdown ? 9f : 12f;

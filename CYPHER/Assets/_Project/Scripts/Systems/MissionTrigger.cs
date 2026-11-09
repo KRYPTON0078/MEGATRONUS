@@ -15,18 +15,20 @@ namespace Cypher.Systems
     public class MissionTrigger : MonoBehaviour
     {
         [SerializeField] MissionTriggerKind kind;
+        [SerializeField] int chapter = 1;
 
         bool playerInside;
         bool enrollStarted;
 
         public void SetKind(MissionTriggerKind k) => kind = k;
+        public void SetChapter(int ch) => chapter = ch;
 
         bool IsActiveStep
         {
             get
             {
                 var mm = MissionManager.Instance;
-                if (mm == null) return false;
+                if (mm == null || mm.Chapter != chapter) return false;
                 return kind switch
                 {
                     MissionTriggerKind.Enroll => mm.Step == Ch1Step.Enroll,
@@ -53,7 +55,7 @@ namespace Cypher.Systems
                     if (!enrollStarted)
                     {
                         enrollStarted = true;
-                        DialogueDirector.Say("enroll", OnEnrolled);
+                        DialogueDirector.Say(mm.Chapter == 2 ? "lib" : "enroll", OnEnrolled);
                     }
                     break;
 
@@ -71,8 +73,12 @@ namespace Cypher.Systems
             var mm = MissionManager.Instance;
             if (mm == null || mm.Step != Ch1Step.Enroll)
                 return;
-            mm.ShowBanner("ENROLLED - FST ENGINEERING", "Student number recycled. Head back down the avenue to E11.",
-                4f, new Color(0.3f, 1f, 1f));
+            if (mm.Chapter == 2)
+                mm.ShowBanner("LOAN RECORD: VOLUME ZERO", "Three years overdue. Study room 3-17 locks at dusk.",
+                    4f, new Color(0.3f, 1f, 1f));
+            else
+                mm.ShowBanner("ENROLLED - FST ENGINEERING", "Student number recycled. Head back down the avenue to E11.",
+                    4f, new Color(0.3f, 1f, 1f));
             mm.SetStep(Ch1Step.Study);
             mm.Invoke(nameof(MissionManager.StartStudyCall), 2.5f);
         }
@@ -105,7 +111,7 @@ namespace Cypher.Systems
                 normal = { textColor = new Color(0.4f, 1f, 1f) }
             };
             GUI.Label(new Rect(Screen.width * 0.5f - 250f, Screen.height * 0.62f, 500f, 30f),
-                "[E] Sit the FST engineering quiz", style);
+                MissionManager.Instance.QuizPrompt, style);
         }
     }
 }

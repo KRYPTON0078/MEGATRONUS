@@ -21,6 +21,15 @@ namespace Cypher.Core
             Ensure<NightFeedClout>();
             Ensure<MissionManager>();
 
+            GraphicsQuality.LoadAndApply();
+            if (FindAnyObjectByType<LightBudgetTicker>() == null)
+            {
+                var ticker = new GameObject("LightBudget");
+                ticker.AddComponent<LightBudgetTicker>();
+                if (dontDestroy)
+                    DontDestroyOnLoad(ticker);
+            }
+
             if (FindAnyObjectByType<CypherHud>() == null)
             {
                 var hud = new GameObject("CypherHud");
@@ -33,7 +42,7 @@ namespace Cypher.Core
             // The singletons above persist on their own objects. This object carries scene-specific
             // systems (hub menu, night director...) and must die with its scene.
 
-            Debug.Log("[MEGATRONUS] Bootstrap ready â€” open RC_Hub and use ResidentialCollegeHub buttons.");
+            Debug.Log("[MEGATRONUS] Bootstrap ready — open RC_Hub and use ResidentialCollegeHub buttons.");
         }
 
         void Ensure<T>() where T : Component

@@ -100,17 +100,28 @@ namespace Cypher.Systems
 
             // She calls the moment he finishes reading.
             yield return Say("end_04", phone: true);
+            int chapter = mm != null ? mm.Chapter : 1;
+            if (chapter == 2)
+            {
+                yield return Say("end_05");
+                yield return Say("end_06", phone: true);
+                yield return Say("teaser_01");
+            }
             yield return new WaitForSecondsRealtime(0.8f);
 
-            mm?.ShowBanner("END OF CHAPTER 1 - PART 1",
-                "Next: the Library, tomorrow night. Essencia banked. Returning to the Residential College...",
-                5f, new Color(0.3f, 1f, 1f));
+            if (chapter == 2)
+                mm?.ShowBanner("END OF CHAPTER 2",
+                    "Next: Chapter 3 - The Rectorate. Essencia banked. Returning to the Residential College...",
+                    5f, new Color(0.3f, 1f, 1f));
+            else
+                mm?.ShowBanner("END OF CHAPTER 1",
+                    "Chapter 2 unlocked: the Library. Essencia banked. Returning to the Residential College...",
+                    5f, new Color(0.3f, 1f, 1f));
             yield return new WaitForSeconds(5.2f);
             if (player != null) player.enabled = true;
 
             EssenceWallet.Instance?.BankAll();
-            mm?.SetStep(Ch1Step.PartOneComplete);
-            mm?.ClearTarget();
+            mm?.CompleteChapter();
 
             if (Cypher.Core.GameState.Instance != null)
                 Cypher.Core.GameState.Instance.SetPeriod(Cypher.Core.PlayPeriod.Hub);

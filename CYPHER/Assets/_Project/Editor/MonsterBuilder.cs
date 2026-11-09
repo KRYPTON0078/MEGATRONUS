@@ -29,8 +29,8 @@ namespace Cypher.EditorTools
             public float damage;
             public HitKind kind;
             public float range = 2f, cooldown = 2.5f, aoeRadius = 3f, minRange;
-            public bool aoe, leap, unblockable;
-            public int minPhase = 1;
+            public bool aoe, leap, unblockable, projectile;
+            public int minPhase = 1, projectiles = 1;
             public float weight = 1f;
         }
 
@@ -40,6 +40,7 @@ namespace Cypher.EditorTools
             public MonsterArchetype arch;
             public float height, hp, run, walk, engage, radius, stagger = 140f;
             public Color glow;
+            public bool shield, tome;
             public string idle, walkClip, runClip, roar, hit, hitBig, knockdown, getup, death;
             public Attack[] attacks;
         }
@@ -108,6 +109,46 @@ namespace Cypher.EditorTools
                     new Attack { clip = "Mutant_overhead", damage = 32f, kind = HitKind.Knockdown, range = 3.6f, cooldown = 5.5f, aoe = true, aoeRadius = 4.2f, unblockable = true },
                     new Attack { clip = "Mutant_jump_attack", damage = 30f, kind = HitKind.Knockdown, leap = true, minRange = 6f, range = 16f, aoeRadius = 4f, unblockable = true, cooldown = 7f, minPhase = 2 },
                     new Attack { clip = "Mutant_flex", damage = 0f, kind = HitKind.Light, range = 0f, cooldown = 14f, minPhase = 3, weight = 0.3f },
+                },
+            },
+            // Chapter 2: the Library.
+            new Spec
+            {
+                name = "Proctor", display = "BOUND PROCTOR", skin = "Warrok/Warrok_idle", arch = MonsterArchetype.Shield, shield = true,
+                height = 2.15f, hp = 130f, run = 4.3f, walk = 1.3f, engage = 3.3f, radius = 0.6f, glow = new Color(1f, 0.78f, 0.3f),
+                idle = "Mutant_idle", walkClip = "Mutant_walk", runClip = "Mutant_run", roar = "Mutant_roar",
+                hit = "Parasite_hit_head", hitBig = "Parasite_hit_back", knockdown = "Parasite_death_fwd", getup = "Parasite_getup", death = "Mutant_death",
+                attacks = new[]
+                {
+                    new Attack { clip = "Mutant_punch", damage = 15f, kind = HitKind.Heavy, range = 2.2f, cooldown = 2.6f },
+                    new Attack { clip = "Mutant_swipe", damage = 19f, kind = HitKind.Heavy, range = 2.4f, cooldown = 3.4f },
+                },
+            },
+            new Spec
+            {
+                name = "Archivist", display = "ARCHIVIST", skin = "Parasite/Parasite_idle", arch = MonsterArchetype.Ranged, tome = true,
+                height = 1.9f, hp = 60f, run = 5f, walk = 2.4f, engage = 9f, radius = 0.42f, glow = new Color(1f, 0.6f, 0.2f),
+                idle = "Parasite_idle", walkClip = "Parasite_walk", runClip = "Parasite_run", roar = "Parasite_scream",
+                hit = "Parasite_hit", hitBig = "Parasite_hit_back", knockdown = "Parasite_death_fwd", getup = "Parasite_getup", death = "Parasite_death",
+                attacks = new[]
+                {
+                    new Attack { clip = "Parasite_attack", damage = 9f, projectile = true, minRange = 3.5f, range = 17f, cooldown = 3.2f },
+                    new Attack { clip = "Parasite_swipe", damage = 9f, kind = HitKind.Light, range = 1.8f, cooldown = 2.4f, weight = 0.5f },
+                },
+            },
+            new Spec
+            {
+                name = "Curator", display = "THE CURATOR", skin = "Warrok/Warrok_idle", arch = MonsterArchetype.Curator, shield = true,
+                height = 3.3f, hp = 1150f, run = 4.4f, walk = 1.7f, engage = 4.6f, radius = 1f, stagger = 170f, glow = new Color(1f, 0.75f, 0.25f),
+                idle = "Mutant_idle", walkClip = "Mutant_walk", runClip = "Mutant_run", roar = "Mutant_roar",
+                hit = "Parasite_hit_head", hitBig = "Parasite_hit_back", knockdown = null, getup = null, death = "Mutant_death",
+                attacks = new[]
+                {
+                    new Attack { clip = "Mutant_swipe", damage = 22f, kind = HitKind.Heavy, range = 3.4f, cooldown = 2.5f },
+                    new Attack { clip = "Mutant_punch", damage = 18f, kind = HitKind.Heavy, range = 3.2f, cooldown = 2.2f },
+                    new Attack { clip = "Mutant_overhead", damage = 32f, kind = HitKind.Knockdown, range = 3.6f, cooldown = 5.5f, aoe = true, aoeRadius = 4.2f, unblockable = true },
+                    new Attack { clip = "Mutant_roar", damage = 12f, projectile = true, projectiles = 3, minRange = 5f, range = 20f, cooldown = 5f, minPhase = 2, weight = 1.4f },
+                    new Attack { clip = "Mutant_jump_attack", damage = 30f, kind = HitKind.Knockdown, leap = true, minRange = 6f, range = 16f, aoeRadius = 4f, unblockable = true, cooldown = 6.5f, minPhase = 3 },
                 },
             },
         };
@@ -263,13 +304,15 @@ namespace Cypher.EditorTools
                 {
                     var clip = Clip(a.clip);
                     if (clip == null) continue;
-                    float hit = a.leap || a.aoe ? AnalyzeLanding(anim, clip) : KryptonHumanoidBuilder.AnalyzeStrike(anim, clip).hit;
+                    float hit = a.projectile ? clip.length * 0.45f
+                        : a.leap || a.aoe ? AnalyzeLanding(anim, clip) : KryptonHumanoidBuilder.AnalyzeStrike(anim, clip).hit;
                     attacks.Add(new MonsterAttack
                     {
                         state = "atk_" + a.clip.Substring(a.clip.IndexOf('_') + 1),
                         damage = a.damage, kind = a.kind, range = a.range, hitTime = hit, length = clip.length,
                         cooldown = a.cooldown, aoe = a.aoe, aoeRadius = a.aoeRadius, leap = a.leap, minRange = a.minRange,
                         unblockable = a.unblockable, minPhase = a.minPhase, weight = a.weight,
+                        projectile = a.projectile, projectiles = a.projectiles,
                     });
                 }
 
@@ -284,6 +327,7 @@ namespace Cypher.EditorTools
                 brain.radius = s.radius;
                 brain.staggerThreshold = s.stagger;
                 brain.glow = s.glow;
+                brain.shielded = s.shield;
                 brain.attacks = attacks.ToArray();
                 brain.hitLength = Len(s.hit, 0.6f);
                 brain.hitBigLength = Len(s.hitBig, 1f);
@@ -308,6 +352,8 @@ namespace Cypher.EditorTools
                 so.ApplyModifiedPropertiesWithoutUndo();
 
                 AddSealGlow(anim, s);
+                if (s.shield) AddDoorShield(anim, s);
+                if (s.tome) AddTome(anim, s);
 
                 var prefab = PrefabUtility.SaveAsPrefabAsset(root, $"{OutDir}/{s.name}.prefab");
                 Debug.Log($"[MEGATRONUS] Monster {s.name}: {attacks.Count} attacks ({string.Join(", ", attacks.Select(a => $"{a.state}@{a.hitTime:F2}/{a.length:F2}s"))})");
@@ -478,6 +524,63 @@ namespace Cypher.EditorTools
             l.range = 2.6f * s.height / 1.8f;
             l.intensity = 1.6f;
             l.shadows = LightShadows.None;
+        }
+
+        /// <summary>A library door carried as a slab in front of the chest, with the seal's script glowing on it.</summary>
+        static void AddDoorShield(Animator anim, Spec s)
+        {
+            var chest = anim.GetBoneTransform(HumanBodyBones.Chest) ?? anim.transform;
+            float k = s.height / 2.15f;
+            var door = GameObject.CreatePrimitive(PrimitiveType.Cube);
+            door.name = "DoorShield";
+            Object.DestroyImmediate(door.GetComponent<Collider>());
+            door.transform.SetParent(chest, false);
+            door.transform.position = chest.position + anim.transform.forward * (0.5f * k) + Vector3.down * (0.25f * k);
+            door.transform.rotation = anim.transform.rotation;
+            door.transform.localScale = Vector3.one;
+            var world = new Vector3(1.0f * k, 1.7f * k, 0.09f * k);
+            var ls = chest.lossyScale;
+            door.transform.localScale = new Vector3(world.x / ls.x, world.y / ls.y, world.z / ls.z);
+            door.GetComponent<Renderer>().sharedMaterial = PropMaterial("DoorShield", new Color(0.24f, 0.14f, 0.07f), s.glow * 0.6f);
+        }
+
+        /// <summary>The Archivist's open tome in the right hand: the source of its burning pages.</summary>
+        static void AddTome(Animator anim, Spec s)
+        {
+            var hand = anim.GetBoneTransform(HumanBodyBones.RightHand) ?? anim.transform;
+            var tome = GameObject.CreatePrimitive(PrimitiveType.Cube);
+            tome.name = "Tome";
+            Object.DestroyImmediate(tome.GetComponent<Collider>());
+            tome.transform.SetParent(hand, false);
+            tome.transform.position = hand.position + anim.transform.forward * 0.08f;
+            tome.transform.rotation = anim.transform.rotation;
+            var world = new Vector3(0.28f, 0.06f, 0.36f);
+            var ls = hand.lossyScale;
+            tome.transform.localScale = new Vector3(world.x / ls.x, world.y / ls.y, world.z / ls.z);
+            tome.GetComponent<Renderer>().sharedMaterial = PropMaterial("Tome", new Color(0.35f, 0.08f, 0.05f), s.glow * 1.8f);
+            var l = tome.AddComponent<Light>();
+            l.type = LightType.Point;
+            l.color = s.glow;
+            l.range = 2.2f;
+            l.intensity = 1.4f;
+            l.shadows = LightShadows.None;
+        }
+
+        static Material PropMaterial(string name, Color baseColor, Color emission)
+        {
+            string path = $"{OutDir}/Materials/Prop_{name}.mat";
+            var mat = AssetDatabase.LoadAssetAtPath<Material>(path);
+            if (mat == null)
+            {
+                mat = new Material(Shader.Find("Universal Render Pipeline/Lit") ?? Shader.Find("Standard"));
+                AssetDatabase.CreateAsset(mat, path);
+            }
+            if (mat.HasProperty("_BaseColor")) mat.SetColor("_BaseColor", baseColor);
+            if (mat.HasProperty("_Smoothness")) mat.SetFloat("_Smoothness", 0.35f);
+            mat.EnableKeyword("_EMISSION");
+            if (mat.HasProperty("_EmissionColor")) mat.SetColor("_EmissionColor", emission);
+            EditorUtility.SetDirty(mat);
+            return mat;
         }
 
         static void EnsureFolder(string path)

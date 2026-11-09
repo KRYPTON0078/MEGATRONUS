@@ -1,3 +1,4 @@
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
 using System.Reflection;
 using Cypher.Combat;
 using Cypher.Player;
@@ -9,6 +10,7 @@ namespace Cypher.Dev
     /// Playtest bot for automated verification: walks Krypton to the nearest enemy and fights
     /// through the same input buffer the keyboard uses (punch/kick strings, heavies, finishers,
     /// dodges on telegraphs). Added at runtime by the MCP test scripts only.
+    /// Stripped from shipping player builds.
     /// </summary>
     public class AutoBrawler : MonoBehaviour
     {
@@ -74,3 +76,4 @@ namespace Cypher.Dev
         }
     }
 }
+#endif

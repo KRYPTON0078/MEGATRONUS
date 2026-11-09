@@ -1,0 +1,466 @@
+{
+  "code": "ECEN3025",
+  "title": "Internet of Things Workshop",
+  "topics": [
+    "IoT fundamentals",
+    "Hardware platforms",
+    "Sensors and interfaces",
+    "Communication protocols",
+    "Power budgeting",
+    "Robot control"
+  ],
+  "questions": [
+    {
+      "id": "ECEN3025-001",
+      "topic": "IoT fundamentals",
+      "difficulty": 1,
+      "type": "mcq",
+      "text": "Which trio best describes the defining characteristics of an IoT device?",
+      "options": [
+        "Networking, sensing and actuation",
+        "Displays, keyboards and printers",
+        "High clock speed, large RAM and a GPU",
+        "Batteries, solar panels and enclosures"
+      ],
+      "answer": 0,
+      "explanation": "IoT devices talk over a network, sense their environment, and act on the data (lock doors, switch lights, etc.).",
+      "source": "Lecture 1 - Defining characteristics of IoT"
+    },
+    {
+      "id": "ECEN3025-002",
+      "topic": "Hardware platforms",
+      "difficulty": 1,
+      "type": "mcq",
+      "text": "What is the Raspberry Pi 4 Model B?",
+      "options": [
+        "An 8-bit microcontroller with no operating system",
+        "A Wi-Fi radio module without a CPU",
+        "A dedicated GPU accelerator card",
+        "A single-board computer running a multitasking Linux-based OS"
+      ],
+      "answer": 3,
+      "explanation": "The Pi runs Raspberry Pi OS (Debian-based), has many drivers available, and is low power, making it a good prototyping platform and IoT server.",
+      "source": "Lecture 1 - Raspberry Pi 4 Model B"
+    },
+    {
+      "id": "ECEN3025-003",
+      "topic": "Hardware platforms",
+      "difficulty": 1,
+      "type": "mcq",
+      "text": "The ESP8266 used in the LightSwarm nodes is best described as:",
+      "options": [
+        "a Bluetooth-only sensor tag",
+        "a full Linux single-board computer",
+        "an RGB light sensor",
+        "a low-cost 32-bit microcontroller with integrated Wi-Fi and a TCP/IP stack"
+      ],
+      "answer": 3,
+      "explanation": "The ESP8266 has a Tensilica 32-bit CPU (80 MHz default, up to 160 MHz), 16 GPIOs, UART/SPI/I²C/ADC/PWM and built-in Wi-Fi.",
+      "source": "Lecture 1 - LightSwarm parts list"
+    },
+    {
+      "id": "ECEN3025-004",
+      "topic": "Sensors and interfaces",
+      "difficulty": 1,
+      "type": "mcq",
+      "text": "In a typical IoT device, which memory holds the program code?",
+      "options": [
+        "RAM",
+        "EEPROM",
+        "Flash memory",
+        "CPU registers"
+      ],
+      "answer": 2,
+      "explanation": "Flash stores program code, RAM holds data and the stack, and EEPROM keeps small configuration values read at power-up.",
+      "source": "Lecture 1 - Characterizing an IoT project"
+    },
+    {
+      "id": "ECEN3025-005",
+      "topic": "Sensors and interfaces",
+      "difficulty": 1,
+      "type": "mcq",
+      "text": "The I²C bus uses which two signal lines?",
+      "options": [
+        "MOSI and MISO",
+        "TX and RX",
+        "SDA (data) and SCL (clock)",
+        "D+ and D−"
+      ],
+      "answer": 2,
+      "explanation": "I²C is a two-wire bus (SDA, SCL) with open-drain drivers and pull-up resistors; each device has an address.",
+      "source": "Lecture 1 - LightSwarm hardware / I²C bus"
+    },
+    {
+      "id": "ECEN3025-006",
+      "topic": "Communication protocols",
+      "difficulty": 1,
+      "type": "mcq",
+      "text": "MQTT communication is based on which model?",
+      "options": [
+        "Request/response directly to a web server",
+        "Peer-to-peer file sharing",
+        "Publish/subscribe through a broker",
+        "Unaddressed broadcast only"
+      ],
+      "answer": 2,
+      "explanation": "MQTT clients publish messages to topics on a broker, which forwards them to every client subscribed to those topics.",
+      "source": "IoT fundamentals - MQTT"
+    },
+    {
+      "id": "ECEN3025-007",
+      "topic": "Communication protocols",
+      "difficulty": 1,
+      "type": "mcq",
+      "text": "A REST API, such as the Twitter API used by IoTWeatherPi, typically communicates using:",
+      "options": [
+        "MQTT topics and QoS levels",
+        "I²C device addresses",
+        "APRS radio packets",
+        "HTTP verbs such as GET, POST, PUT and DELETE"
+      ],
+      "answer": 3,
+      "explanation": "REST (Representational State Transfer) interfaces usually map operations onto HTTP verbs acting on resources.",
+      "source": "Lecture 1 - IoTWeatherPi software"
+    },
+    {
+      "id": "ECEN3025-008",
+      "topic": "Robot control",
+      "difficulty": 1,
+      "type": "mcq",
+      "text": "Odometry in the robot simulator estimates position and heading from:",
+      "options": [
+        "GPS satellite signals",
+        "the camera's colour histogram",
+        "how far each wheel has turned (wheel encoder ticks)",
+        "the battery voltage"
+      ],
+      "answer": 2,
+      "explanation": "Wheel tickers count rotation; the change in each wheel's distance since the last control-loop iteration updates the pose estimate.",
+      "source": "Lecture 2 - Odometry"
+    },
+    {
+      "id": "ECEN3025-009",
+      "topic": "Robot control",
+      "difficulty": 1,
+      "type": "mcq",
+      "text": "SLAM, supported by the Mini Pupper robot dog, stands for:",
+      "options": [
+        "Sequential Linear Actuator Motion",
+        "Simultaneous Localization and Mapping",
+        "Sensor Logging And Monitoring",
+        "Synchronous Low-power Adaptive Messaging"
+      ],
+      "answer": 1,
+      "explanation": "SLAM builds a map with lidar or a camera while locating the robot within it, answering 'where am I and where am I going?'.",
+      "source": "Lecture 2 - Case study: Mini Pupper"
+    },
+    {
+      "id": "ECEN3025-010",
+      "topic": "Robot control",
+      "difficulty": 1,
+      "type": "mcq",
+      "text": "A differential-drive robot turns both wheels at the same speed in the same direction. What does it do?",
+      "options": [
+        "It moves in a straight line",
+        "It spins in place",
+        "It turns left",
+        "It stops"
+      ],
+      "answer": 0,
+      "explanation": "Equal wheel speeds give pure translation; different speeds make the robot turn.",
+      "source": "Lecture 2 - Control outputs: mobility"
+    },
+    {
+      "id": "ECEN3025-011",
+      "topic": "IoT fundamentals",
+      "difficulty": 2,
+      "type": "mcq",
+      "text": "In the LightSwarm project, what is the Raspberry Pi's role?",
+      "options": [
+        "Electing the master node",
+        "Powering each swarm node",
+        "Acting as the light sensor",
+        "Logging swarm data and publishing it to the Internet, without controlling the swarm"
+      ],
+      "answer": 3,
+      "explanation": "The swarm self-organises; the Pi on the same Wi-Fi network gathers, stores and analyses data and reports it online.",
+      "source": "Lecture 1 - LightSwarm diagram"
+    },
+    {
+      "id": "ECEN3025-012",
+      "topic": "IoT fundamentals",
+      "difficulty": 2,
+      "type": "mcq",
+      "text": "How does LightSwarm choose its master node?",
+      "options": [
+        "Distributed voting: the node sensing the brightest light becomes master",
+        "The Raspberry Pi assigns a fixed master",
+        "The node with the lowest IP address wins",
+        "The first node to power on becomes master"
+      ],
+      "answer": 0,
+      "explanation": "Identical nodes compare light readings; the brightest becomes master (red LED on) and reports to the Pi, and nodes may join or leave dynamically.",
+      "source": "Lecture 1 - LightSwarm software"
+    },
+    {
+      "id": "ECEN3025-013",
+      "topic": "IoT fundamentals",
+      "difficulty": 2,
+      "type": "mcq",
+      "text": "Which is an advantage of LightSwarm's self-organising design?",
+      "options": [
+        "Every node must be a powerful computer",
+        "No central controller, so the system keeps working when nodes drop out",
+        "It is guaranteed to be easy to debug",
+        "It needs a cloud server to operate"
+      ],
+      "answer": 1,
+      "explanation": "Order emerges from local interactions, improving reliability with simple cheap nodes, although swarms can be hard to debug.",
+      "source": "Lecture 1 - Self-organizing behavior"
+    },
+    {
+      "id": "ECEN3025-014",
+      "topic": "Sensors and interfaces",
+      "difficulty": 2,
+      "type": "mcq",
+      "text": "Several I²C sensors in a weather station have the same fixed address. What is the usual fix?",
+      "options": [
+        "Raise the bus clock frequency",
+        "Remove all pull-up resistors",
+        "Add an I²C bus multiplexer",
+        "Connect them to the UART instead"
+      ],
+      "answer": 2,
+      "explanation": "IoTWeatherPi uses a 4-channel I²C mux so devices with clashing addresses sit on separate sub-buses.",
+      "source": "Lecture 1 - I²C bus"
+    },
+    {
+      "id": "ECEN3025-015",
+      "topic": "Sensors and interfaces",
+      "difficulty": 2,
+      "type": "numeric",
+      "text": "Three I²C breakout boards on the same bus each have a 4.7 kΩ pull-up on SDA. What is the effective pull-up resistance?",
+      "answer": 1.57,
+      "tolerance": 0.02,
+      "unit": "kΩ",
+      "explanation": "Parallel resistors: 4.7 kΩ / 3 ≈ 1.57 kΩ. Check the combined value when stacking boards, since pull-ups add in parallel.",
+      "source": "Lecture 1 - LightSwarm hardware (I²C pull-ups)"
+    },
+    {
+      "id": "ECEN3025-016",
+      "topic": "Sensors and interfaces",
+      "difficulty": 2,
+      "type": "numeric",
+      "text": "A 12-bit ADC (such as the ADS1015) uses a 3.3 V full-scale range. What voltage does one LSB represent?",
+      "answer": 0.806,
+      "tolerance": 0.01,
+      "unit": "mV",
+      "explanation": "LSB = Vref / 2ⁿ = 3.3 V / 4096 ≈ 0.806 mV.",
+      "source": "IoT fundamentals - ADC resolution"
+    },
+    {
+      "id": "ECEN3025-017",
+      "topic": "Power budgeting",
+      "difficulty": 2,
+      "type": "numeric",
+      "text": "A Raspberry Pi A+ draws 195 mA on average. Ideally, how long can a 6600 mAh battery run it, ignoring converter losses?",
+      "answer": 33.8,
+      "tolerance": 0.02,
+      "unit": "h",
+      "explanation": "Runtime = capacity / current = 6600 mAh / 195 mA ≈ 33.8 h.",
+      "source": "Lecture 1 - Solar power system sizing"
+    },
+    {
+      "id": "ECEN3025-018",
+      "topic": "Power budgeting",
+      "difficulty": 2,
+      "type": "numeric",
+      "text": "A Raspberry Pi A+ draws 195 mA at 5 V continuously. How much energy does it use per day?",
+      "answer": 23.4,
+      "tolerance": 0.01,
+      "unit": "Wh",
+      "explanation": "P = 5 V × 0.195 A = 0.975 W; E = 0.975 W × 24 h = 23.4 Wh.",
+      "source": "Lecture 1 - Solar power system sizing"
+    },
+    {
+      "id": "ECEN3025-019",
+      "topic": "Power budgeting",
+      "difficulty": 2,
+      "type": "mcq",
+      "text": "Why does IoTWeatherPi power the Pi through a USB PowerControl board that switches on only above about 3.8 V (with hysteresis)?",
+      "options": [
+        "To avoid repeated brown-out reboots that could corrupt the SD card",
+        "To charge the battery faster",
+        "To raise the Pi's clock speed",
+        "To convert 5 V to 12 V"
+      ],
+      "answer": 0,
+      "explanation": "Without hysteresis a weak battery would cycle the Pi on and off; the controller waits until the LiPo is well charged before powering up.",
+      "source": "Lecture 1 - Powering up/down"
+    },
+    {
+      "id": "ECEN3025-020",
+      "topic": "Power budgeting",
+      "difficulty": 2,
+      "type": "mcq",
+      "text": "Which firmware strategy most reduces average power in a battery-powered IoT node?",
+      "options": [
+        "Sleep between measurements, wake on a timer or interrupt, and transmit in short bursts",
+        "Poll sensors continuously in a busy loop",
+        "Keep the radio transmitting at all times",
+        "Run the CPU at its maximum clock"
+      ],
+      "answer": 0,
+      "explanation": "Average current is dominated by active and radio time; sleep modes, interrupt-driven code and minimal communication cut it sharply.",
+      "source": "Lecture 1 - Characterizing an IoT project (power)"
+    },
+    {
+      "id": "ECEN3025-021",
+      "topic": "Communication protocols",
+      "difficulty": 2,
+      "type": "mcq",
+      "text": "For a battery wearable sending small readings to a nearby phone, which radio is most appropriate?",
+      "options": [
+        "Bluetooth Low Energy (BLE)",
+        "Wi-Fi 802.11ac",
+        "Wired Ethernet",
+        "Cellular LTE at full power"
+      ],
+      "answer": 0,
+      "explanation": "The course contrasts TCP/IP for flexibility with BLE for low power; BLE suits short-range, low-data, low-energy links.",
+      "source": "Lecture 1 - Characterizing an IoT project (communications)"
+    },
+    {
+      "id": "ECEN3025-022",
+      "topic": "Communication protocols",
+      "difficulty": 2,
+      "type": "mcq",
+      "text": "Compared with HTTP polling, MQTT is often preferred on constrained IoT devices because:",
+      "options": [
+        "it needs no TCP/IP or network at all",
+        "it encrypts data automatically without TLS",
+        "it only works over Bluetooth",
+        "it has a small header and pushes messages over a persistent connection"
+      ],
+      "answer": 3,
+      "explanation": "MQTT runs over TCP with a 2-byte minimum header; clients stay connected and receive data when published, avoiding repeated polling.",
+      "source": "IoT fundamentals - MQTT vs HTTP"
+    },
+    {
+      "id": "ECEN3025-023",
+      "topic": "Power budgeting",
+      "difficulty": 3,
+      "type": "numeric",
+      "text": "A node with a 2000 mAh battery is active at 80 mA for 1 s every 60 s and sleeps at 20 μA otherwise. Estimate the battery life in days (ignore self-discharge).",
+      "answer": 61.6,
+      "tolerance": 0.02,
+      "unit": "days",
+      "explanation": "Average I = 80 × 1/60 + 0.02 × 59/60 = 1.333 + 0.020 = 1.353 mA; life = 2000/1.353 = 1478 h ≈ 61.6 days.",
+      "source": "Lecture 1 - Power consumption (duty cycling)"
+    },
+    {
+      "id": "ECEN3025-024",
+      "topic": "Power budgeting",
+      "difficulty": 3,
+      "type": "numeric",
+      "text": "Two 3.4 W solar panels get 8 h of sun a day and deliver 70% of rated power; charging and boost circuits are 85% efficient. What energy reaches the load per day?",
+      "answer": 32.4,
+      "tolerance": 0.02,
+      "unit": "Wh",
+      "explanation": "E = 6.8 W × 8 h × 0.70 × 0.85 = 32.4 Wh per day.",
+      "source": "Lecture 1 - Solar power system sizing"
+    },
+    {
+      "id": "ECEN3025-025",
+      "topic": "Power budgeting",
+      "difficulty": 3,
+      "type": "mcq",
+      "text": "Panels deliver about 32 Wh/day, a Pi A+ needs about 23.4 Wh/day, and the 3.7 V 6600 mAh LiPo stores about 24 Wh. Which conclusion is correct?",
+      "options": [
+        "The battery can run the Pi for about a week without sun",
+        "Sunny days give an energy surplus, and the full battery alone lasts about one day without sun",
+        "The panels cannot cover the daily consumption even in full sun",
+        "The battery stores about 6600 Wh"
+      ],
+      "answer": 1,
+      "explanation": "32 > 23.4 Wh, so there is a surplus to recharge; 3.7 V × 6.6 Ah ≈ 24.4 Wh ≈ 1 day of load (less after losses).",
+      "source": "Lecture 1 - Solar power system sizing"
+    },
+    {
+      "id": "ECEN3025-026",
+      "topic": "Robot control",
+      "difficulty": 3,
+      "type": "numeric",
+      "text": "Wheels are 6.5 cm in diameter, 20 encoder ticks per revolution, 0.1 m apart. In one step the left wheel counts 40 ticks and the right 50. What is the heading change Δθ = (dR − dL)/L?",
+      "answer": 58.5,
+      "tolerance": 0.02,
+      "unit": "°",
+      "explanation": "dL = 40/20 × π × 0.065 = 0.408 m, dR = 50/20 × π × 0.065 = 0.511 m; Δθ = 0.102/0.1 = 1.02 rad ≈ 58.5°.",
+      "source": "Lecture 2 - Odometry"
+    },
+    {
+      "id": "ECEN3025-027",
+      "topic": "Robot control",
+      "difficulty": 3,
+      "type": "mcq",
+      "text": "A robot uses go-to-goal when no obstacle is seen and avoid-obstacles otherwise, and it gets stuck switching back and forth beside an obstacle. What fix does the course use?",
+      "options": [
+        "Increase the proximity sensor range without limit",
+        "Remove the avoid-obstacles behaviour entirely",
+        "Add a follow-wall behaviour that tracks the obstacle until the path is clear and the robot is closer to the goal",
+        "Run the control loop more slowly"
+      ],
+      "answer": 2,
+      "explanation": "The supervising state machine (hybrid automaton) adds follow-wall to get around obstacles, switching to avoid-obstacles only in tight spots.",
+      "source": "Lecture 2 - Follow-wall behavior"
+    },
+    {
+      "id": "ECEN3025-028",
+      "topic": "Robot control",
+      "difficulty": 3,
+      "type": "mcq",
+      "text": "In the avoid-obstacles controller, proximity readings become vectors that are summed with weights. If a right-side sensor detects a nearby obstacle, the reference vector:",
+      "options": [
+        "shifts toward the right",
+        "shifts toward the left, away from the obstacle",
+        "points straight ahead",
+        "becomes zero and the robot stops"
+      ],
+      "answer": 1,
+      "explanation": "A close obstacle gives a shorter vector on that side, so the weighted sum tilts away from it; ω rises and v drops to turn safely.",
+      "source": "Lecture 2 - Avoid-obstacles behavior"
+    },
+    {
+      "id": "ECEN3025-029",
+      "topic": "Power budgeting",
+      "difficulty": 3,
+      "type": "mcq",
+      "text": "IoTWeatherPi's watchdog fires after 200 s unless the Pi pats it every 10 s. What problem does it solve after a low-battery shutdown?",
+      "options": [
+        "It measures the solar panel current",
+        "It power-cycles the Pi if the battery recovers before the controller cut power, so the halted Pi would never reboot",
+        "It logs weather data every 200 s",
+        "It stops the Pi from ever shutting down"
+      ],
+      "answer": 1,
+      "explanation": "The Pi halts at about 3.5 V, but the controller cuts power only at about 3.4 V; if charging resumes first, the halted Pi stays off unless the watchdog resets power.",
+      "source": "Lecture 1 - Powering up/down"
+    },
+    {
+      "id": "ECEN3025-030",
+      "topic": "Communication protocols",
+      "difficulty": 3,
+      "type": "mcq",
+      "text": "A coin-cell sensor sends a 50-byte reading every 10 s via MQTT over Wi-Fi. Which change saves the most energy?",
+      "options": [
+        "Raise the MQTT QoS from 0 to 2",
+        "Batch several readings and transmit less often, since radio-on time dominates",
+        "Switch to HTTP polling every second",
+        "Run the CPU at maximum clock while idle"
+      ],
+      "answer": 1,
+      "explanation": "Each Wi-Fi wake-up and connection costs far more energy than the payload; fewer, larger transmissions cut radio time. Higher QoS adds extra handshakes.",
+      "source": "Lecture 1 - Power consumption"
+    }
+  ]
+}

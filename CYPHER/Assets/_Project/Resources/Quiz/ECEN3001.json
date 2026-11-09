@@ -1,0 +1,816 @@
+{
+  "code": "ECEN3001",
+  "title": "Digital Signal Processing",
+  "topics": [
+    "Discrete-Time Signals and Systems",
+    "DTFT and Frequency Response",
+    "z-Transform",
+    "Sampling and Reconstruction",
+    "Multirate Signal Processing",
+    "Filter Structures",
+    "IIR Filter Design",
+    "FIR Filter Design",
+    "DFT and FFT"
+  ],
+  "questions": [
+    {
+      "id": "ECEN3001-001",
+      "topic": "Discrete-Time Signals and Systems",
+      "difficulty": 2,
+      "type": "numeric",
+      "text": "What is the fundamental period N of x[n] = cos(5πn/6)?",
+      "answer": 12,
+      "tolerance": 0,
+      "explanation": "Need (5π/6)N = 2πk, so N = 12k/5. The smallest integer N is at k = 5, giving N = 12.",
+      "source": "Lecture 2",
+      "unit": "samples"
+    },
+    {
+      "id": "ECEN3001-002",
+      "topic": "Discrete-Time Signals and Systems",
+      "difficulty": 1,
+      "type": "mcq",
+      "text": "The sequence x[n] = cos(n) (frequency 1 rad/sample) is:",
+      "options": [
+        "Not periodic",
+        "Periodic with N = 2π",
+        "Periodic with N = 6",
+        "Periodic with N = 1"
+      ],
+      "answer": 0,
+      "explanation": "A periodic sequence needs ω0N = 2πk with integer N, k. Here N = 2πk is never an integer, so the sequence is not periodic.",
+      "source": "Lecture 2"
+    },
+    {
+      "id": "ECEN3001-003",
+      "topic": "Discrete-Time Signals and Systems",
+      "difficulty": 2,
+      "type": "mcq",
+      "text": "The time-reversal system y[n] = x[−n] is:",
+      "options": [
+        "Linear, causal and time-invariant",
+        "Linear, non-causal and time-varying",
+        "Nonlinear, non-causal and time-invariant",
+        "Linear, causal and time-varying"
+      ],
+      "answer": 1,
+      "explanation": "Superposition holds. y[−1] = x[1] uses a future input, so it is non-causal. Shifting the input gives x[−n − n0] ≠ y[n − n0] = x[−n + n0], so it is time-varying.",
+      "source": "Exercises Set 2"
+    },
+    {
+      "id": "ECEN3001-004",
+      "topic": "Discrete-Time Signals and Systems",
+      "difficulty": 2,
+      "type": "mcq",
+      "text": "Which impulse response gives a BIBO-stable LTI system?",
+      "options": [
+        "h[n] = u[n]",
+        "h[n] = n·u[n]",
+        "h[n] = 0.9^n u[n]",
+        "h[n] = 2^n u[n]"
+      ],
+      "answer": 2,
+      "explanation": "An LTI system is stable iff Σ|h[n]| < ∞. Σ 0.9^n = 1/(1 − 0.9) = 10 is finite; the other sums diverge.",
+      "source": "Lecture 2"
+    },
+    {
+      "id": "ECEN3001-005",
+      "topic": "Discrete-Time Signals and Systems",
+      "difficulty": 2,
+      "type": "mcq",
+      "text": "y[n] = 0.8y[n−1] + x[n] with initial rest is driven by x[n] = u[n]. What value does y[n] approach as n → ∞?",
+      "options": [
+        "0.8",
+        "1.25",
+        "4",
+        "5"
+      ],
+      "answer": 3,
+      "explanation": "The DC gain is H(e^(j0)) = 1/(1 − 0.8) = 5, so the step response settles to 5.",
+      "source": "Lecture 2"
+    },
+    {
+      "id": "ECEN3001-006",
+      "topic": "DTFT and Frequency Response",
+      "difficulty": 1,
+      "type": "mcq",
+      "text": "The DTFT X(e^(jω)) of any sequence is periodic in ω with period:",
+      "options": [
+        "2π",
+        "π",
+        "1",
+        "N"
+      ],
+      "answer": 0,
+      "explanation": "e^(−jωn) = e^(−j(ω + 2π)n) for integer n, so X(e^(jω)) repeats every 2π. Only the range (−π, π] carries unique information.",
+      "source": "Lecture 3"
+    },
+    {
+      "id": "ECEN3001-007",
+      "topic": "DTFT and Frequency Response",
+      "difficulty": 2,
+      "type": "numeric",
+      "text": "h[n] = δ[n] + δ[n−1]. Find |H(e^(jω))| at ω = π/2.",
+      "answer": 1.4142,
+      "tolerance": 0.01,
+      "explanation": "H(e^(jω)) = 1 + e^(−jω) = 2cos(ω/2)e^(−jω/2), so |H| = 2cos(π/4) = √2 ≈ 1.414.",
+      "source": "Lecture 3"
+    },
+    {
+      "id": "ECEN3001-008",
+      "topic": "DTFT and Frequency Response",
+      "difficulty": 3,
+      "type": "mcq",
+      "text": "The 3-point moving average h[n] = (δ[n] + δ[n−1] + δ[n−2])/3 has a zero in its frequency response at which ω in (0, π]?",
+      "options": [
+        "π/3",
+        "2π/3",
+        "π/2",
+        "π"
+      ],
+      "answer": 1,
+      "explanation": "H(e^(jω)) = (1/3)e^(−jω)(1 + 2cos ω), which is zero when cos ω = −1/2, i.e. ω = 2π/3.",
+      "source": "Lecture 3"
+    },
+    {
+      "id": "ECEN3001-009",
+      "topic": "DTFT and Frequency Response",
+      "difficulty": 3,
+      "type": "numeric",
+      "text": "Causal H(z) = (1 + 2z⁻¹ + z⁻²)/((1 + ½z⁻¹)(1 − z⁻¹)) has input x[n] = e^(j(π/2)n). Find the output amplitude |H(e^(jπ/2))|.",
+      "answer": 1.265,
+      "tolerance": 0.02,
+      "explanation": "Put z⁻¹ = e^(−jπ/2) = −j: the numerator is 1 − 2j − 1 = −2j and the denominator is (1 − j/2)(1 + j) = 1.5 + 0.5j. H = −0.4 − 1.2j, so |H| = √1.6 ≈ 1.265.",
+      "source": "Exercises Set 4 Problem 8"
+    },
+    {
+      "id": "ECEN3001-010",
+      "topic": "DTFT and Frequency Response",
+      "difficulty": 1,
+      "type": "mcq",
+      "text": "A causal FIR filter of order M has generalized linear phase when:",
+      "options": [
+        "All its poles are inside the unit circle",
+        "h[n] is infinitely long",
+        "h[n] = ±h[M − n] (symmetric or antisymmetric)",
+        "h[n] = 0 for all even n"
+      ],
+      "answer": 2,
+      "explanation": "Symmetric or antisymmetric coefficients give H(e^(jω)) = A(ω)e^(−jωM/2 + jβ), i.e. a constant group delay of M/2 samples.",
+      "source": "Lecture 9"
+    },
+    {
+      "id": "ECEN3001-011",
+      "topic": "DTFT and Frequency Response",
+      "difficulty": 2,
+      "type": "mcq",
+      "text": "A symmetric linear-phase FIR filter has order M = 20 (21 taps). What is its group delay?",
+      "options": [
+        "20 samples",
+        "21 samples",
+        "5 samples",
+        "10 samples"
+      ],
+      "answer": 3,
+      "explanation": "Linear-phase FIR filters have group delay M/2 = 20/2 = 10 samples at all frequencies.",
+      "source": "Lecture 9"
+    },
+    {
+      "id": "ECEN3001-012",
+      "topic": "DTFT and Frequency Response",
+      "difficulty": 2,
+      "type": "mcq",
+      "text": "When the input to a stable LTI system is x[n] = e^(jω0n), the output is:",
+      "options": [
+        "H(e^(jω0))·e^(jω0n)",
+        "h[n]·e^(jω0n)",
+        "e^(jω0(n − 1))",
+        "H(e^(jω0))·δ[n]"
+      ],
+      "answer": 0,
+      "explanation": "Complex exponentials are eigenfunctions of LTI systems; the eigenvalue is the frequency response evaluated at ω0.",
+      "source": "Lecture 3"
+    },
+    {
+      "id": "ECEN3001-013",
+      "topic": "DTFT and Frequency Response",
+      "difficulty": 1,
+      "type": "mcq",
+      "text": "If x[n] ↔ X(e^(jω)), then x[n − n0] has DTFT:",
+      "options": [
+        "e^(jωn0)·X(e^(jω))",
+        "e^(−jωn0)·X(e^(jω))",
+        "X(e^(j(ω − n0)))",
+        "n0·X(e^(jω))"
+      ],
+      "answer": 1,
+      "explanation": "A delay of n0 samples multiplies the DTFT by the linear-phase term e^(−jωn0); the magnitude is unchanged.",
+      "source": "Lecture 3"
+    },
+    {
+      "id": "ECEN3001-014",
+      "topic": "z-Transform",
+      "difficulty": 1,
+      "type": "mcq",
+      "text": "What is the z-transform of x[n] = aⁿu[n] and its ROC?",
+      "options": [
+        "1/(1 − az⁻¹), |z| < |a|",
+        "1/(1 − az), |z| > |a|",
+        "1/(1 − az⁻¹), |z| > |a|",
+        "1/(1 + az⁻¹), |z| > |a|"
+      ],
+      "answer": 2,
+      "explanation": "Σ over n ≥ 0 of (az⁻¹)ⁿ = 1/(1 − az⁻¹), which converges for |az⁻¹| < 1, i.e. |z| > |a|.",
+      "source": "Lecture 4"
+    },
+    {
+      "id": "ECEN3001-015",
+      "topic": "z-Transform",
+      "difficulty": 2,
+      "type": "mcq",
+      "text": "What is the z-transform of x[n] = −aⁿu[−n−1]?",
+      "options": [
+        "1/(1 − az⁻¹), |z| > |a|",
+        "−1/(1 − az⁻¹), |z| < |a|",
+        "1/(1 + az⁻¹), |z| < |a|",
+        "1/(1 − az⁻¹), |z| < |a|"
+      ],
+      "answer": 3,
+      "explanation": "It has the same algebraic expression as aⁿu[n] but is left-sided, so the ROC is inside the pole: |z| < |a|.",
+      "source": "Lecture 4"
+    },
+    {
+      "id": "ECEN3001-016",
+      "topic": "z-Transform",
+      "difficulty": 1,
+      "type": "mcq",
+      "text": "For a causal and stable LTI system with rational H(z), the ROC:",
+      "options": [
+        "Lies outside the outermost pole and includes the unit circle",
+        "Lies inside the innermost pole",
+        "Is an annulus that excludes the unit circle",
+        "Is always the whole z-plane"
+      ],
+      "answer": 0,
+      "explanation": "Causal means the ROC extends outward from the outermost pole; stable means the ROC contains |z| = 1. So all poles lie inside the unit circle.",
+      "source": "Lecture 4"
+    },
+    {
+      "id": "ECEN3001-017",
+      "topic": "z-Transform",
+      "difficulty": 2,
+      "type": "mcq",
+      "text": "x[n] = δ[n] + δ[n−1]. The ROC of X(z) is:",
+      "options": [
+        "All z except z = ∞",
+        "All z except z = 0",
+        "|z| > 1",
+        "|z| < 1"
+      ],
+      "answer": 1,
+      "explanation": "X(z) = 1 + z⁻¹ is finite everywhere except z = 0, where z⁻¹ blows up. Finite-length sequences converge everywhere except possibly 0 or ∞.",
+      "source": "Lecture 4"
+    },
+    {
+      "id": "ECEN3001-018",
+      "topic": "z-Transform",
+      "difficulty": 3,
+      "type": "mcq",
+      "text": "X(z) = 1/((1 − 0.5z⁻¹)(1 − 0.25z⁻¹)) with ROC |z| > 0.5. What is x[2]?",
+      "options": [
+        "0.3125",
+        "0.5625",
+        "0.4375",
+        "0.75"
+      ],
+      "answer": 2,
+      "explanation": "Partial fractions give x[n] = [2(0.5)ⁿ − (0.25)ⁿ]u[n], so x[2] = 2(0.25) − 0.0625 = 0.4375.",
+      "source": "Exercises Set 4"
+    },
+    {
+      "id": "ECEN3001-019",
+      "topic": "z-Transform",
+      "difficulty": 3,
+      "type": "numeric",
+      "text": "Input x[n] = (½)ⁿu[n] + 2ⁿu[−n−1] produces y[n] = 6(½)ⁿu[n] − 6(¾)ⁿu[n]. Find h[1], the impulse response at n = 1.",
+      "answer": -1.25,
+      "tolerance": 0,
+      "explanation": "X(z) = −1.5z⁻¹/((1 − ½z⁻¹)(1 − 2z⁻¹)) and Y(z) = −1.5z⁻¹/((1 − ½z⁻¹)(1 − ¾z⁻¹)), so H = (1 − 2z⁻¹)/(1 − ¾z⁻¹), |z| > ¾. h[n] = (¾)ⁿu[n] − 2(¾)ⁿ⁻¹u[n−1], so h[1] = 0.75 − 2 = −1.25.",
+      "source": "Exercises Set 4 Problem 6"
+    },
+    {
+      "id": "ECEN3001-020",
+      "topic": "z-Transform",
+      "difficulty": 2,
+      "type": "mcq",
+      "text": "H(z) = 1/(1 − 0.9z⁻¹ + 0.2z⁻²). Where are its poles?",
+      "options": [
+        "z = 0.9 and z = 0.2",
+        "z = −0.5 and z = −0.4",
+        "z = 0.45 ± j0.2",
+        "z = 0.5 and z = 0.4"
+      ],
+      "answer": 3,
+      "explanation": "1 − 0.9z⁻¹ + 0.2z⁻² = (1 − 0.5z⁻¹)(1 − 0.4z⁻¹): the roots of z² − 0.9z + 0.2 = 0 are 0.5 and 0.4 (sum 0.9, product 0.2).",
+      "source": "Lecture 4"
+    },
+    {
+      "id": "ECEN3001-021",
+      "topic": "z-Transform",
+      "difficulty": 3,
+      "type": "mcq",
+      "text": "An LTI system has poles at z = 0.5 and z = 2 and is known to be stable. Its impulse response is:",
+      "options": [
+        "Two-sided",
+        "Causal (right-sided)",
+        "Anti-causal (left-sided)",
+        "Finite-length"
+      ],
+      "answer": 0,
+      "explanation": "Stability needs the unit circle in the ROC, so the ROC is 0.5 < |z| < 2: right-sided for the pole at 0.5 and left-sided for the pole at 2.",
+      "source": "Lecture 4"
+    },
+    {
+      "id": "ECEN3001-022",
+      "topic": "Sampling and Reconstruction",
+      "difficulty": 2,
+      "type": "numeric",
+      "text": "xc(t) = cos(2π·700t) is sampled at fs = 1000 Hz and reconstructed with an ideal lowpass filter of cutoff fs/2. What frequency appears at the output?",
+      "answer": 300,
+      "tolerance": 0,
+      "explanation": "700 Hz is above fs/2 = 500 Hz, so it aliases to |700 − 1000| = 300 Hz.",
+      "source": "Lecture 6",
+      "unit": "Hz"
+    },
+    {
+      "id": "ECEN3001-023",
+      "topic": "Sampling and Reconstruction",
+      "difficulty": 2,
+      "type": "mcq",
+      "text": "A 1 kHz sinusoid is sampled at 8 kHz. What is its discrete-time frequency ω?",
+      "options": [
+        "π/8 rad/sample",
+        "π/4 rad/sample",
+        "2π·1000 rad/sample",
+        "π/2 rad/sample"
+      ],
+      "answer": 1,
+      "explanation": "ω = ΩT = 2πf/fs = 2π·1000/8000 = π/4 rad/sample.",
+      "source": "Lecture 6"
+    },
+    {
+      "id": "ECEN3001-024",
+      "topic": "Sampling and Reconstruction",
+      "difficulty": 3,
+      "type": "numeric",
+      "text": "A bandlimited CT signal is sampled at 10 kHz, filtered by an ideal DT lowpass with cutoff ωc = π/4 and converted back by an ideal D/C. What is the effective CT cutoff frequency?",
+      "answer": 1250,
+      "tolerance": 0,
+      "explanation": "Heff(jΩ) = H(e^(jΩT)) for |Ω| < π/T, so Ωc = ωc/T and fc = ωc·fs/(2π) = (π/4)(10000)/(2π) = 1250 Hz.",
+      "source": "Lecture 7",
+      "unit": "Hz"
+    },
+    {
+      "id": "ECEN3001-025",
+      "topic": "Sampling and Reconstruction",
+      "difficulty": 1,
+      "type": "mcq",
+      "text": "In ideal reconstruction (D/C conversion), the samples are passed through:",
+      "options": [
+        "An ideal highpass filter with cutoff π/T",
+        "A lowpass filter with gain 1/T and cutoff 2π/T",
+        "An ideal lowpass filter with cutoff π/T and gain T",
+        "A differentiator"
+      ],
+      "answer": 2,
+      "explanation": "The sampled spectrum is (1/T)ΣXc(j(Ω − kΩs)); a lowpass with gain T and cutoff π/T keeps only the k = 0 copy.",
+      "source": "Lecture 6"
+    },
+    {
+      "id": "ECEN3001-026",
+      "topic": "Sampling and Reconstruction",
+      "difficulty": 2,
+      "type": "mcq",
+      "text": "For impulse-train sampling with period T (Ωs = 2π/T), the spectrum of the sampled signal is:",
+      "options": [
+        "T Σk Xc(j(Ω − kΩs))",
+        "Σk Xc(jkΩs)",
+        "(1/T) Xc(jΩ) only",
+        "(1/T) Σk Xc(j(Ω − kΩs))"
+      ],
+      "answer": 3,
+      "explanation": "Multiplying by an impulse train convolves the spectrum with impulses at kΩs (scaled by 1/T), creating periodic copies.",
+      "source": "Lecture 6"
+    },
+    {
+      "id": "ECEN3001-027",
+      "topic": "Sampling and Reconstruction",
+      "difficulty": 1,
+      "type": "mcq",
+      "text": "Where is the anti-aliasing filter placed in a DSP system?",
+      "options": [
+        "Before the C/D (A/D) converter",
+        "After the D/C converter",
+        "Between two digital filters",
+        "Inside the zero-order hold"
+      ],
+      "answer": 0,
+      "explanation": "It limits the CT input bandwidth to below fs/2 before sampling, so that no aliasing occurs.",
+      "source": "Lecture 6"
+    },
+    {
+      "id": "ECEN3001-028",
+      "topic": "Multirate Signal Processing",
+      "difficulty": 1,
+      "type": "mcq",
+      "text": "For y[n] = x[nM] (downsampling by M), the DTFT is:",
+      "options": [
+        "X(e^(jωM))",
+        "(1/M) Σ from i = 0 to M−1 of X(e^(j(ω − 2πi)/M))",
+        "M·X(e^(jω/M))",
+        "X(e^(jω))/M"
+      ],
+      "answer": 1,
+      "explanation": "Downsampling stretches the spectrum by M and adds M − 1 shifted copies scaled by 1/M, which can cause aliasing.",
+      "source": "Lecture 7"
+    },
+    {
+      "id": "ECEN3001-029",
+      "topic": "Multirate Signal Processing",
+      "difficulty": 1,
+      "type": "mcq",
+      "text": "Upsampling by L (inserting L − 1 zeros between samples) gives which DTFT?",
+      "options": [
+        "X(e^(jω/L))",
+        "(1/L)X(e^(jω))",
+        "X(e^(jωL))",
+        "L·X(e^(jω))"
+      ],
+      "answer": 2,
+      "explanation": "Xe(e^(jω)) = Σ x[n]e^(−jωLn) = X(e^(jωL)): the spectrum is compressed by L, creating images that the interpolation filter removes.",
+      "source": "Lecture 7"
+    },
+    {
+      "id": "ECEN3001-030",
+      "topic": "Multirate Signal Processing",
+      "difficulty": 3,
+      "type": "numeric",
+      "text": "Audio at 44.1 kHz must be converted to 48 kHz by upsampling by L then downsampling by M (L/M in lowest terms). What is L?",
+      "answer": 160,
+      "tolerance": 0,
+      "explanation": "48000/44100 = 480/441 = 160/147 after dividing by 3, so L = 160 and M = 147.",
+      "source": "Lecture 7 (rational resampling)"
+    },
+    {
+      "id": "ECEN3001-031",
+      "topic": "Multirate Signal Processing",
+      "difficulty": 2,
+      "type": "mcq",
+      "text": "By the downsampling noble identity, the filter H(z^M) followed by ↓M is equivalent to:",
+      "options": [
+        "↓M followed by H(z^M)",
+        "H(z) followed by ↓M",
+        "↑M followed by H(z)",
+        "↓M followed by H(z)"
+      ],
+      "answer": 3,
+      "explanation": "A filter in z^M can be moved past the compressor, becoming H(z) at the low rate. This is the basis of multistage and polyphase decimation.",
+      "source": "Lecture 7 slide 31"
+    },
+    {
+      "id": "ECEN3001-032",
+      "topic": "Multirate Signal Processing",
+      "difficulty": 3,
+      "type": "numeric",
+      "text": "A 60-tap FIR anti-aliasing filter is followed by ↓4. In a polyphase implementation (only retained outputs computed), how many multiplications per input sample are needed?",
+      "answer": 15,
+      "tolerance": 0,
+      "explanation": "Each retained output still needs 60 multiplications, but only 1 in 4 outputs is computed, so the cost is 60/4 = 15 per input sample, instead of 60.",
+      "source": "Lecture 7 (polyphase)"
+    },
+    {
+      "id": "ECEN3001-033",
+      "topic": "Multirate Signal Processing",
+      "difficulty": 1,
+      "type": "mcq",
+      "text": "Spectral images in an interpolator are caused by:",
+      "options": [
+        "Upsampling (zero insertion)",
+        "Downsampling",
+        "Anti-aliasing filtering",
+        "Quantization"
+      ],
+      "answer": 0,
+      "explanation": "Zero insertion compresses the spectrum and leaves L − 1 copies (images) in (−π, π]; a lowpass with cutoff π/L and gain L removes them.",
+      "source": "Lecture 7"
+    },
+    {
+      "id": "ECEN3001-034",
+      "topic": "Multirate Signal Processing",
+      "difficulty": 2,
+      "type": "mcq",
+      "text": "In an interpolator with upsampling factor L = 4, the ideal lowpass filter after the expander should have:",
+      "options": [
+        "Cutoff π/4 and gain 1",
+        "Cutoff π/4 and gain 4",
+        "Cutoff π/2 and gain 4",
+        "Cutoff 4π and gain 1/4"
+      ],
+      "answer": 1,
+      "explanation": "The cutoff π/L removes the images. The gain L restores amplitude, since zero insertion leaves only 1 non-zero sample in every L.",
+      "source": "Lecture 7"
+    },
+    {
+      "id": "ECEN3001-035",
+      "topic": "Filter Structures",
+      "difficulty": 1,
+      "type": "mcq",
+      "text": "Why is the direct form II structure called canonic?",
+      "options": [
+        "It needs twice the delays of direct form I",
+        "It has no feedback paths",
+        "It uses the minimum number of delay elements, max(M, N)",
+        "It can only realize FIR filters"
+      ],
+      "answer": 2,
+      "explanation": "Direct form II shares one delay line between the poles and zeros, so it needs max(M, N) delays instead of M + N in direct form I.",
+      "source": "Lecture 10"
+    },
+    {
+      "id": "ECEN3001-036",
+      "topic": "Filter Structures",
+      "difficulty": 1,
+      "type": "mcq",
+      "text": "How is the transposed form of a filter structure obtained?",
+      "options": [
+        "Replace every z⁻¹ with z",
+        "Double every multiplier coefficient",
+        "Remove all feedback paths",
+        "Reverse all branch directions and swap input and output"
+      ],
+      "answer": 3,
+      "explanation": "By the flow-graph transposition theorem, reversing the branches and swapping input and output leaves the system function unchanged.",
+      "source": "Lecture 10"
+    },
+    {
+      "id": "ECEN3001-037",
+      "topic": "Filter Structures",
+      "difficulty": 2,
+      "type": "mcq",
+      "text": "A symmetric linear-phase FIR filter has N = 11 taps. Using the symmetry, how many multiplications per output sample are needed?",
+      "options": [
+        "6",
+        "11",
+        "5",
+        "22"
+      ],
+      "answer": 0,
+      "explanation": "Pairs of equal coefficients share one multiplier: (N − 1)/2 = 5 pairs plus the centre tap = 6 multiplications.",
+      "source": "Lecture 10"
+    },
+    {
+      "id": "ECEN3001-038",
+      "topic": "Filter Structures",
+      "difficulty": 2,
+      "type": "mcq",
+      "text": "Which difference equation realizes H(z) = (1 + z⁻¹)/(1 − 0.9z⁻¹)?",
+      "options": [
+        "y[n] = −0.9y[n−1] + x[n] + x[n−1]",
+        "y[n] = 0.9y[n−1] + x[n] + x[n−1]",
+        "y[n] = 0.9y[n−1] + x[n] − x[n−1]",
+        "y[n] = y[n−1] + x[n] + 0.9x[n−1]"
+      ],
+      "answer": 1,
+      "explanation": "Cross-multiplying: Y(z)(1 − 0.9z⁻¹) = X(z)(1 + z⁻¹), so y[n] − 0.9y[n−1] = x[n] + x[n−1].",
+      "source": "Lecture 10"
+    },
+    {
+      "id": "ECEN3001-039",
+      "topic": "IIR Filter Design",
+      "difficulty": 1,
+      "type": "mcq",
+      "text": "Which mapping defines the bilinear transformation?",
+      "options": [
+        "s = (2/Td)(1 + z⁻¹)/(1 − z⁻¹)",
+        "s = (1/Td)ln z",
+        "s = (2/Td)(1 − z⁻¹)/(1 + z⁻¹)",
+        "s = Td(1 − z⁻¹)"
+      ],
+      "answer": 2,
+      "explanation": "The bilinear transform maps the whole jΩ axis onto the unit circle with Ω = (2/Td)tan(ω/2), so there is no aliasing.",
+      "source": "Lecture 11"
+    },
+    {
+      "id": "ECEN3001-040",
+      "topic": "IIR Filter Design",
+      "difficulty": 2,
+      "type": "numeric",
+      "text": "A digital filter designed by the bilinear transform (Td = 1) needs a band edge at ω = π/2. What prewarped analog frequency Ω should be used?",
+      "answer": 2,
+      "tolerance": 0.01,
+      "explanation": "Ω = (2/Td)tan(ω/2) = 2·tan(π/4) = 2 rad/s.",
+      "source": "Lecture 11",
+      "unit": "rad/s"
+    },
+    {
+      "id": "ECEN3001-041",
+      "topic": "IIR Filter Design",
+      "difficulty": 1,
+      "type": "mcq",
+      "text": "What is the main limitation of the impulse invariance method?",
+      "options": [
+        "Nonlinear frequency warping",
+        "It can turn stable analog filters into unstable ones",
+        "It always produces FIR filters",
+        "Aliasing of the analog response, so it is unsuitable for highpass filters"
+      ],
+      "answer": 3,
+      "explanation": "h[n] = Td·hc(nTd) samples the analog response, so its frequency response is aliased; it only works well for bandlimited (lowpass/bandpass) prototypes.",
+      "source": "Lecture 11"
+    },
+    {
+      "id": "ECEN3001-042",
+      "topic": "IIR Filter Design",
+      "difficulty": 3,
+      "type": "numeric",
+      "text": "A Butterworth lowpass has |H|² = 1/(1 + (Ω/Ωc)^(2N)). What minimum order N gives at least 20 dB attenuation at Ω = 2Ωc?",
+      "answer": 4,
+      "tolerance": 0,
+      "explanation": "Need 1 + 2^(2N) ≥ 100, so 2^(2N) ≥ 99. N = 3 gives only 10log(65) ≈ 18.1 dB; N = 4 gives 10log(257) ≈ 24.1 dB.",
+      "source": "Lecture 11"
+    },
+    {
+      "id": "ECEN3001-043",
+      "topic": "IIR Filter Design",
+      "difficulty": 1,
+      "type": "mcq",
+      "text": "Which magnitude characteristic describes a Butterworth filter?",
+      "options": [
+        "Maximally flat passband, monotonic everywhere",
+        "Equiripple passband, monotonic stopband",
+        "Monotonic passband, equiripple stopband",
+        "Ripple in both passband and stopband"
+      ],
+      "answer": 0,
+      "explanation": "Butterworth is maximally flat at Ω = 0 and monotonic. Chebyshev I/II put ripple in one band, and elliptic filters ripple in both.",
+      "source": "Lecture 11"
+    },
+    {
+      "id": "ECEN3001-044",
+      "topic": "IIR Filter Design",
+      "difficulty": 2,
+      "type": "mcq",
+      "text": "How does the bilinear transformation map the analog jΩ axis?",
+      "options": [
+        "Many-to-one onto the unit circle",
+        "One-to-one onto the unit circle, so there is no aliasing",
+        "Onto the real axis of the z-plane",
+        "Onto the origin z = 0"
+      ],
+      "answer": 1,
+      "explanation": "The left half s-plane maps inside the unit circle and the jΩ axis maps once onto |z| = 1. The price is the nonlinear warping Ω = (2/Td)tan(ω/2).",
+      "source": "Lecture 11"
+    },
+    {
+      "id": "ECEN3001-045",
+      "topic": "FIR Filter Design",
+      "difficulty": 1,
+      "type": "mcq",
+      "text": "In window design, why must the ideal lowpass response hd[n] = sin(ωc(n − α))/(π(n − α)) be windowed?",
+      "options": [
+        "It is already finite and causal",
+        "It grows exponentially",
+        "It is infinitely long and non-causal",
+        "It is zero except at n = α"
+      ],
+      "answer": 2,
+      "explanation": "The ideal brick-wall response extends over all n. Multiplying by a finite window w[n] truncates it, which introduces ripple and a transition band.",
+      "source": "Lecture 12"
+    },
+    {
+      "id": "ECEN3001-046",
+      "topic": "FIR Filter Design",
+      "difficulty": 1,
+      "type": "mcq",
+      "text": "Approximately what is the peak side-lobe level of the Hamming window?",
+      "options": [
+        "−13 dB",
+        "−25 dB",
+        "−57 dB",
+        "−41 dB"
+      ],
+      "answer": 3,
+      "explanation": "Peak side lobes: rectangular −13 dB, Bartlett −25 dB, Hann −31 dB, Hamming −41 dB, Blackman −57 dB.",
+      "source": "Lecture 12 (window table)"
+    },
+    {
+      "id": "ECEN3001-047",
+      "topic": "FIR Filter Design",
+      "difficulty": 3,
+      "type": "numeric",
+      "text": "Kaiser window design: stopband attenuation A = 60 dB. Compute the shape parameter β.",
+      "answer": 5.653,
+      "tolerance": 0.02,
+      "explanation": "For A > 50 dB, β = 0.1102(A − 8.7) = 0.1102·51.3 ≈ 5.653. The order follows from M = (A − 8)/(2.285Δω).",
+      "source": "Lecture 12"
+    },
+    {
+      "id": "ECEN3001-048",
+      "topic": "FIR Filter Design",
+      "difficulty": 2,
+      "type": "mcq",
+      "text": "In window-method FIR design, what happens when the window length M is increased (same window type)?",
+      "options": [
+        "The transition band narrows; the peak ripple level stays about the same",
+        "The peak side-lobe level drops significantly",
+        "The main lobe gets wider",
+        "The Gibbs ripple disappears"
+      ],
+      "answer": 0,
+      "explanation": "The main-lobe width scales as 1/M, but the relative side-lobe (ripple) level is set by the window shape. Lower ripple needs a different window.",
+      "source": "Lecture 12"
+    },
+    {
+      "id": "ECEN3001-049",
+      "topic": "FIR Filter Design",
+      "difficulty": 2,
+      "type": "mcq",
+      "text": "Which generalized linear-phase FIR type cannot be used to design a highpass filter?",
+      "options": [
+        "Type I (symmetric, even M)",
+        "Type II (symmetric, odd order M)",
+        "Type IV (antisymmetric, odd M)",
+        "None of them is restricted"
+      ],
+      "answer": 1,
+      "explanation": "Type II always has a zero at z = −1 (ω = π), which forces H(e^(jπ)) = 0, so it cannot pass high frequencies. Type III has the same problem.",
+      "source": "Lecture 12"
+    },
+    {
+      "id": "ECEN3001-050",
+      "topic": "DFT and FFT",
+      "difficulty": 1,
+      "type": "mcq",
+      "text": "What is the N-point DFT of x[n], n = 0 … N−1?",
+      "options": [
+        "X[k] = Σ x[n]e^(j2πkn/N)",
+        "X[k] = (1/N)Σ x[n]e^(−jωn) over all n",
+        "X[k] = Σ x[n]e^(−j2πkn/N)",
+        "X[k] = ∫ x(t)e^(−j2πkt)dt"
+      ],
+      "answer": 2,
+      "explanation": "The DFT samples the DTFT at ωk = 2πk/N. The inverse carries the 1/N factor and the positive exponent.",
+      "source": "Syllabus topic 9"
+    },
+    {
+      "id": "ECEN3001-051",
+      "topic": "DFT and FFT",
+      "difficulty": 2,
+      "type": "numeric",
+      "text": "A signal sampled at fs = 8 kHz is analysed with a 1024-point DFT. What is the frequency spacing between DFT bins?",
+      "answer": 7.8125,
+      "tolerance": 0.01,
+      "explanation": "Δf = fs/N = 8000/1024 = 7.8125 Hz.",
+      "source": "DSP Project 1.2",
+      "unit": "Hz"
+    },
+    {
+      "id": "ECEN3001-052",
+      "topic": "DFT and FFT",
+      "difficulty": 3,
+      "type": "numeric",
+      "text": "Compute y[0] of the 4-point circular convolution of x = [1, 2, 3, 4] and h = [1, 1, 0, 0].",
+      "answer": 5,
+      "tolerance": 0,
+      "explanation": "y[n] = Σ x[m]h[(n − m) mod 4]. For n = 0, m = 0 gives 1·1 and m = 3 gives 4·h[1] = 4, so y[0] = 5 (the linear result 1 gets the wrapped tail 4 added).",
+      "source": "Syllabus topic 9"
+    },
+    {
+      "id": "ECEN3001-053",
+      "topic": "DFT and FFT",
+      "difficulty": 3,
+      "type": "numeric",
+      "text": "x[n] = 1 for n = 0…3 and 0 for n = 4…7. Find |X[1]| of its 8-point DFT.",
+      "answer": 2.613,
+      "tolerance": 0.02,
+      "explanation": "X[1] = Σ from n = 0 to 3 of e^(−jπn/4) = (1 − e^(−jπ))/(1 − e^(−jπ/4)), so |X[1]| = 2/(2sin(π/8)) ≈ 2.613.",
+      "source": "Syllabus topic 9"
+    },
+    {
+      "id": "ECEN3001-054",
+      "topic": "DFT and FFT",
+      "difficulty": 2,
+      "type": "mcq",
+      "text": "To compute the linear convolution of a length-L and a length-P sequence by multiplying N-point DFTs, N must satisfy:",
+      "options": [
+        "N ≥ max(L, P)",
+        "N = L·P",
+        "N ≥ L − P",
+        "N ≥ L + P − 1"
+      ],
+      "answer": 3,
+      "explanation": "The linear convolution has length L + P − 1; a shorter DFT causes time-domain wrap-around (circular aliasing).",
+      "source": "Syllabus topic 9"
+    }
+  ]
+}

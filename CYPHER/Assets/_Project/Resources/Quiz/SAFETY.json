@@ -1,0 +1,406 @@
+{
+  "code": "SAFETY",
+  "title": "Lab and Fire Safety",
+  "topics": [
+    "Fire science",
+    "Fire evacuation",
+    "Fire extinguishers",
+    "Electrical safety",
+    "Chemical safety and PPE",
+    "Emergency response"
+  ],
+  "questions": [
+    {
+      "id": "SAFETY-001",
+      "topic": "Fire science",
+      "difficulty": 1,
+      "type": "mcq",
+      "text": "The fire triangle consists of:",
+      "options": [
+        "Smoke, flame and ash",
+        "Oxygen, heat and fuel",
+        "Water, foam and carbon dioxide",
+        "Oxygen, nitrogen and carbon"
+      ],
+      "answer": 1,
+      "explanation": "Fire needs oxygen, heat and fuel; removing any one of them puts the fire out.",
+      "source": "UM Dormitory Safety - Fire triangle"
+    },
+    {
+      "id": "SAFETY-002",
+      "topic": "Fire evacuation",
+      "difficulty": 1,
+      "type": "mcq",
+      "text": "When the fire alarm sounds in a UM dormitory, which three items does the safety guide tell you to take?",
+      "options": [
+        "Laptop, passport and wallet",
+        "Fire extinguisher, torch and blanket",
+        "Mobile phone, keys and a wet towel",
+        "Textbooks, charger and water bottle"
+      ],
+      "answer": 2,
+      "explanation": "The 'three treasures' for escape are your phone (to call for help), keys (to get back into a refuge) and a wet towel (against smoke).",
+      "source": "UM Dormitory Safety - When you hear the fire alarm"
+    },
+    {
+      "id": "SAFETY-003",
+      "topic": "Fire evacuation",
+      "difficulty": 1,
+      "type": "mcq",
+      "text": "During a fire evacuation you should:",
+      "options": [
+        "take the lift because it is fastest",
+        "use the nearest safe staircase and never the lifts",
+        "stay in your room until someone tells you to leave",
+        "go up to the roof by lift"
+      ],
+      "answer": 1,
+      "explanation": "Lifts can fail or open onto a fire floor; leave by the nearest safe exit and stairway.",
+      "source": "UM Dormitory Safety - When you hear the fire alarm"
+    },
+    {
+      "id": "SAFETY-004",
+      "topic": "Fire evacuation",
+      "difficulty": 1,
+      "type": "mcq",
+      "text": "Why must smoke doors be kept closed?",
+      "options": [
+        "To keep the corridors warm",
+        "To reduce noise from neighbours",
+        "Only to keep out intruders",
+        "To stop smoke and fire spreading through the building"
+      ],
+      "answer": 3,
+      "explanation": "Closed smoke doors slow the spread of smoke and fire; wedging them open with sandbags or objects is a common violation.",
+      "source": "UM Dormitory Safety - Notes for dormitory students"
+    },
+    {
+      "id": "SAFETY-005",
+      "topic": "Emergency response",
+      "difficulty": 1,
+      "type": "mcq",
+      "text": "What is UM's campus Security Centre emergency hotline?",
+      "options": [
+        "8822-9000",
+        "8822-4901",
+        "8822-4451",
+        "8822-4000"
+      ],
+      "answer": 3,
+      "explanation": "The Security hotline is 8822-4000, and the government emergency hotline is 999.",
+      "source": "UM Dormitory Safety - Emergency hotlines"
+    },
+    {
+      "id": "SAFETY-006",
+      "topic": "Emergency response",
+      "difficulty": 1,
+      "type": "mcq",
+      "text": "According to the UM dormitory safety guide, the government emergency hotline is:",
+      "options": [
+        "911",
+        "120",
+        "999",
+        "000"
+      ],
+      "answer": 2,
+      "explanation": "Dial 999 for government emergency help, or the campus Security Centre on 8822-4000.",
+      "source": "UM Dormitory Safety - Emergency hotlines"
+    },
+    {
+      "id": "SAFETY-007",
+      "topic": "Emergency response",
+      "difficulty": 1,
+      "type": "mcq",
+      "text": "If your clothing catches fire, you should:",
+      "options": [
+        "run to look for water",
+        "fan the flames with your hands",
+        "cover your face with your hands, lie down and roll on the floor",
+        "stand still and shout"
+      ],
+      "answer": 2,
+      "explanation": "Running feeds the flames with oxygen; stop, drop and roll smothers them while your hands protect your face.",
+      "source": "UM Dormitory Safety - If your clothing catches fire"
+    },
+    {
+      "id": "SAFETY-008",
+      "topic": "Fire extinguishers",
+      "difficulty": 1,
+      "type": "mcq",
+      "text": "The PASS technique for using a fire extinguisher stands for:",
+      "options": [
+        "Pull the pin, Aim at the base, Squeeze the handle, Sweep side to side",
+        "Push, Aim at the top of the flames, Spray, Stop",
+        "Pull, Activate, Spray, Shake",
+        "Press, Aim at the smoke, Squeeze, Step back"
+      ],
+      "answer": 0,
+      "explanation": "Aim at the base of the fire, where the fuel is, not at the flames or smoke.",
+      "source": "Lab safety - Fire extinguisher use"
+    },
+    {
+      "id": "SAFETY-009",
+      "topic": "Chemical safety and PPE",
+      "difficulty": 1,
+      "type": "mcq",
+      "text": "What does a Safety Data Sheet (SDS, formerly MSDS) provide?",
+      "options": [
+        "The purchase price and supplier only",
+        "Only the chemical formula",
+        "A chemical's hazards, safe handling, required PPE, first aid and spill measures",
+        "The lab booking schedule"
+      ],
+      "answer": 2,
+      "explanation": "Read the SDS before using a chemical; it lists its hazards, storage, PPE, first-aid and spill/fire procedures.",
+      "source": "Lab safety - Chemical safety"
+    },
+    {
+      "id": "SAFETY-010",
+      "topic": "Chemical safety and PPE",
+      "difficulty": 1,
+      "type": "mcq",
+      "text": "When diluting a concentrated acid, you should:",
+      "options": [
+        "add water quickly to the acid",
+        "mix them in a sealed bottle and shake",
+        "heat the acid first",
+        "add the acid slowly to the water"
+      ],
+      "answer": 3,
+      "explanation": "Dilution releases heat; adding acid to a large volume of water lets the water absorb the heat and avoids violent boiling and splashing.",
+      "source": "Lab safety - Chemical handling"
+    },
+    {
+      "id": "SAFETY-011",
+      "topic": "Electrical safety",
+      "difficulty": 1,
+      "type": "mcq",
+      "text": "Before working on electrical equipment, the safe first step is to:",
+      "options": [
+        "wear a metal wristwatch for grounding",
+        "isolate the supply and verify it is dead (lockout/tagout)",
+        "work with damp hands for better grip",
+        "work fast so the power is on only briefly"
+      ],
+      "answer": 1,
+      "explanation": "Isolate, lock and tag the supply, then test that it is de-energised before touching any conductors.",
+      "source": "Lab safety - Electrical safety"
+    },
+    {
+      "id": "SAFETY-012",
+      "topic": "Chemical safety and PPE",
+      "difficulty": 1,
+      "type": "mcq",
+      "text": "Which is the standard PPE for a wet chemistry lab?",
+      "options": [
+        "Safety goggles, a lab coat and closed-toe shoes",
+        "Sandals and shorts",
+        "Contact lenses instead of goggles",
+        "Cotton gloves only"
+      ],
+      "answer": 0,
+      "explanation": "Eye protection, a lab coat and fully covered feet are the minimum; add chemical-resistant gloves as the SDS requires.",
+      "source": "Lab safety - PPE"
+    },
+    {
+      "id": "SAFETY-013",
+      "topic": "Fire extinguishers",
+      "difficulty": 2,
+      "type": "mcq",
+      "text": "Which extinguisher is suitable for a fire in live electrical equipment?",
+      "options": [
+        "Carbon dioxide (CO2)",
+        "Water jet",
+        "Foam",
+        "Wet chemical"
+      ],
+      "answer": 0,
+      "explanation": "CO2 is non-conductive and leaves no residue; water-based agents can conduct electricity to the user.",
+      "source": "Lab safety - Fire extinguishers"
+    },
+    {
+      "id": "SAFETY-014",
+      "topic": "Fire science",
+      "difficulty": 2,
+      "type": "mcq",
+      "text": "Under the European (EN 2) fire classification, a fire in cooking oil or fat (such as a deep-fat fryer) is class:",
+      "options": [
+        "F",
+        "A",
+        "B",
+        "D"
+      ],
+      "answer": 0,
+      "explanation": "EN 2: A solids, B flammable liquids, C flammable gases, D metals, F cooking oils and fats (the US NFPA system calls this class K).",
+      "source": "Lab safety - Fire classes"
+    },
+    {
+      "id": "SAFETY-015",
+      "topic": "Fire science",
+      "difficulty": 2,
+      "type": "mcq",
+      "text": "Under the European (EN 2) fire classification, which class covers flammable gases?",
+      "options": [
+        "Class A",
+        "Class C",
+        "Class D",
+        "Class F"
+      ],
+      "answer": 1,
+      "explanation": "EN 2 Class C = gases such as propane or hydrogen. In the US NFPA system Class C instead means energised electrical equipment.",
+      "source": "Lab safety - Fire classes"
+    },
+    {
+      "id": "SAFETY-016",
+      "topic": "Fire extinguishers",
+      "difficulty": 2,
+      "type": "mcq",
+      "text": "Why must water never be used on a burning-oil fire?",
+      "options": [
+        "Water makes the oil thicker and harder to clean up",
+        "Water only fails because it evaporates too slowly",
+        "Water turns the oil into a flammable gas",
+        "The water sinks, flashes to steam and throws burning oil out violently"
+      ],
+      "answer": 3,
+      "explanation": "Water is denser than oil and boils instantly under it, spraying burning oil; use a fire blanket or a wet chemical extinguisher instead.",
+      "source": "Lab safety - Fire extinguishers"
+    },
+    {
+      "id": "SAFETY-017",
+      "topic": "Fire evacuation",
+      "difficulty": 2,
+      "type": "mcq",
+      "text": "Smoke fills the stairway as you escape. What should you do?",
+      "options": [
+        "Run upward through the smoke",
+        "Open all doors to let the smoke out",
+        "Take the lift instead",
+        "Use another smoke-free stairway; cover your nose and mouth with a wet towel and stay low"
+      ],
+      "answer": 3,
+      "explanation": "Air near the floor is cleaner, so bend low and crawl; if no stairway is usable, return to your unit or bang on other doors for shelter.",
+      "source": "UM Dormitory Safety - Smoke in the stairway"
+    },
+    {
+      "id": "SAFETY-018",
+      "topic": "Fire evacuation",
+      "difficulty": 2,
+      "type": "mcq",
+      "text": "Fire stops you leaving your dorm room. The guide advises you to:",
+      "options": [
+        "Jump from the window immediately",
+        "Seal door gaps with tape or wet towels, call the hotlines and signal for help from the window",
+        "Keep opening the door to check the corridor",
+        "Hide under the bed"
+      ],
+      "answer": 1,
+      "explanation": "Sealing gaps keeps smoke out while you wait for rescue; calling and signalling tell rescuers where you are.",
+      "source": "UM Dormitory Safety - If you are unable to leave"
+    },
+    {
+      "id": "SAFETY-019",
+      "topic": "Electrical safety",
+      "difficulty": 2,
+      "type": "numeric",
+      "text": "Using Ohm's law, estimate the current through a person with 2000 Ω body resistance who touches a 220 V supply.",
+      "answer": 110,
+      "tolerance": 0.01,
+      "unit": "mA",
+      "explanation": "I = V/R = 220/2000 = 0.11 A = 110 mA, well above the roughly 30 mA level that can cause fatal heart fibrillation.",
+      "source": "Lab safety - Electrical safety"
+    },
+    {
+      "id": "SAFETY-020",
+      "topic": "Electrical safety",
+      "difficulty": 2,
+      "type": "mcq",
+      "text": "A typical RCD (ELCB) for personal protection trips at a leakage current of about:",
+      "options": [
+        "3 A",
+        "300 mA",
+        "30 mA",
+        "13 A"
+      ],
+      "answer": 2,
+      "explanation": "Personal-protection RCDs trip at about 30 mA of earth leakage within tens of milliseconds, before a shock becomes lethal.",
+      "source": "Lab safety - Electrical safety"
+    },
+    {
+      "id": "SAFETY-021",
+      "topic": "Electrical safety",
+      "difficulty": 2,
+      "type": "mcq",
+      "text": "Someone is being electrocuted and is still touching a live conductor. What should you do first?",
+      "options": [
+        "Pull them away with your bare hands",
+        "Switch off the power at the source, or push them clear with a dry non-conductive object",
+        "Throw water on them",
+        "Wait for them to let go"
+      ],
+      "answer": 1,
+      "explanation": "Touching the victim makes you part of the circuit; break the supply first, then call for help and give first aid.",
+      "source": "Lab safety - Emergency response"
+    },
+    {
+      "id": "SAFETY-022",
+      "topic": "Chemical safety and PPE",
+      "difficulty": 2,
+      "type": "mcq",
+      "text": "A chemical splashes into your eyes. What should you do?",
+      "options": [
+        "Flush at an eyewash station for at least 15 minutes, then get medical help",
+        "Rub your eyes and keep working",
+        "Rinse for about 10 seconds",
+        "Neutralise it with another chemical"
+      ],
+      "answer": 0,
+      "explanation": "Hold the eyelids open under the eyewash for 15 minutes or more; never try to neutralise chemicals in the eye.",
+      "source": "Lab safety - First aid"
+    },
+    {
+      "id": "SAFETY-023",
+      "topic": "Electrical safety",
+      "difficulty": 2,
+      "type": "numeric",
+      "text": "A 2000 W kettle and a 1500 W heater share one 220 V extension rated at 10 A. What total current do they draw?",
+      "answer": 15.9,
+      "tolerance": 0.02,
+      "unit": "A",
+      "explanation": "I = P/V = 3500/220 ≈ 15.9 A, far over the 10 A rating, so the cord overheats. Never overload sockets or extension leads.",
+      "source": "UM Dormitory Safety - Do not overload / Lab electrical safety"
+    },
+    {
+      "id": "SAFETY-024",
+      "topic": "Fire extinguishers",
+      "difficulty": 3,
+      "type": "mcq",
+      "text": "A flammable-solvent (Class B) fire starts next to energised lab instruments. Which extinguisher is the best choice?",
+      "options": [
+        "CO2, which smothers the fire without conducting electricity or leaving residue",
+        "A water jet, to cool the solvent",
+        "A wet chemical extinguisher (class F)",
+        "Class D metal-fire powder"
+      ],
+      "answer": 0,
+      "explanation": "CO2 suits both flammable liquids and live electrical equipment; water conducts and spreads solvents, and wet chemical and D powder are for other fire classes.",
+      "source": "Lab safety - Fire classes and extinguishers"
+    },
+    {
+      "id": "SAFETY-025",
+      "topic": "Fire science",
+      "difficulty": 3,
+      "type": "mcq",
+      "text": "Which side of the fire triangle does each extinguisher mainly remove: CO2 and water?",
+      "options": [
+        "CO2 removes fuel; water removes oxygen",
+        "CO2 removes heat; water removes fuel",
+        "CO2 displaces oxygen; water removes heat",
+        "Both remove fuel"
+      ],
+      "answer": 2,
+      "explanation": "CO2 smothers the fire by displacing oxygen, while water cools the fuel below its ignition temperature. Removing any one side extinguishes the fire.",
+      "source": "UM Dormitory Safety - Fire triangle"
+    }
+  ]
+}

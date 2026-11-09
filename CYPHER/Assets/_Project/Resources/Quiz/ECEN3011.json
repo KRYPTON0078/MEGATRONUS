@@ -1,0 +1,812 @@
+{
+  "code": "ECEN3011",
+  "title": "Electric Drive",
+  "topics": [
+    "Electric drive basics",
+    "Power converters",
+    "Load dynamics",
+    "Drive control",
+    "Motor rating and duty",
+    "DC motor fundamentals",
+    "DC motor drives",
+    "Induction motor drives"
+  ],
+  "questions": [
+    {
+      "id": "ECEN3011-001",
+      "topic": "Electric drive basics",
+      "difficulty": 1,
+      "type": "mcq",
+      "text": "In the block diagram of an electric drive, which part adapts the source power (voltage, frequency) to what the motor needs?",
+      "options": [
+        "Control unit",
+        "Power modulator",
+        "Load",
+        "Sensing unit"
+      ],
+      "answer": 1,
+      "explanation": "The power modulator (converter) regulates power flow from source to motor; the control unit commands it using signals from the sensing unit.",
+      "source": "Lecture1 drive components"
+    },
+    {
+      "id": "ECEN3011-002",
+      "topic": "Electric drive basics",
+      "difficulty": 1,
+      "type": "mcq",
+      "text": "In the speed-torque plane, quadrant II (positive speed, negative torque) corresponds to:",
+      "options": [
+        "Forward motoring",
+        "Reverse motoring",
+        "Reverse braking",
+        "Forward braking"
+      ],
+      "answer": 3,
+      "explanation": "I: forward motoring, II: forward braking, III: reverse motoring, IV: reverse braking; braking quadrants have power flowing from load to motor.",
+      "source": "Lecture2 multi-quadrant operation"
+    },
+    {
+      "id": "ECEN3011-003",
+      "topic": "Electric drive basics",
+      "difficulty": 2,
+      "type": "mcq",
+      "text": "A hoist lowers a loaded cage at steady speed with the motor holding back the load. Which quadrant is the drive in?",
+      "options": [
+        "Quadrant II (forward braking)",
+        "Quadrant I (forward motoring)",
+        "Quadrant IV (reverse braking)",
+        "Quadrant III (reverse motoring)"
+      ],
+      "answer": 2,
+      "explanation": "Speed is reversed (downward) while the motor torque still acts upward against gravity, so torque and speed have opposite signs in the reverse direction.",
+      "source": "Lecture2 hoist example"
+    },
+    {
+      "id": "ECEN3011-004",
+      "topic": "Electric drive basics",
+      "difficulty": 1,
+      "type": "mcq",
+      "text": "Which load torque is an example of an active load torque?",
+      "options": [
+        "Torque due to gravity on a hoisted weight",
+        "Windage torque",
+        "Torque from cutting in a machine tool",
+        "Friction torque"
+      ],
+      "answer": 0,
+      "explanation": "Active torques come from gravity, compression or tension and keep their sign if rotation reverses; passive torques (friction, cutting) always oppose motion.",
+      "source": "Lecture2 active and passive loads"
+    },
+    {
+      "id": "ECEN3011-005",
+      "topic": "Electric drive basics",
+      "difficulty": 1,
+      "type": "mcq",
+      "text": "What distinguishes a passive load torque from an active one when the drive reverses direction?",
+      "options": [
+        "A passive torque reverses sign so it always opposes motion",
+        "A passive torque doubles in magnitude",
+        "A passive torque keeps its sign and can drive the motor",
+        "A passive torque becomes zero"
+      ],
+      "answer": 0,
+      "explanation": "Passive torques (friction, cutting) oppose motion in either direction; active torques (gravity) keep their direction and can drive the system.",
+      "source": "Lecture2 active and passive loads"
+    },
+    {
+      "id": "ECEN3011-006",
+      "topic": "Power converters",
+      "difficulty": 1,
+      "type": "numeric",
+      "text": "An ideal buck converter has a 48 V input and duty ratio D = 0.25. What is the average output voltage (V)?",
+      "answer": 12,
+      "tolerance": 0,
+      "unit": "V",
+      "explanation": "Buck: V_o = D·V_in = 0.25·48 = 12 V.",
+      "source": "Lecture3 dc-dc converters"
+    },
+    {
+      "id": "ECEN3011-007",
+      "topic": "Power converters",
+      "difficulty": 1,
+      "type": "numeric",
+      "text": "An ideal boost converter has a 12 V input and duty ratio D = 0.6. What is the average output voltage (V)?",
+      "answer": 30,
+      "tolerance": 0,
+      "unit": "V",
+      "explanation": "Boost: V_o = V_in/(1−D) = 12/0.4 = 30 V.",
+      "source": "Lecture3 dc-dc converters"
+    },
+    {
+      "id": "ECEN3011-008",
+      "topic": "Power converters",
+      "difficulty": 2,
+      "type": "mcq",
+      "text": "Compared with its input, the output of an ideal buck-boost converter:",
+      "options": [
+        "Has inverted polarity and magnitude D/(1−D) times the input",
+        "Has the same polarity and equals D times the input",
+        "Has the same polarity and is always larger",
+        "Is always AC"
+      ],
+      "answer": 0,
+      "explanation": "Buck-boost: V_o = −D·V_in/(1−D); it steps down for D < 0.5 and up for D > 0.5, with reversed polarity.",
+      "source": "Lecture3 dc-dc converters"
+    },
+    {
+      "id": "ECEN3011-009",
+      "topic": "Power converters",
+      "difficulty": 1,
+      "type": "mcq",
+      "text": "Which converter converts AC at one frequency directly to AC at a lower frequency without a DC link?",
+      "options": [
+        "Diode bridge rectifier",
+        "Chopper",
+        "Buck converter",
+        "Cycloconverter"
+      ],
+      "answer": 3,
+      "explanation": "A cycloconverter synthesizes a lower-frequency output from segments of the supply waveform, used in large low-speed drives.",
+      "source": "Lecture3 power converters"
+    },
+    {
+      "id": "ECEN3011-010",
+      "topic": "Power converters",
+      "difficulty": 1,
+      "type": "mcq",
+      "text": "Which device can be turned both on and off by its gate signal?",
+      "options": [
+        "IGBT",
+        "Power diode",
+        "SCR (thyristor)",
+        "TRIAC"
+      ],
+      "answer": 0,
+      "explanation": "An SCR can only be turned on by the gate and turns off when its current falls to zero; IGBTs, MOSFETs and GTOs are fully controllable.",
+      "source": "Lecture3 power devices"
+    },
+    {
+      "id": "ECEN3011-011",
+      "topic": "Power converters",
+      "difficulty": 2,
+      "type": "mcq",
+      "text": "In sinusoidal PWM (SPWM), the amplitude of the inverter's fundamental output voltage is controlled by:",
+      "options": [
+        "The DC link polarity",
+        "The number of motor poles",
+        "The amplitude modulation index (reference/carrier amplitude)",
+        "The carrier frequency only"
+      ],
+      "answer": 2,
+      "explanation": "In the linear range the fundamental is proportional to m_a; the output frequency follows the reference sinusoid's frequency.",
+      "source": "Lecture3 SPWM"
+    },
+    {
+      "id": "ECEN3011-012",
+      "topic": "Power converters",
+      "difficulty": 2,
+      "type": "numeric",
+      "text": "A single-phase fully-controlled bridge on a 220 V rms supply feeds a motor in continuous conduction. What is the average output voltage at α = 60° (V)?",
+      "answer": 99.03,
+      "tolerance": 0.02,
+      "unit": "V",
+      "explanation": "V_a = (2V_m/π)·cos α = (2·311.1/π)·0.5 ≈ 99.0 V.",
+      "source": "Lecture7 single-phase fully-controlled rectifier"
+    },
+    {
+      "id": "ECEN3011-013",
+      "topic": "Power converters",
+      "difficulty": 3,
+      "type": "mcq",
+      "text": "A fully-controlled thyristor rectifier is fired at α > 90° while an active load keeps current flowing. What happens?",
+      "options": [
+        "The thyristors turn off permanently",
+        "The rectifier draws only reactive power with zero DC voltage",
+        "Average DC voltage is negative and power flows back to the AC supply (inversion)",
+        "Output voltage becomes larger than at α = 0"
+      ],
+      "answer": 2,
+      "explanation": "V_a ∝ cos α turns negative for α > 90°; since current cannot reverse, power reverses, enabling regenerative braking (quadrant IV).",
+      "source": "Lecture7 fully-controlled rectifier"
+    },
+    {
+      "id": "ECEN3011-014",
+      "topic": "Load dynamics",
+      "difficulty": 1,
+      "type": "mcq",
+      "text": "From the load equation T − T_l = J·dω/dt, what happens when motor torque exceeds load torque?",
+      "options": [
+        "The drive accelerates",
+        "The drive decelerates",
+        "The drive runs at constant speed",
+        "The drive reverses instantly"
+      ],
+      "answer": 0,
+      "explanation": "A positive accelerating torque T − T_l increases speed; equality gives steady state; negative decelerates.",
+      "source": "Lecture4 load equation"
+    },
+    {
+      "id": "ECEN3011-015",
+      "topic": "Load dynamics",
+      "difficulty": 2,
+      "type": "numeric",
+      "text": "Motor (0.2 kg·m², 1420 rpm) drives a load of 10 kg·m² via a gear a = 0.1, and lifts 1000 kg at 1.5 m/s. Find the total inertia referred to the motor (kg·m²).",
+      "answer": 0.4018,
+      "tolerance": 0.02,
+      "unit": "kg·m²",
+      "explanation": "J = J_m + a²J_l + m(v/ω_m)² = 0.2 + 0.1 + 1000(1.5/148.7)² ≈ 0.4018 kg·m².",
+      "source": "Lecture4 Example 2.1"
+    },
+    {
+      "id": "ECEN3011-016",
+      "topic": "Load dynamics",
+      "difficulty": 3,
+      "type": "numeric",
+      "text": "Same drive: rotating load torque 10 N·m via a = 0.1 at 90% efficiency; 1000 kg lifted at 1.5 m/s with 85% efficiency (g = 9.81). Find motor torque (N·m).",
+      "answer": 117.5,
+      "tolerance": 0.02,
+      "unit": "N·m",
+      "explanation": "T = a·T_l/η1 + F·v/(η2·ω_m) = 1.111 + 9810·1.5/(0.85·148.7) ≈ 117.5 N·m.",
+      "source": "Lecture4 Example 2.1"
+    },
+    {
+      "id": "ECEN3011-017",
+      "topic": "Load dynamics",
+      "difficulty": 2,
+      "type": "numeric",
+      "text": "A drive has motor torque T = 100 − 0.1N and passive load torque T_l = 0.05N (N·m, N in rpm). What is the steady-state speed (rpm)?",
+      "answer": 666.7,
+      "tolerance": 0.02,
+      "unit": "rpm",
+      "explanation": "Steady state T = T_l: 100 − 0.1N = 0.05N, so N = 100/0.15 ≈ 666.7 rpm.",
+      "source": "Lecture4 Example 2.2"
+    },
+    {
+      "id": "ECEN3011-018",
+      "topic": "Load dynamics",
+      "difficulty": 3,
+      "type": "numeric",
+      "text": "That drive (J = 10 kg·m²) is reversed by changing motor torque to T = −100 − 0.1N. How long does speed take to go from +666.7 to −600 rpm (s)?",
+      "answer": 20.91,
+      "tolerance": 0.02,
+      "unit": "s",
+      "explanation": "J(π/30)dN/dt = −100 − 0.15N, so t = (10π/30)/0.15·ln(200/10) ≈ 20.91 s.",
+      "source": "Lecture4 Example 2.2"
+    },
+    {
+      "id": "ECEN3011-019",
+      "topic": "Load dynamics",
+      "difficulty": 3,
+      "type": "mcq",
+      "text": "An equilibrium point of a drive is steady-state stable when, near that point:",
+      "options": [
+        "dT/dω > dT_l/dω",
+        "dT/dω = dT_l/dω = 0",
+        "T = 0",
+        "dT_l/dω > dT/dω"
+      ],
+      "answer": 3,
+      "explanation": "If speed rises slightly, load torque must exceed motor torque to decelerate it back, i.e. the load characteristic is steeper.",
+      "source": "Lecture4 steady-state stability"
+    },
+    {
+      "id": "ECEN3011-020",
+      "topic": "Load dynamics",
+      "difficulty": 2,
+      "type": "mcq",
+      "text": "Why is a flywheel fitted to drives with heavily fluctuating loads (e.g. presses)?",
+      "options": [
+        "To eliminate the need for a gearbox",
+        "To smooth the motor's torque and current peaks (load equalization)",
+        "To make the motor speed perfectly constant",
+        "To increase the motor's synchronous speed"
+      ],
+      "answer": 1,
+      "explanation": "During peaks the flywheel releases stored kinetic energy as speed dips; this needs a drooping motor speed-torque characteristic.",
+      "source": "Lecture4 load equalization"
+    },
+    {
+      "id": "ECEN3011-021",
+      "topic": "Load dynamics",
+      "difficulty": 3,
+      "type": "mcq",
+      "text": "A mass m moving in a straight line at speed v is driven by a motor at speed ω_m. Its equivalent inertia referred to the motor shaft is:",
+      "options": [
+        "m·(ω_m/v)²",
+        "m·v/ω_m",
+        "m·(v/ω_m)²",
+        "m·v²"
+      ],
+      "answer": 2,
+      "explanation": "Equating kinetic energies, ½J_eq·ω_m² = ½m·v², gives J_eq = m(v/ω_m)².",
+      "source": "Lecture4 equivalent drive parameters"
+    },
+    {
+      "id": "ECEN3011-022",
+      "topic": "Drive control",
+      "difficulty": 1,
+      "type": "mcq",
+      "text": "What is the main purpose of current-limit control in a drive?",
+      "options": [
+        "To remove the need for speed sensing",
+        "To increase the motor's rated torque",
+        "To keep speed exactly constant",
+        "To keep motor current within safe limits during starting and transients"
+      ],
+      "answer": 3,
+      "explanation": "Current limit protects the motor and converter; above the threshold the current loop takes over, otherwise it is inactive.",
+      "source": "Lecture5 closed-loop control"
+    },
+    {
+      "id": "ECEN3011-023",
+      "topic": "Drive control",
+      "difficulty": 2,
+      "type": "mcq",
+      "text": "Why does closed-loop speed control usually include an inner current loop?",
+      "options": [
+        "It removes the need for a speed sensor",
+        "It limits current and gives fast torque response",
+        "It makes the drive open-loop at steady state",
+        "It increases the motor's base speed"
+      ],
+      "answer": 1,
+      "explanation": "Torque is proportional to current in a DC motor, so the inner loop controls torque directly while the outer loop sets the current reference.",
+      "source": "Lecture5 closed-loop speed control"
+    },
+    {
+      "id": "ECEN3011-024",
+      "topic": "Drive control",
+      "difficulty": 3,
+      "type": "mcq",
+      "text": "A closed-loop position control system is typically structured as:",
+      "options": [
+        "A single open-loop voltage command",
+        "A torque loop only, with no feedback",
+        "An outer position loop around a speed loop with an inner current loop",
+        "A speed loop inside a current loop"
+      ],
+      "answer": 2,
+      "explanation": "Cascade control nests loops from fastest (current) to slowest (position), each loop's output being the next inner loop's reference.",
+      "source": "Lecture5 position control"
+    },
+    {
+      "id": "ECEN3011-025",
+      "topic": "Drive control",
+      "difficulty": 1,
+      "type": "mcq",
+      "text": "Which device is commonly used to sense speed for closed-loop drive control?",
+      "options": [
+        "Voltage divider",
+        "Current transformer",
+        "Tachogenerator or shaft encoder",
+        "Thermistor"
+      ],
+      "answer": 2,
+      "explanation": "Speed sensing (tachometer or optical encoder) is required for closed-loop speed and position control.",
+      "source": "Lecture5 sensing units"
+    },
+    {
+      "id": "ECEN3011-026",
+      "topic": "Motor rating and duty",
+      "difficulty": 1,
+      "type": "mcq",
+      "text": "Duty class S1 (continuous duty) means the motor:",
+      "options": [
+        "Is used only for braking",
+        "Runs at constant load long enough to reach thermal equilibrium",
+        "Runs in periodic cycles with starting and braking",
+        "Runs briefly and then cools fully"
+      ],
+      "answer": 1,
+      "explanation": "IEC classifies motor duty into eight classes; S1 is continuous duty, S2 short-time duty, S3 intermittent periodic duty, etc.",
+      "source": "Lecture5 classes of motor duty"
+    },
+    {
+      "id": "ECEN3011-027",
+      "topic": "Motor rating and duty",
+      "difficulty": 1,
+      "type": "mcq",
+      "text": "In short-time duty, the motor's operating time is:",
+      "options": [
+        "Infinite",
+        "Much less than its heating time constant, followed by a long cooling rest",
+        "Exactly equal to its cooling time",
+        "Longer than its heating time constant"
+      ],
+      "answer": 1,
+      "explanation": "Because the motor never reaches its final temperature, it can deliver more than its continuous rating during the short period.",
+      "source": "Lecture5 short-time duty"
+    },
+    {
+      "id": "ECEN3011-028",
+      "topic": "Motor rating and duty",
+      "difficulty": 2,
+      "type": "numeric",
+      "text": "A motor carries 100 A for 10 s and then 50 A for 30 s, repeating. Using the equivalent current method, find I_eq (A).",
+      "answer": 66.14,
+      "tolerance": 0.02,
+      "unit": "A",
+      "explanation": "I_eq = √((100²·10 + 50²·30)/40) = √4375 ≈ 66.14 A.",
+      "source": "Lecture5 equivalent current method"
+    },
+    {
+      "id": "ECEN3011-029",
+      "topic": "Motor rating and duty",
+      "difficulty": 3,
+      "type": "numeric",
+      "text": "Duty cycle: load rises linearly 0→400 kW over 5 min, 500 kW for 5 min, 400 kW regenerated for 4 min, idle 2 min. Find the rms power rating (kW).",
+      "answer": 367.1,
+      "tolerance": 0.02,
+      "unit": "kW",
+      "explanation": "Ramp gives 400²·5/3; P_rms = √((266667 + 1250000 + 640000)/16) ≈ 367 kW.",
+      "source": "Lecture5 Example 4.3"
+    },
+    {
+      "id": "ECEN3011-030",
+      "topic": "Motor rating and duty",
+      "difficulty": 2,
+      "type": "mcq",
+      "text": "The equivalent current method for sizing a motor assumes that:",
+      "options": [
+        "The duty cycle is shorter than one second",
+        "Torque is independent of current",
+        "Motor losses are independent of load",
+        "Motor losses are proportional to current squared (with constant losses accounted)"
+      ],
+      "answer": 3,
+      "explanation": "Heating follows I²R losses, so the rms current over the cycle gives the same heating as a constant equivalent current.",
+      "source": "Lecture5 equivalent current method"
+    },
+    {
+      "id": "ECEN3011-031",
+      "topic": "Motor rating and duty",
+      "difficulty": 3,
+      "type": "mcq",
+      "text": "After choosing a motor from the rms (equivalent) power of a duty cycle, what must still be checked?",
+      "options": [
+        "That the peak load does not exceed the motor's overload capacity (about twice rated)",
+        "That losses are independent of load",
+        "That the idle period is zero",
+        "That the rms value equals the peak value"
+      ],
+      "answer": 0,
+      "explanation": "The rms rating handles heating, but the motor must also supply the peak torque; in the example the maximum was below twice the rms rating.",
+      "source": "Lecture5 Example 4.3"
+    },
+    {
+      "id": "ECEN3011-032",
+      "topic": "DC motor fundamentals",
+      "difficulty": 1,
+      "type": "mcq",
+      "text": "For a separately excited DC motor, developed torque is:",
+      "options": [
+        "Independent of armature current",
+        "Proportional to armature voltage only",
+        "Proportional to the square of speed",
+        "Proportional to flux times armature current"
+      ],
+      "answer": 3,
+      "explanation": "T = K·φ·I_a and back EMF E = K·φ·ω; with constant field, torque is proportional to armature current.",
+      "source": "Lecture6 dc motor fundamentals"
+    },
+    {
+      "id": "ECEN3011-033",
+      "topic": "DC motor fundamentals",
+      "difficulty": 2,
+      "type": "numeric",
+      "text": "A separately excited DC motor (R_a = 0.5 Ω, K_b = 0.8 V·s/rad, B = 0.01 N·m·s/rad) on 220 V drives a 100 N·m load. Find steady speed (rad/s).",
+      "answer": 195.3,
+      "tolerance": 0.02,
+      "unit": "rad/s",
+      "explanation": "K_b(V − K_bω)/R_a = T_l + Bω gives 352 − 1.28ω = 100 + 0.01ω, so ω ≈ 195.3 rad/s.",
+      "source": "Lecture6 Krishnan Example 2.3"
+    },
+    {
+      "id": "ECEN3011-034",
+      "topic": "DC motor fundamentals",
+      "difficulty": 2,
+      "type": "mcq",
+      "text": "Which DC motor type cannot use regenerative braking in its normal connection?",
+      "options": [
+        "Separately excited motor",
+        "Series motor",
+        "Shunt motor",
+        "Permanent-magnet motor"
+      ],
+      "answer": 1,
+      "explanation": "In a series motor, a reversal of armature current also reverses the field, so E_a cannot exceed the supply in the normal way.",
+      "source": "Lecture6 braking"
+    },
+    {
+      "id": "ECEN3011-035",
+      "topic": "DC motor fundamentals",
+      "difficulty": 1,
+      "type": "mcq",
+      "text": "How is a DC motor run above its base (rated) speed?",
+      "options": [
+        "By raising armature voltage far above rated",
+        "By increasing the field current",
+        "By reducing field current (field weakening)",
+        "By adding armature resistance"
+      ],
+      "answer": 2,
+      "explanation": "Lower φ means a higher speed for the same back EMF; torque capability falls in this constant-power region.",
+      "source": "Lecture6 speed control"
+    },
+    {
+      "id": "ECEN3011-036",
+      "topic": "DC motor drives",
+      "difficulty": 1,
+      "type": "mcq",
+      "text": "A Ward-Leonard drive controls DC motor speed by:",
+      "options": [
+        "Varying the armature voltage from a motor-driven DC generator",
+        "Inserting rotor resistance",
+        "Changing the number of poles",
+        "Varying supply frequency"
+      ],
+      "answer": 0,
+      "explanation": "An AC motor drives a DC generator whose field controls the voltage applied to the motor armature, allowing smooth four-quadrant control.",
+      "source": "Lecture7 Ward-Leonard drives"
+    },
+    {
+      "id": "ECEN3011-037",
+      "topic": "DC motor drives",
+      "difficulty": 1,
+      "type": "mcq",
+      "text": "In dynamic braking of a DC motor, the armature is:",
+      "options": [
+        "Connected to a higher voltage source",
+        "Short-circuited with the field open",
+        "Reconnected with reversed supply polarity",
+        "Disconnected from the source and connected across a resistor"
+      ],
+      "answer": 3,
+      "explanation": "The machine runs as a generator and its kinetic energy is dissipated in the resistor; reversing the supply is plugging.",
+      "source": "Lecture6 braking"
+    },
+    {
+      "id": "ECEN3011-038",
+      "topic": "DC motor drives",
+      "difficulty": 3,
+      "type": "numeric",
+      "text": "A 200 V, 10.5 A, 2000 rpm shunt motor (R_a = 0.5 Ω, R_f = 400 Ω) drives a constant rated-torque load. Find the speed if supply drops to 175 V (rpm).",
+      "answer": 1984,
+      "tolerance": 0.02,
+      "unit": "rpm",
+      "explanation": "I_f = 0.5 A so I_a = 10 A, E1 = 195 V. Flux ∝ V: φ2 = 0.875φ1, I_a2 = 10/0.875 = 11.43 A, E2 = 169.3 V; n = 2000·(169.3/195)/0.875 ≈ 1984 rpm.",
+      "source": "Lecture7 Example 5.1"
+    },
+    {
+      "id": "ECEN3011-039",
+      "topic": "DC motor drives",
+      "difficulty": 2,
+      "type": "numeric",
+      "text": "A 220 V, 200 A, 800 rpm separately excited motor (R_a = 0.06 Ω) is fed by a source with 0.04 Ω internal resistance. Find source EMF for regeneration at 80% torque, 600 rpm (V).",
+      "answer": 140,
+      "tolerance": 0.02,
+      "unit": "V",
+      "explanation": "E at 600 rpm = 208·600/800 = 156 V; I_a = −160 A; V = 156 − 160·(0.06+0.04) = 140 V.",
+      "source": "Lecture7 Example 5.3"
+    },
+    {
+      "id": "ECEN3011-040",
+      "topic": "DC motor drives",
+      "difficulty": 2,
+      "type": "numeric",
+      "text": "A 230 V, 960 rpm, 200 A motor (R_a = 0.02 Ω) is chopper-fed from 230 V. Find the duty ratio for motoring at rated torque and 350 rpm.",
+      "answer": 0.3756,
+      "tolerance": 0.01,
+      "unit": "",
+      "explanation": "E = (230−4)·350/960 = 82.4 V; V_a = 82.4 + 4 = 86.4 V; δ = 86.4/230 ≈ 0.3756.",
+      "source": "Lecture8 Example 5.19"
+    },
+    {
+      "id": "ECEN3011-041",
+      "topic": "DC motor drives",
+      "difficulty": 3,
+      "type": "numeric",
+      "text": "A 200 V, 875 rpm, 150 A motor (R_a = 0.06 Ω) is fed by a single-phase fully-controlled rectifier on 220 V. Find α for rated torque at 750 rpm (degrees).",
+      "answer": 29.31,
+      "tolerance": 0.02,
+      "unit": "°",
+      "explanation": "E = 191·750/875 = 163.7 V; V_a = 172.7 V = (2·311.1/π)cos α, so α ≈ 29.3°.",
+      "source": "Lecture7 Example 5.13"
+    },
+    {
+      "id": "ECEN3011-042",
+      "topic": "DC motor drives",
+      "difficulty": 2,
+      "type": "numeric",
+      "text": "A three-phase fully-controlled bridge on a 440 V (line) supply feeds a DC motor in continuous conduction. Find the average armature voltage at α = 30° (V).",
+      "answer": 514.6,
+      "tolerance": 0.02,
+      "unit": "V",
+      "explanation": "V_a = (3V_m/π)cos α with V_m = √2·440, i.e. 1.35·440·cos30° ≈ 515 V.",
+      "source": "Lecture8 three-phase rectifier drives"
+    },
+    {
+      "id": "ECEN3011-043",
+      "topic": "DC motor drives",
+      "difficulty": 2,
+      "type": "mcq",
+      "text": "In a circulating-current dual converter, how are the firing angles of the two converters related?",
+      "options": [
+        "α_A + α_B = 180°",
+        "α_A + α_B = 90°",
+        "α_A − α_B = 180°",
+        "α_A = α_B"
+      ],
+      "answer": 0,
+      "explanation": "Their average voltages must be equal and opposite in sign: cos α_A = −cos α_B, so α_A + α_B = 180°.",
+      "source": "Lecture8 dual converter"
+    },
+    {
+      "id": "ECEN3011-044",
+      "topic": "DC motor drives",
+      "difficulty": 2,
+      "type": "mcq",
+      "text": "A single-phase fully-controlled rectifier drive (no current reversal) can operate in which quadrants?",
+      "options": [
+        "I and II",
+        "I (α < 90°) and IV (α > 90°)",
+        "All four",
+        "I and III"
+      ],
+      "answer": 1,
+      "explanation": "Armature current stays positive; voltage reverses for α > 90°, giving forward motoring and reverse (regenerative) braking with an active load.",
+      "source": "Lecture7 fully-controlled rectifier"
+    },
+    {
+      "id": "ECEN3011-045",
+      "topic": "DC motor drives",
+      "difficulty": 3,
+      "type": "mcq",
+      "text": "In a rectifier-fed DC drive, what is a consequence of discontinuous armature conduction at light load?",
+      "options": [
+        "Torque rises with speed",
+        "Speed becomes exactly constant",
+        "Speed rises sharply as torque falls, giving poor speed regulation",
+        "The rectifier output becomes pure DC"
+      ],
+      "answer": 2,
+      "explanation": "During zero-current intervals the terminal voltage equals the back EMF, raising average voltage; adding armature inductance reduces this region.",
+      "source": "Lecture7 discontinuous conduction"
+    },
+    {
+      "id": "ECEN3011-046",
+      "topic": "DC motor drives",
+      "difficulty": 1,
+      "type": "mcq",
+      "text": "For an ideal step-down chopper feeding a DC motor from source V with duty ratio δ, the average armature voltage is:",
+      "options": [
+        "(1−δ)·V",
+        "V/(1−δ)",
+        "V/δ",
+        "δ·V"
+      ],
+      "answer": 3,
+      "explanation": "The switch connects the motor to the source for a fraction δ of each period, so V_a = δV.",
+      "source": "Lecture8 chopper control"
+    },
+    {
+      "id": "ECEN3011-047",
+      "topic": "Induction motor drives",
+      "difficulty": 1,
+      "type": "mcq",
+      "text": "Star-delta starting of an induction motor reduces starting line current and starting torque to:",
+      "options": [
+        "One half",
+        "One ninth",
+        "One third of their direct-on-line values",
+        "√3 times"
+      ],
+      "answer": 2,
+      "explanation": "Phase voltage drops by √3, so phase current drops by √3 and line current by 3; torque ∝ V² also drops to 1/3.",
+      "source": "Lecture11 starting"
+    },
+    {
+      "id": "ECEN3011-048",
+      "topic": "Induction motor drives",
+      "difficulty": 2,
+      "type": "mcq",
+      "text": "Which induction motor speed-control methods apply only to wound-rotor machines?",
+      "options": [
+        "Rotor resistance control and slip power recovery",
+        "Pole changing and stator voltage control",
+        "Stator voltage control and eddy-current coupling",
+        "Supply frequency control"
+      ],
+      "answer": 0,
+      "explanation": "Both need access to rotor circuits via slip rings; pole changing is for squirrel-cage motors.",
+      "source": "Lecture12 speed control methods"
+    },
+    {
+      "id": "ECEN3011-049",
+      "topic": "Induction motor drives",
+      "difficulty": 2,
+      "type": "mcq",
+      "text": "Stator voltage control of an induction motor is mainly suitable for:",
+      "options": [
+        "Constant-torque hoists at low speed",
+        "Precision positioning drives",
+        "Speeds above synchronous speed",
+        "Fan and pump drives using high-slip motors"
+      ],
+      "answer": 3,
+      "explanation": "Torque ∝ V², and efficiency ≈ (1 − s) falls as speed drops, which is acceptable for fan/pump loads whose torque falls with speed.",
+      "source": "Lecture12 stator voltage control"
+    },
+    {
+      "id": "ECEN3011-050",
+      "topic": "Induction motor drives",
+      "difficulty": 2,
+      "type": "mcq",
+      "text": "In variable-frequency control, what is done above base speed?",
+      "options": [
+        "Frequency is reduced",
+        "Frequency is increased at constant (rated) voltage, weakening the flux",
+        "Voltage is increased above rated",
+        "V/f is kept constant"
+      ],
+      "answer": 1,
+      "explanation": "Below base speed V/f is constant for constant flux; above base speed V is limited, so flux and maximum torque fall.",
+      "source": "Lecture12 variable frequency control"
+    },
+    {
+      "id": "ECEN3011-051",
+      "topic": "Induction motor drives",
+      "difficulty": 3,
+      "type": "mcq",
+      "text": "When an induction motor runs at slip s on an unbalanced supply, the negative-sequence component sees a slip of:",
+      "options": [
+        "0, so it produces no current",
+        "2 − s, producing a braking torque and extra rotor heating",
+        "s, adding to the motoring torque",
+        "1 − s, with no effect on torque"
+      ],
+      "answer": 1,
+      "explanation": "The negative-sequence field rotates opposite to the rotor, so slip is 2 − s; its torque opposes motion and its high-frequency currents heat the rotor.",
+      "source": "Lecture11 unbalanced supply"
+    },
+    {
+      "id": "ECEN3011-052",
+      "topic": "Induction motor drives",
+      "difficulty": 2,
+      "type": "mcq",
+      "text": "An induction motor can regenerate (return power to the supply) only when:",
+      "options": [
+        "Its rotor speed exceeds synchronous speed (negative slip)",
+        "Its supply is disconnected",
+        "Its slip equals 1",
+        "It runs below synchronous speed with rated voltage"
+      ],
+      "answer": 0,
+      "explanation": "With s < 0 the machine operates as a generator; variable frequency allows regenerative braking down to low speeds.",
+      "source": "Lecture11 braking"
+    },
+    {
+      "id": "ECEN3011-053",
+      "topic": "Induction motor drives",
+      "difficulty": 3,
+      "type": "numeric",
+      "text": "A motor (R_s = R_r′ = 1 Ω, X_s = X_r′ = 2 Ω, magnetizing branch neglected) runs at 5% slip and is plugged. Find initial braking current / full-load current.",
+      "answer": 4.999,
+      "tolerance": 0.02,
+      "unit": "",
+      "explanation": "Plugging slip = 2 − s = 1.95. |Z| = √((1+20)²+4²) = 21.38 vs √((1+0.513)²+4²) = 4.28 Ω, ratio ≈ 5.00.",
+      "source": "Lecture11 Example 6.4"
+    },
+    {
+      "id": "ECEN3011-054",
+      "topic": "Induction motor drives",
+      "difficulty": 2,
+      "type": "numeric",
+      "text": "A six-step (stepped-wave) inverter has a 540 V DC link. What is the rms fundamental phase voltage it applies to a star-connected motor (V)?",
+      "answer": 243.1,
+      "tolerance": 0.02,
+      "unit": "V",
+      "explanation": "Fundamental phase rms = √2·V_d/π ≈ 0.45·540 ≈ 243.1 V.",
+      "source": "Lecture12 voltage source inverter control"
+    }
+  ]
+}

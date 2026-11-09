@@ -40,6 +40,15 @@ namespace Cypher.Systems
             Changed?.Invoke(unbanked, banked);
         }
 
+        /// <summary>Study rewards go straight to the bank: they are earned safely, not on the street.</summary>
+        public void AddBanked(int amount)
+        {
+            if (amount <= 0)
+                return;
+            banked += amount;
+            Changed?.Invoke(unbanked, banked);
+        }
+
         public void BankAll()
         {
             banked += unbanked;

@@ -1,0 +1,818 @@
+{
+  "code": "MATH2000",
+  "title": "Engineering Mathematics I",
+  "topics": [
+    "Functions of several variables and limits",
+    "Partial derivatives and tangent planes",
+    "Chain rule and directional derivatives",
+    "Extrema and Lagrange multipliers",
+    "Double integrals and polar coordinates",
+    "Triple integrals in cylindrical and spherical coordinates",
+    "Change of variables and Jacobians",
+    "Vector fields and line integrals",
+    "Green's theorem",
+    "Surface integrals, divergence and Stokes' theorems"
+  ],
+  "questions": [
+    {
+      "id": "MATH2000-001",
+      "topic": "Functions of several variables and limits",
+      "difficulty": 1,
+      "type": "mcq",
+      "text": "What is the natural domain of f(x, y) = √(4 − x² − y²)?",
+      "options": [
+        "All of R² except the origin",
+        "The closed disk x² + y² ≤ 4",
+        "The open disk x² + y² < 4",
+        "The circle x² + y² = 4"
+      ],
+      "answer": 1,
+      "explanation": "The square root needs 4 − x² − y² ≥ 0, i.e. x² + y² ≤ 4, which includes the boundary circle.",
+      "source": "Lecture Note 12.1 Domain and range of functions"
+    },
+    {
+      "id": "MATH2000-002",
+      "topic": "Functions of several variables and limits",
+      "difficulty": 1,
+      "type": "mcq",
+      "text": "The level curves f(x, y) = c of f(x, y) = x² + y² (for c > 0) are:",
+      "options": [
+        "Parabolas",
+        "Circles centred at the origin",
+        "Hyperbolas",
+        "Parallel straight lines"
+      ],
+      "answer": 1,
+      "explanation": "x² + y² = c is a circle of radius √c; the graph z = x² + y² is a paraboloid whose horizontal slices are these circles.",
+      "source": "Lecture Note 12.2 Graphs and level curves"
+    },
+    {
+      "id": "MATH2000-003",
+      "topic": "Functions of several variables and limits",
+      "difficulty": 2,
+      "type": "mcq",
+      "text": "Does lim (x,y)→(0,0) of xy/(x² + y²) exist?",
+      "options": [
+        "Yes, it equals 1",
+        "No: along y = mx the value is m/(1 + m²), which depends on m",
+        "Yes, it equals 0",
+        "Yes, it equals 1/2"
+      ],
+      "answer": 1,
+      "explanation": "Along y = mx the function is constant m/(1 + m²): 0 on the axes, 1/2 on y = x. Different paths give different values, so the limit does not exist.",
+      "source": "Lecture Note 12.3 Limits: path test"
+    },
+    {
+      "id": "MATH2000-004",
+      "topic": "Functions of several variables and limits",
+      "difficulty": 2,
+      "type": "mcq",
+      "text": "Evaluate lim (x,y)→(0,0) of x²y/(x² + y²).",
+      "options": [
+        "1/2",
+        "0",
+        "1",
+        "Does not exist"
+      ],
+      "answer": 1,
+      "explanation": "In polar form the expression is r·cos²θ·sinθ, whose absolute value is ≤ r → 0 independently of θ (squeeze theorem).",
+      "source": "Lecture Note 12.3 Limits via polar coordinates"
+    },
+    {
+      "id": "MATH2000-005",
+      "topic": "Functions of several variables and limits",
+      "difficulty": 1,
+      "type": "mcq",
+      "text": "Find lim (x,y)→(1,2) of 2x⁴y² − 7xy + 4x²y³ − 5.",
+      "options": [
+        "7",
+        "35",
+        "21",
+        "−5"
+      ],
+      "answer": 2,
+      "explanation": "Polynomials are continuous, so substitute: 2·1·4 − 7·2 + 4·1·8 − 5 = 8 − 14 + 32 − 5 = 21.",
+      "source": "Lecture Note 12.3 Rules for finding limits"
+    },
+    {
+      "id": "MATH2000-006",
+      "topic": "Partial derivatives and tangent planes",
+      "difficulty": 1,
+      "type": "mcq",
+      "text": "For f(x, y) = x²y³, what is ∂f/∂x?",
+      "options": [
+        "2xy³ + 3x²y²",
+        "3x²y²",
+        "x²·3y²",
+        "2xy³"
+      ],
+      "answer": 3,
+      "explanation": "Treat y as a constant and differentiate with respect to x: ∂(x²)/∂x · y³ = 2xy³.",
+      "source": "Lecture Note 12.4 Rules for finding partial derivatives"
+    },
+    {
+      "id": "MATH2000-007",
+      "topic": "Partial derivatives and tangent planes",
+      "difficulty": 2,
+      "type": "mcq",
+      "text": "For f(x, y) = x²y³ + sin(xy), what is f_x(1, π)?",
+      "options": [
+        "3π² − 1 ≈ 28.6",
+        "2π³ ≈ 62.0",
+        "2π³ + π ≈ 65.2",
+        "2π³ − π ≈ 58.9"
+      ],
+      "answer": 3,
+      "explanation": "f_x = 2xy³ + y·cos(xy). At (1, π): 2π³ + π·cos π = 2π³ − π ≈ 58.9.",
+      "source": "Lecture Note 12.4 Partial derivatives"
+    },
+    {
+      "id": "MATH2000-008",
+      "topic": "Partial derivatives and tangent planes",
+      "difficulty": 2,
+      "type": "mcq",
+      "text": "What is the tangent plane to z = x² + y² at the point (1, 2, 5)?",
+      "options": [
+        "z = x + 2y + 2",
+        "z = 2x + 4y",
+        "z = 2x + 4y + 5",
+        "z = 2x + 4y − 5"
+      ],
+      "answer": 3,
+      "explanation": "z = f(a,b) + f_x(a,b)(x − a) + f_y(a,b)(y − b) = 5 + 2(x − 1) + 4(y − 2) = 2x + 4y − 5.",
+      "source": "Lecture Note 12.4 Tangent planes"
+    },
+    {
+      "id": "MATH2000-009",
+      "topic": "Partial derivatives and tangent planes",
+      "difficulty": 3,
+      "type": "numeric",
+      "text": "Use the differential of f(x, y) = √(x² + y²) at (3, 4) to approximate f(3.02, 3.97).",
+      "answer": 4.988,
+      "tolerance": 0.001,
+      "explanation": "f(3,4) = 5, f_x = x/f = 0.6, f_y = y/f = 0.8. df = 0.6(0.02) + 0.8(−0.03) = −0.012, so f ≈ 4.988 (exact value 4.9881).",
+      "source": "Lecture Note 12.6 Linear approximation and differentials"
+    },
+    {
+      "id": "MATH2000-010",
+      "topic": "Partial derivatives and tangent planes",
+      "difficulty": 1,
+      "type": "mcq",
+      "text": "Under what condition does f_xy = f_yx hold (Clairaut's theorem)?",
+      "options": [
+        "When the mixed second partial derivatives are continuous near the point",
+        "Always, for every function",
+        "Only for polynomials",
+        "Only when f_x = f_y"
+      ],
+      "answer": 0,
+      "explanation": "Continuity of f_xy and f_yx on a neighbourhood guarantees equality; for pathological functions with discontinuous mixed partials they can differ.",
+      "source": "Lecture Note 12.4 Higher-order partial derivatives"
+    },
+    {
+      "id": "MATH2000-011",
+      "topic": "Partial derivatives and tangent planes",
+      "difficulty": 2,
+      "type": "numeric",
+      "text": "For f(x, y) = x³y² + x·e^y, compute f_xy(1, 0).",
+      "answer": 1,
+      "tolerance": 0.001,
+      "explanation": "f_x = 3x²y² + e^y, then f_xy = 6x²y + e^y. At (1, 0): 0 + 1 = 1.",
+      "source": "Lecture Note 12.4 Mixed partial derivatives"
+    },
+    {
+      "id": "MATH2000-012",
+      "topic": "Chain rule and directional derivatives",
+      "difficulty": 2,
+      "type": "mcq",
+      "text": "Find the directional derivative of f(x, y, z) = x²y + yz at (1, 2, 3) in the direction of v = (2, 1, 2).",
+      "options": [
+        "8",
+        "12/3",
+        "16",
+        "16/3"
+      ],
+      "answer": 3,
+      "explanation": "∇f = (2xy, x² + z, y) = (4, 4, 2) at the point. Unit vector u = (2, 1, 2)/3, so D_u f = (8 + 4 + 4)/3 = 16/3. Forgetting to normalise v gives 16.",
+      "source": "Lecture Note 12.8 Directional derivatives"
+    },
+    {
+      "id": "MATH2000-013",
+      "topic": "Chain rule and directional derivatives",
+      "difficulty": 1,
+      "type": "mcq",
+      "text": "At a point where ∇f ≠ 0, in which direction does f increase most rapidly, and at what rate?",
+      "options": [
+        "In the direction of −∇f, at rate |∇f|",
+        "Along the x-axis, at rate f_x",
+        "Perpendicular to ∇f, at rate |∇f|",
+        "In the direction of ∇f, at rate |∇f|"
+      ],
+      "answer": 3,
+      "explanation": "D_u f = ∇f·u = |∇f|cos θ, which is largest (= |∇f|) when u points along ∇f.",
+      "source": "Lecture Note 12.8 Gradient vector"
+    },
+    {
+      "id": "MATH2000-014",
+      "topic": "Chain rule and directional derivatives",
+      "difficulty": 1,
+      "type": "mcq",
+      "text": "How is the gradient ∇f(P) related to the level surface f = c through P?",
+      "options": [
+        "It is parallel to the z-axis",
+        "It has no fixed relation",
+        "It is normal (perpendicular) to the level surface",
+        "It is tangent to the level surface"
+      ],
+      "answer": 2,
+      "explanation": "Along any curve on the level surface f stays constant, so ∇f·r'(t) = 0: the gradient is orthogonal to every tangent direction. This gives tangent-plane normals.",
+      "source": "Lecture Note 12.8 Gradient and level surfaces"
+    },
+    {
+      "id": "MATH2000-015",
+      "topic": "Chain rule and directional derivatives",
+      "difficulty": 2,
+      "type": "mcq",
+      "text": "z = x²y with x = t² and y = t³. Using the chain rule, what is dz/dt at t = 1?",
+      "options": [
+        "7",
+        "4",
+        "3",
+        "5"
+      ],
+      "answer": 0,
+      "explanation": "dz/dt = z_x·x' + z_y·y' = 2xy·2t + x²·3t² = 4 + 3 = 7 at t = 1 (check: z = t⁷).",
+      "source": "Lecture Note 12.7 Chain rule"
+    },
+    {
+      "id": "MATH2000-016",
+      "topic": "Chain rule and directional derivatives",
+      "difficulty": 3,
+      "type": "numeric",
+      "text": "z = e^x·sin y with x = st² and y = s²t. Compute ∂z/∂s at (s, t) = (1, 1).",
+      "answer": 5.22474,
+      "tolerance": 0.01,
+      "explanation": "∂z/∂s = z_x·x_s + z_y·y_s = e^x sin y·t² + e^x cos y·2st. At s = t = 1: x = y = 1, so e(sin 1 + 2cos 1) ≈ 5.225.",
+      "source": "Lecture Note 12.7 Chain rule with two parameters"
+    },
+    {
+      "id": "MATH2000-017",
+      "topic": "Chain rule and directional derivatives",
+      "difficulty": 3,
+      "type": "mcq",
+      "text": "The curve x³ + y³ = 6xy passes through (3, 3). What is dy/dx there?",
+      "options": [
+        "Undefined",
+        "−1",
+        "1",
+        "0"
+      ],
+      "answer": 1,
+      "explanation": "With F = x³ + y³ − 6xy, dy/dx = −F_x/F_y = −(3x² − 6y)/(3y² − 6x) = −(27 − 18)/(27 − 18) = −1.",
+      "source": "Lecture Note 12.7 Implicit differentiation"
+    },
+    {
+      "id": "MATH2000-018",
+      "topic": "Extrema and Lagrange multipliers",
+      "difficulty": 1,
+      "type": "mcq",
+      "text": "A critical point of a differentiable function f(x, y) is a point where:",
+      "options": [
+        "f_x = f_y",
+        "∇f = 0, i.e. f_x = 0 and f_y = 0",
+        "f = 0",
+        "f_xx = 0"
+      ],
+      "answer": 1,
+      "explanation": "Interior local extrema of a differentiable function can only occur where both partials vanish (or where a partial fails to exist); not every critical point is an extremum.",
+      "source": "Lecture Note 12.5 Critical points"
+    },
+    {
+      "id": "MATH2000-019",
+      "topic": "Extrema and Lagrange multipliers",
+      "difficulty": 2,
+      "type": "mcq",
+      "text": "At a critical point, f_xx = 2, f_yy = −3 and f_xy = 1. What does the second-derivative test give?",
+      "options": [
+        "A local maximum, since f_yy < 0",
+        "A local minimum, since f_xx > 0",
+        "A saddle point, since D = f_xx·f_yy − f_xy² = −7 < 0",
+        "The test is inconclusive since D = 0"
+      ],
+      "answer": 2,
+      "explanation": "D = (2)(−3) − 1² = −7. D < 0 means a saddle; D > 0 with f_xx > 0 is a minimum, with f_xx < 0 a maximum; D = 0 is inconclusive.",
+      "source": "Lecture Note 12.10 Second derivative test"
+    },
+    {
+      "id": "MATH2000-020",
+      "topic": "Extrema and Lagrange multipliers",
+      "difficulty": 1,
+      "type": "mcq",
+      "text": "According to the extreme value theorem, a continuous function f(x, y) is guaranteed to attain a global maximum and minimum on a set S when S is:",
+      "options": [
+        "Bounded but not closed",
+        "Any non-empty set",
+        "Closed and bounded",
+        "Open"
+      ],
+      "answer": 2,
+      "explanation": "Closed + bounded (compact) is needed: e.g. f = x on the open disk has no maximum. Global extrema are found among interior critical points and boundary extrema.",
+      "source": "Lecture Note 12.5 Existence theorem; strategy for global extrema"
+    },
+    {
+      "id": "MATH2000-021",
+      "topic": "Extrema and Lagrange multipliers",
+      "difficulty": 3,
+      "type": "numeric",
+      "text": "f(x, y) = x³ + y³ − 3xy has critical points at (0, 0) and (1, 1). What is the value of its local minimum?",
+      "answer": -1,
+      "tolerance": 0.001,
+      "explanation": "f_xx = 6x, f_yy = 6y, f_xy = −3. At (0,0) D = −9 < 0 (saddle). At (1,1) D = 36 − 9 = 27 > 0 with f_xx = 6 > 0, a local min with f = 1 + 1 − 3 = −1.",
+      "source": "Lecture Note 12.10 Classify critical points"
+    },
+    {
+      "id": "MATH2000-022",
+      "topic": "Extrema and Lagrange multipliers",
+      "difficulty": 3,
+      "type": "numeric",
+      "text": "Using Lagrange multipliers, find the minimum of x² + y² + z² subject to x + 2y + 2z = 9.",
+      "answer": 9,
+      "tolerance": 0.001,
+      "explanation": "∇f = λ∇g gives (2x, 2y, 2z) = λ(1, 2, 2), so (x, y, z) = (1, 2, 2)t. Substituting: 9t = 9, t = 1, point (1, 2, 2) and f = 1 + 4 + 4 = 9 (the squared distance from the origin to the plane).",
+      "source": "Lecture Note 12.9 Lagrange multipliers"
+    },
+    {
+      "id": "MATH2000-023",
+      "topic": "Extrema and Lagrange multipliers",
+      "difficulty": 2,
+      "type": "mcq",
+      "text": "What is the maximum of f(x, y) = x + 2y on the circle x² + y² = 5?",
+      "options": [
+        "√5",
+        "10",
+        "5",
+        "3"
+      ],
+      "answer": 2,
+      "explanation": "Lagrange: (1, 2) = λ(2x, 2y) so y = 2x; then 5x² = 5 gives (1, 2) with f = 5 (the minimum −5 is at (−1, −2)).",
+      "source": "Lecture Note 12.9 Lagrange multipliers"
+    },
+    {
+      "id": "MATH2000-024",
+      "topic": "Double integrals and polar coordinates",
+      "difficulty": 2,
+      "type": "mcq",
+      "text": "Evaluate ∫[0,1] ∫[0,2] (x + y) dy dx.",
+      "options": [
+        "3",
+        "4",
+        "1.5",
+        "2"
+      ],
+      "answer": 0,
+      "explanation": "Inner: ∫[0,2] (x + y) dy = 2x + 2. Outer: ∫[0,1] (2x + 2) dx = 1 + 2 = 3.",
+      "source": "Lecture Note 13.1–13.2 Iterated integrals"
+    },
+    {
+      "id": "MATH2000-025",
+      "topic": "Double integrals and polar coordinates",
+      "difficulty": 2,
+      "type": "mcq",
+      "text": "Reverse the order of integration in ∫[0,1] ∫[x,1] f(x, y) dy dx.",
+      "options": [
+        "∫[0,1] ∫[0,1] f(x, y) dx dy",
+        "∫[0,1] ∫[0,y] f(x, y) dx dy",
+        "∫[x,1] ∫[0,1] f(x, y) dx dy",
+        "∫[0,1] ∫[y,1] f(x, y) dx dy"
+      ],
+      "answer": 1,
+      "explanation": "The region is the triangle 0 ≤ x ≤ y ≤ 1. For fixed y, x runs from 0 to y, and y runs from 0 to 1.",
+      "source": "Lecture Note 13.3 Interchange of order of integration"
+    },
+    {
+      "id": "MATH2000-026",
+      "topic": "Double integrals and polar coordinates",
+      "difficulty": 3,
+      "type": "numeric",
+      "text": "Evaluate ∫[0,1] ∫[x,1] e^(y²) dy dx by reversing the order of integration.",
+      "answer": 0.859141,
+      "tolerance": 0.01,
+      "explanation": "e^(y²) has no elementary antiderivative, so integrate x first: ∫[0,1] ∫[0,y] e^(y²) dx dy = ∫[0,1] y·e^(y²) dy = (e − 1)/2 ≈ 0.8591.",
+      "source": "Lecture Note 13.3 Changing the order of integration"
+    },
+    {
+      "id": "MATH2000-027",
+      "topic": "Double integrals and polar coordinates",
+      "difficulty": 1,
+      "type": "mcq",
+      "text": "When converting a double integral to polar coordinates, dA becomes:",
+      "options": [
+        "dr dθ",
+        "r sin θ dr dθ",
+        "r² dr dθ",
+        "r dr dθ"
+      ],
+      "answer": 3,
+      "explanation": "A small polar rectangle has sides dr and r·dθ, so dA = r dr dθ; the factor r is the Jacobian of (r, θ) → (x, y).",
+      "source": "Lecture Note 13.4 Polar coordinates"
+    },
+    {
+      "id": "MATH2000-028",
+      "topic": "Double integrals and polar coordinates",
+      "difficulty": 2,
+      "type": "numeric",
+      "text": "Evaluate the double integral of e^(−(x² + y²)) over the disk x² + y² ≤ 4.",
+      "answer": 3.08405,
+      "tolerance": 0.01,
+      "explanation": "In polar coordinates: ∫[0,2π] ∫[0,2] e^(−r²) r dr dθ = 2π·½(1 − e^(−4)) = π(1 − e^(−4)) ≈ 3.0841.",
+      "source": "Lecture Note 13.4 Double integrals in polar coordinates"
+    },
+    {
+      "id": "MATH2000-029",
+      "topic": "Double integrals and polar coordinates",
+      "difficulty": 3,
+      "type": "mcq",
+      "text": "A uniform lamina occupies the quarter disk x² + y² ≤ 1, x ≥ 0, y ≥ 0. What is the x-coordinate of its centroid?",
+      "options": [
+        "1/2",
+        "π/4 ≈ 0.785",
+        "4/(3π) ≈ 0.424",
+        "2/π ≈ 0.637"
+      ],
+      "answer": 2,
+      "explanation": "Area = π/4. Moment ∬x dA = ∫[0,π/2]∫[0,1] r cos θ·r dr dθ = 1/3. x̄ = (1/3)/(π/4) = 4/(3π) ≈ 0.424.",
+      "source": "Lecture Note 13.5 Applications of double integrals"
+    },
+    {
+      "id": "MATH2000-030",
+      "topic": "Triple integrals in cylindrical and spherical coordinates",
+      "difficulty": 2,
+      "type": "numeric",
+      "text": "Find the volume of the tetrahedron bounded by the coordinate planes and the plane x + 2y + 3z = 6.",
+      "answer": 6,
+      "tolerance": 0.001,
+      "explanation": "Intercepts are 6, 3 and 2, so V = (1/6)·6·3·2 = 6. Equivalently ∭ dV = ∫[0,6]∫[0,(6−x)/2] (6 − x − 2y)/3 dy dx.",
+      "source": "Lecture Note 13.6 Triple integrals: computing volume"
+    },
+    {
+      "id": "MATH2000-031",
+      "topic": "Triple integrals in cylindrical and spherical coordinates",
+      "difficulty": 1,
+      "type": "mcq",
+      "text": "In cylindrical coordinates (r, θ, z), the volume element dV is:",
+      "options": [
+        "dz dr dθ",
+        "r² dz dr dθ",
+        "r dz dr dθ",
+        "r sin θ dz dr dθ"
+      ],
+      "answer": 2,
+      "explanation": "Cylindrical coordinates are polar coordinates plus z, so the Jacobian is r.",
+      "source": "Lecture Note 13.7 Cylindrical coordinates"
+    },
+    {
+      "id": "MATH2000-032",
+      "topic": "Triple integrals in cylindrical and spherical coordinates",
+      "difficulty": 1,
+      "type": "mcq",
+      "text": "In spherical coordinates (ρ, φ, θ) with φ measured from the positive z-axis, dV equals:",
+      "options": [
+        "ρ² cos φ dρ dφ dθ",
+        "ρ² dρ dφ dθ",
+        "ρ² sin φ dρ dφ dθ",
+        "ρ sin φ dρ dφ dθ"
+      ],
+      "answer": 2,
+      "explanation": "The Jacobian of x = ρ sin φ cos θ, y = ρ sin φ sin θ, z = ρ cos φ is ρ² sin φ.",
+      "source": "Lecture Note 13.7 Spherical coordinates and their Jacobian"
+    },
+    {
+      "id": "MATH2000-033",
+      "topic": "Triple integrals in cylindrical and spherical coordinates",
+      "difficulty": 3,
+      "type": "numeric",
+      "text": "Find the volume of the solid inside the sphere ρ = 2 and above the cone φ = π/4.",
+      "answer": 4.90747,
+      "tolerance": 0.01,
+      "explanation": "V = ∫[0,2π] ∫[0,π/4] ∫[0,2] ρ² sin φ dρ dφ dθ = 2π·(1 − √2/2)·(8/3) ≈ 4.907.",
+      "source": "Lecture Note 13.7 Triple integrals in spherical coordinates"
+    },
+    {
+      "id": "MATH2000-034",
+      "topic": "Triple integrals in cylindrical and spherical coordinates",
+      "difficulty": 2,
+      "type": "mcq",
+      "text": "Evaluate ∭ z dV over the solid cylinder x² + y² ≤ 1, 0 ≤ z ≤ 2.",
+      "options": [
+        "4π",
+        "2",
+        "π",
+        "2π"
+      ],
+      "answer": 3,
+      "explanation": "In cylindrical coordinates: ∫[0,2π] ∫[0,1] ∫[0,2] z·r dz dr dθ = 2π·(1/2)·2 = 2π.",
+      "source": "Lecture Note 13.7 Cylindrical coordinates"
+    },
+    {
+      "id": "MATH2000-035",
+      "topic": "Change of variables and Jacobians",
+      "difficulty": 1,
+      "type": "mcq",
+      "text": "In the change of variables x = x(u, v), y = y(u, v), the double integral transforms as ∬ f dx dy = ∬ f(x(u,v), y(u,v)) · ? du dv. What is the missing factor?",
+      "options": [
+        "x_u + y_v",
+        "|∂(x, y)/∂(u, v)|, the absolute value of the Jacobian determinant",
+        "1",
+        "∂(u, v)/∂(x, y)"
+      ],
+      "answer": 1,
+      "explanation": "The Jacobian measures how a small du dv rectangle is stretched into an area element in the xy-plane; its absolute value is used because area is positive.",
+      "source": "Lecture Note 13.9 Change of variables in multiple integrals"
+    },
+    {
+      "id": "MATH2000-036",
+      "topic": "Change of variables and Jacobians",
+      "difficulty": 2,
+      "type": "numeric",
+      "text": "With u = x + y and v = x − y, what is |∂(x, y)/∂(u, v)|?",
+      "answer": 0.5,
+      "tolerance": 0.001,
+      "explanation": "∂(u, v)/∂(x, y) = det[[1, 1], [1, −1]] = −2, and the two Jacobians are reciprocals, so |∂(x, y)/∂(u, v)| = 1/2.",
+      "source": "Lecture Note 13.9 Jacobian; Inverse of Jacobian note"
+    },
+    {
+      "id": "MATH2000-037",
+      "topic": "Change of variables and Jacobians",
+      "difficulty": 2,
+      "type": "mcq",
+      "text": "How are the Jacobians ∂(x, y)/∂(u, v) and ∂(u, v)/∂(x, y) related (where both are defined)?",
+      "options": [
+        "Their product is −1",
+        "Their product is 1",
+        "Their sum is 0",
+        "They are equal"
+      ],
+      "answer": 1,
+      "explanation": "The Jacobian matrices of inverse maps are inverse matrices (chain rule gives the identity), so their determinants multiply to 1.",
+      "source": "Inverse of Jacobian note"
+    },
+    {
+      "id": "MATH2000-038",
+      "topic": "Change of variables and Jacobians",
+      "difficulty": 3,
+      "type": "numeric",
+      "text": "R is the parallelogram 0 ≤ x + y ≤ 2, 0 ≤ x − y ≤ 1. Evaluate ∬_R (x + y)² dA using u = x + y, v = x − y.",
+      "answer": 1.33333,
+      "tolerance": 0.01,
+      "explanation": "dA = ½ du dv. ∬ = ∫[0,1] ∫[0,2] u²·½ du dv = ½·(8/3)·1 = 4/3 ≈ 1.333.",
+      "source": "Lecture Note 13.9 Change of variables"
+    },
+    {
+      "id": "MATH2000-039",
+      "topic": "Change of variables and Jacobians",
+      "difficulty": 2,
+      "type": "mcq",
+      "text": "Using x = 3u, y = 2v, what is the area of the ellipse x²/9 + y²/4 ≤ 1?",
+      "options": [
+        "6π",
+        "36π",
+        "π",
+        "5π"
+      ],
+      "answer": 0,
+      "explanation": "The map sends the unit disk u² + v² ≤ 1 (area π) to the ellipse with Jacobian 3·2 = 6, so the area is 6π (= πab).",
+      "source": "Lecture Note 13.9 Change of variables"
+    },
+    {
+      "id": "MATH2000-040",
+      "topic": "Vector fields and line integrals",
+      "difficulty": 1,
+      "type": "mcq",
+      "text": "On a simply connected region of the plane, a C¹ field F = (P, Q) is conservative if and only if:",
+      "options": [
+        "∂P/∂y = ∂Q/∂x",
+        "∂P/∂x = ∂Q/∂y",
+        "P = Q",
+        "∂P/∂x + ∂Q/∂y = 0"
+      ],
+      "answer": 0,
+      "explanation": "If F = ∇f then P_y = f_xy = f_yx = Q_x; on a simply connected region the converse also holds, and a potential f can be found by integration.",
+      "source": "Lecture Note 14.3 Potential function"
+    },
+    {
+      "id": "MATH2000-041",
+      "topic": "Vector fields and line integrals",
+      "difficulty": 2,
+      "type": "numeric",
+      "text": "F = ∇f with f(x, y, z) = x²y + z. Compute ∫_C F·dr along any path from (0, 0, 0) to (1, 2, 3).",
+      "answer": 5,
+      "tolerance": 0.001,
+      "explanation": "Fundamental theorem of line integrals: ∫_C ∇f·dr = f(end) − f(start) = (1·2 + 3) − 0 = 5, independent of the path.",
+      "source": "Lecture Note 14.3 Fundamental theorem of line integrals"
+    },
+    {
+      "id": "MATH2000-042",
+      "topic": "Vector fields and line integrals",
+      "difficulty": 2,
+      "type": "numeric",
+      "text": "Evaluate the scalar line integral ∫_C (x + y) ds where C is the segment from (0, 0) to (3, 4).",
+      "answer": 17.5,
+      "tolerance": 0.001,
+      "explanation": "r(t) = (3t, 4t), 0 ≤ t ≤ 1, ds = |r'(t)| dt = 5 dt. ∫[0,1] 7t·5 dt = 35/2 = 17.5.",
+      "source": "Lecture Note 14.2 Line integral with respect to arc length (Type I)"
+    },
+    {
+      "id": "MATH2000-043",
+      "topic": "Vector fields and line integrals",
+      "difficulty": 2,
+      "type": "mcq",
+      "text": "Which function is a potential for F(x, y) = (2xy, x²)?",
+      "options": [
+        "f = x²y",
+        "F is not conservative",
+        "f = x²y + x²",
+        "f = 2x²y"
+      ],
+      "answer": 0,
+      "explanation": "∂P/∂y = 2x = ∂Q/∂x, so F is conservative. f = x²y gives f_x = 2xy and f_y = x², matching F.",
+      "source": "Lecture Note 14.3 Finding potential functions"
+    },
+    {
+      "id": "MATH2000-044",
+      "topic": "Vector fields and line integrals",
+      "difficulty": 3,
+      "type": "mcq",
+      "text": "Compute the work ∮_C F·dr of F = (−y, x) once counter-clockwise around the unit circle.",
+      "options": [
+        "−2π",
+        "0",
+        "2π",
+        "π"
+      ],
+      "answer": 2,
+      "explanation": "With r = (cos t, sin t), F·r' = sin²t + cos²t = 1, so the work is ∫[0,2π] 1 dt = 2π. Non-zero circulation shows F is not conservative.",
+      "source": "Lecture Note 14.2 Line integrals of vector fields (Type II)"
+    },
+    {
+      "id": "MATH2000-045",
+      "topic": "Vector fields and line integrals",
+      "difficulty": 1,
+      "type": "mcq",
+      "text": "For a continuous vector field on an open connected region, ∫_C F·dr is independent of path if and only if:",
+      "options": [
+        "∮ F·dr = 0 around every closed curve in the region",
+        "|F| = 1 everywhere",
+        "The curve C is a straight line",
+        "F is constant"
+      ],
+      "answer": 0,
+      "explanation": "If two paths share endpoints, their difference forms a closed loop; path independence ⇔ zero circulation on every closed curve ⇔ F is a gradient field.",
+      "source": "Lecture Note 14.3 Independence of path"
+    },
+    {
+      "id": "MATH2000-046",
+      "topic": "Green's theorem",
+      "difficulty": 1,
+      "type": "mcq",
+      "text": "Green's theorem for a positively oriented (counter-clockwise) simple closed curve C bounding R states ∮_C P dx + Q dy equals:",
+      "options": [
+        "∬_R (∂P/∂x + ∂Q/∂y) dA",
+        "∬_R (∂Q/∂x − ∂P/∂y) dA",
+        "∬_R (∂P/∂y − ∂Q/∂x) dA",
+        "0 for every field"
+      ],
+      "answer": 1,
+      "explanation": "Green's theorem converts circulation around C into the double integral of the scalar curl Q_x − P_y over the enclosed region.",
+      "source": "Lecture Note 14.4 Green's theorem"
+    },
+    {
+      "id": "MATH2000-047",
+      "topic": "Green's theorem",
+      "difficulty": 2,
+      "type": "numeric",
+      "text": "Use Green's theorem to evaluate ∮_C (x² − y) dx + (x + y²) dy, where C is the boundary of the square [0, 1]×[0, 1] traversed counter-clockwise.",
+      "answer": 2,
+      "tolerance": 0.001,
+      "explanation": "Q_x − P_y = 1 − (−1) = 2, so the integral is 2 × area = 2 × 1 = 2.",
+      "source": "Lecture Note 14.4 Green's theorem"
+    },
+    {
+      "id": "MATH2000-048",
+      "topic": "Green's theorem",
+      "difficulty": 3,
+      "type": "mcq",
+      "text": "Evaluate ∮_C (3y − e^(sin x)) dx + (7x + √(y⁴ + 1)) dy, where C is the circle x² + y² = 9 traversed counter-clockwise.",
+      "options": [
+        "36π",
+        "0",
+        "90π",
+        "12π"
+      ],
+      "answer": 0,
+      "explanation": "Direct parametrisation is hopeless, but Q_x − P_y = 7 − 3 = 4, so by Green the integral is 4 × area = 4·9π = 36π.",
+      "source": "Lecture Note 14.4 Green's theorem"
+    },
+    {
+      "id": "MATH2000-049",
+      "topic": "Green's theorem",
+      "difficulty": 2,
+      "type": "mcq",
+      "text": "Which line integral gives the area enclosed by a positively oriented simple closed curve C?",
+      "options": [
+        "∮_C (y dx + x dy)",
+        "½∮_C (y dy − x dx)",
+        "∮_C (x dx + y dy)",
+        "½∮_C (x dy − y dx)"
+      ],
+      "answer": 3,
+      "explanation": "With P = −y/2, Q = x/2 Green gives ∬(½ + ½) dA = area. x dx + y dy and y dx + x dy are exact, so their loop integrals are 0.",
+      "source": "Lecture Note 14.4 Area by Green's theorem"
+    },
+    {
+      "id": "MATH2000-050",
+      "topic": "Surface integrals, divergence and Stokes' theorems",
+      "difficulty": 1,
+      "type": "mcq",
+      "text": "The divergence theorem states that for a closed surface S with outward normal n enclosing solid T:",
+      "options": [
+        "∬_S F·n dS = ∭_T ∇·F dV",
+        "∬_S F·n dS = ∬_S (∇×F)·n dS",
+        "∬_S F·n dS = 0 for every field",
+        "∮_C F·dr = ∭_T ∇·F dV"
+      ],
+      "answer": 0,
+      "explanation": "The total outward flux through a closed surface equals the integral of the divergence (source density) over the enclosed volume.",
+      "source": "Lecture Note 14.6 Divergence theorem"
+    },
+    {
+      "id": "MATH2000-051",
+      "topic": "Surface integrals, divergence and Stokes' theorems",
+      "difficulty": 2,
+      "type": "numeric",
+      "text": "Use the divergence theorem to find the outward flux of F = (x, y, z) through the sphere x² + y² + z² = 4.",
+      "answer": 100.531,
+      "tolerance": 0.01,
+      "explanation": "∇·F = 3, so flux = 3 × volume = 3·(4/3)π·2³ = 32π ≈ 100.53.",
+      "source": "Lecture Note 14.6 Divergence theorem"
+    },
+    {
+      "id": "MATH2000-052",
+      "topic": "Surface integrals, divergence and Stokes' theorems",
+      "difficulty": 2,
+      "type": "mcq",
+      "text": "What is the area of the part of the plane z = 2x + 2y lying above the unit square 0 ≤ x, y ≤ 1?",
+      "options": [
+        "9",
+        "1",
+        "3",
+        "√5"
+      ],
+      "answer": 2,
+      "explanation": "Surface area = ∬ √(1 + z_x² + z_y²) dA = ∬ √(1 + 4 + 4) dA = 3 × 1 = 3.",
+      "source": "Lecture Note 13.8 Surface area"
+    },
+    {
+      "id": "MATH2000-053",
+      "topic": "Surface integrals, divergence and Stokes' theorems",
+      "difficulty": 1,
+      "type": "mcq",
+      "text": "Stokes' theorem relates the circulation of F around the boundary curve C of an oriented surface S to:",
+      "options": [
+        "The flux of F itself through S",
+        "The line integral of ∇·F along C",
+        "The volume integral of ∇·F",
+        "The flux of curl F through S: ∬_S (∇×F)·n dS"
+      ],
+      "answer": 3,
+      "explanation": "∮_C F·dr = ∬_S (∇×F)·n dS, with C oriented by the right-hand rule relative to n. Green's theorem is the planar special case.",
+      "source": "Lecture Note 14.7 Stokes' theorem"
+    },
+    {
+      "id": "MATH2000-054",
+      "topic": "Surface integrals, divergence and Stokes' theorems",
+      "difficulty": 2,
+      "type": "mcq",
+      "text": "For a scalar function f and vector field G with continuous second partial derivatives, which identities hold?",
+      "options": [
+        "∇×(∇f) = 0 and ∇·(∇×G) = 0",
+        "∇×(∇f) = ∇f",
+        "∇·(∇×G) = |G|²",
+        "∇·(∇f) = 0 and ∇×(∇×G) = 0"
+      ],
+      "answer": 0,
+      "explanation": "Both follow from equality of mixed partials. ∇·∇f is the Laplacian, which is generally non-zero. These identities explain why gradient fields are irrotational.",
+      "source": "Lecture Note 14.5–14.7 Vector calculus identities"
+    },
+    {
+      "id": "MATH2000-055",
+      "topic": "Surface integrals, divergence and Stokes' theorems",
+      "difficulty": 3,
+      "type": "numeric",
+      "text": "Find the outward flux of F = (x³, y³, z³) through the unit sphere x² + y² + z² = 1.",
+      "answer": 7.53982,
+      "tolerance": 0.01,
+      "explanation": "∇·F = 3(x² + y² + z²) = 3ρ². Flux = ∫[0,2π]∫[0,π]∫[0,1] 3ρ²·ρ² sin φ dρ dφ dθ = 3·(1/5)·2·2π = 12π/5 ≈ 7.540.",
+      "source": "Lecture Note 14.6 Divergence theorem with spherical coordinates"
+    }
+  ]
+}

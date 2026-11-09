@@ -38,7 +38,83 @@ namespace Cypher.Systems
 
             running = true;
             mm.SetStep(Ch1Step.HuntWaves);
-            StartCoroutine(Run());
+            if (mm.Chapter == 2)
+            {
+                MoveToLibraryLawn();
+                StartCoroutine(RunChapter2());
+            }
+            else
+            {
+                StartCoroutine(Run());
+            }
+        }
+
+        // ------------------------------------------------------------------ chapter 2: the Library lawn
+
+        // Lawn east of the Library (E2) relative to the E22 fountain plaza: 153 m north, 232 m east.
+        static readonly Vector3 LawnFromPlaza = new Vector3(232f, 0f, 153f);
+
+        void MoveToLibraryLawn()
+        {
+            var marker = GameObject.Find("Ch2_LibraryLawn");
+            plazaCenter = marker != null ? marker.transform.position : plazaCenter + LawnFromPlaza;
+            plazaCenter = Ground(plazaCenter);
+            if (!FindPlayer()) return;
+            var cc = player.GetComponent<CharacterController>();
+            if (cc != null) cc.enabled = false;
+            player.position = Ground(plazaCenter + new Vector3(-10f, 0f, -12f)) + Vector3.up * 0.2f;
+            player.rotation = Quaternion.LookRotation(CombatTargets.Flat(plazaCenter - player.position).normalized + Vector3.forward * 1e-4f);
+            if (cc != null) cc.enabled = true;
+        }
+
+        IEnumerator RunChapter2()
+        {
+            var mm = MissionManager.Instance;
+            yield return new WaitForSeconds(1.2f);
+            yield return Say("night");
+
+            // ---------------------------------------------------------------- encounter 1: shields
+            mm?.ShowBanner("BOUND PROCTORS", "Shields up front. Make them swing, then get behind.", 3.5f, new Color(1f, 0.8f, 0.3f));
+            yield return new WaitForSeconds(1.2f);
+            yield return SpawnGroup(new[] { "Proctor", "Swarmer", "SwarmerB", "Proctor" }, 0.8f);
+            yield return WaitCleared();
+            yield return LastKillBeat();
+            yield return Say("wave1_done");
+
+            // ---------------------------------------------------------------- encounter 2: throwers
+            StartCoroutine(Say("wave2_start"));
+            mm?.ShowBanner("ARCHIVISTS", "Burning pages. Close in or break line of sight.", 3.5f, new Color(1f, 0.55f, 0.2f));
+            yield return SpawnGroup(new[] { "Archivist", "Archivist", "Swarmer", "SwarmerB" }, 0.8f);
+            yield return WaitClearedOrTimeout(12f, 1);
+            yield return SpawnGroup(new[] { "Archivist", "Leaper", "Swarmer" }, 0.8f);
+            yield return WaitCleared();
+            yield return LastKillBeat();
+            yield return Say("wave2_done");
+
+            // ---------------------------------------------------------------- encounter 3: everything, then the Curator
+            StartCoroutine(Say("wave3_start"));
+            mm?.ShowBanner("THE STACKS EMPTY", "Throwers first. Then turn the shields.", 3f, new Color(0.3f, 1f, 1f));
+            yield return SpawnGroup(new[] { "Proctor", "Archivist", "Brute", "Archivist", "SwarmerB", "Leaper" }, 0.7f);
+            yield return WaitClearedOrTimeout(22f, 2);
+
+            yield return Say("boss_01");
+            mm?.SetStep(Ch1Step.HuntBoss);
+            mm?.ShowBanner("THE CURATOR", "Keeper of Volume Zero", 4.5f, new Color(1f, 0.75f, 0.25f));
+            AudioSource.PlayClipAtPoint(ProceduralAudio.Roar(), plazaCenter, 1f);
+            string bossKind = Resources.Load<GameObject>("Monsters/Curator") != null ? "Curator" : "Warden";
+            warden = Spawn(bossKind, plazaCenter + Vector3.forward * 4f, 2.8f);
+            CombatFeel.Instance?.Shake(0.6f);
+            if (warden != null)
+            {
+                warden.PhaseChanged += OnWardenPhase;
+                warden.Died += OnWardenDied;
+                StartCoroutine(Say("boss_02"));
+            }
+            else
+            {
+                Debug.LogWarning("[MEGATRONUS] Curator prefab missing - skipping to Volume Zero.");
+                OnWardenDied(null);
+            }
         }
 
         void Update()
@@ -111,16 +187,18 @@ namespace Cypher.Systems
 
         void OnWardenPhase(int phase)
         {
+            bool ch2 = MissionManager.Instance != null && MissionManager.Instance.Chapter == 2;
             if (phase == 2)
             {
                 StartCoroutine(Say("boss_phase2"));
-                StartCoroutine(SpawnGroup(new[] { "Swarmer", "SwarmerB", "Leaper" }, 0.5f));
+                if (ch2) MissionManager.Instance.ShowBanner("SHIELD DOWN", "It's throwing pages now. Keep moving.", 3f, new Color(1f, 0.75f, 0.25f));
+                StartCoroutine(SpawnGroup(ch2 ? new[] { "Archivist", "Swarmer", "Archivist" } : new[] { "Swarmer", "SwarmerB", "Leaper" }, 0.5f));
             }
             else if (phase == 3)
             {
                 StartCoroutine(Say("boss_phase3"));
                 NightRain.Instance?.SetStorm(1.7f);
-                StartCoroutine(SpawnGroup(new[] { "SwarmerB", "Swarmer" }, 0.5f));
+                StartCoroutine(SpawnGroup(ch2 ? new[] { "Proctor", "SwarmerB", "Leaper" } : new[] { "SwarmerB", "Swarmer" }, 0.5f));
             }
         }
 
@@ -145,7 +223,10 @@ namespace Cypher.Systems
             mm?.SetStep(Ch1Step.CluePickup);
             Vector3 pos = Ground(at) + Vector3.up * 0.9f;
             CluePickup.Spawn(pos);
-            mm?.ShowBanner("IT DROPPED SOMETHING", "A page, still warm.", 4f, new Color(0.4f, 1f, 0.9f));
+            if (mm != null && mm.Chapter == 2)
+                mm.ShowBanner("VOLUME ZERO", "The book Daniel never returned.", 4f, new Color(1f, 0.85f, 0.4f));
+            else
+                mm?.ShowBanner("IT DROPPED SOMETHING", "A page, still warm.", 4f, new Color(0.4f, 1f, 0.9f));
             yield return Say("boss_dead");
         }
 

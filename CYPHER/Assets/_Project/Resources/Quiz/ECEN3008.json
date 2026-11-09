@@ -1,0 +1,810 @@
+{
+  "code": "ECEN3008",
+  "title": "Power Systems Analysis",
+  "topics": [
+    "Power system overview",
+    "AC fundamentals and three-phase power",
+    "Transmission line parameters",
+    "Transmission line models",
+    "Transformers",
+    "Per-unit system",
+    "Power flow analysis",
+    "Symmetric faults",
+    "Unsymmetric faults",
+    "Transient stability"
+  ],
+  "questions": [
+    {
+      "id": "ECEN3008-001",
+      "topic": "Power system overview",
+      "difficulty": 1,
+      "type": "mcq",
+      "text": "In a power system with real-time balance requirements, what happens to system frequency when load suddenly exceeds generation?",
+      "options": [
+        "Frequency is unaffected; only voltage changes",
+        "Frequency oscillates at exactly twice nominal",
+        "Frequency increases",
+        "Frequency decreases"
+      ],
+      "answer": 3,
+      "explanation": "Rotating generators slow down when electrical demand exceeds mechanical input, so frequency falls; surplus generation raises it.",
+      "source": "Lecture1 introduction"
+    },
+    {
+      "id": "ECEN3008-002",
+      "topic": "Power system overview",
+      "difficulty": 1,
+      "type": "mcq",
+      "text": "Which is a key advantage of HVDC transmission highlighted in the course?",
+      "options": [
+        "It can link two AC grids asynchronously, without synchronizing them",
+        "Its converter stations are cheap, so it suits short lines",
+        "DC current has natural zero crossings that make breaking easy",
+        "It removes the need for any transformers in the grid"
+      ],
+      "answer": 0,
+      "explanation": "HVDC isolates the two AC systems (no synchronism needed) and suits long-distance or undersea links; converters are expensive and DC has no zero crossing.",
+      "source": "Lecture1 introduction"
+    },
+    {
+      "id": "ECEN3008-003",
+      "topic": "Power system overview",
+      "difficulty": 1,
+      "type": "mcq",
+      "text": "STATCOM and SVC devices belong to which family of technologies?",
+      "options": [
+        "Load tap changers",
+        "HVDC converter stations",
+        "FACTS (flexible AC transmission systems)",
+        "Pumped-hydro storage"
+      ],
+      "answer": 2,
+      "explanation": "FACTS are power-electronics devices that change AC network parameters to enhance controllability and transfer capability; STATCOM and SVC are examples.",
+      "source": "Lecture1 introduction"
+    },
+    {
+      "id": "ECEN3008-004",
+      "topic": "AC fundamentals and three-phase power",
+      "difficulty": 2,
+      "type": "numeric",
+      "text": "A load draws 100 kW at a leading power factor of 0.85. What is the magnitude of the reactive power it supplies to the system (kvar)?",
+      "answer": 61.97,
+      "tolerance": 0.02,
+      "unit": "kvar",
+      "explanation": "S = P/pf = 117.6 kVA, Q = S·sin(acos 0.85) ≈ 62.0 kvar; leading means the load generates Q (Q negative).",
+      "source": "Lecture2 fundamentals"
+    },
+    {
+      "id": "ECEN3008-005",
+      "topic": "AC fundamentals and three-phase power",
+      "difficulty": 3,
+      "type": "numeric",
+      "text": "For the loads 15+j20 and 8−j6 kVA at 480 V, a Δ-connected capacitor bank makes the source pf unity. What capacitive reactance per phase (Ω) is needed?",
+      "answer": 49.37,
+      "tolerance": 0.02,
+      "unit": "Ω",
+      "explanation": "Q to cancel = 14 kvar; each Δ branch sees V_LL, so X_C = 3·V_LL²/Q = 3·480²/14000 ≈ 49.37 Ω.",
+      "source": "L2 homework Problem 3"
+    },
+    {
+      "id": "ECEN3008-006",
+      "topic": "AC fundamentals and three-phase power",
+      "difficulty": 3,
+      "type": "numeric",
+      "text": "Load Z2 = 100+j50 Ω is held at 40 kV and fed through a line Z1 = 5+j40 Ω. What real power is lost in the line (MW)?",
+      "answer": 0.64,
+      "tolerance": 0.02,
+      "unit": "MW",
+      "explanation": "I = 40000/(100+j50) = 357.8 A; P_loss = I²·R1 = 357.8²·5 ≈ 0.64 MW.",
+      "source": "L2 homework Problem 2"
+    },
+    {
+      "id": "ECEN3008-007",
+      "topic": "AC fundamentals and three-phase power",
+      "difficulty": 1,
+      "type": "mcq",
+      "text": "In a balanced Y-connected three-phase system, how is the line-to-line voltage related to the phase voltage?",
+      "options": [
+        "V_LL = √3·V_ph, lagging by 30°",
+        "V_LL = √3·V_ph, leading by 30°",
+        "V_LL = 3·V_ph, in phase",
+        "V_LL = V_ph, in phase"
+      ],
+      "answer": 1,
+      "explanation": "For Y connection V_ab = √3·V_an∠30°, while line current equals phase current.",
+      "source": "Lecture2 fundamentals"
+    },
+    {
+      "id": "ECEN3008-008",
+      "topic": "AC fundamentals and three-phase power",
+      "difficulty": 1,
+      "type": "mcq",
+      "text": "Which ideal circuit element only generates (supplies) reactive power and consumes no real power?",
+      "options": [
+        "Series R-L branch",
+        "Capacitor",
+        "Resistor",
+        "Inductor"
+      ],
+      "answer": 1,
+      "explanation": "Resistors consume only P, inductors consume only Q, and capacitors generate Q (Q_C = −V²/X_C).",
+      "source": "Lecture2 fundamentals"
+    },
+    {
+      "id": "ECEN3008-009",
+      "topic": "AC fundamentals and three-phase power",
+      "difficulty": 1,
+      "type": "mcq",
+      "text": "Why does a utility prefer customer loads with a high power factor?",
+      "options": [
+        "It increases the real power the customer consumes",
+        "It raises the frequency of the system",
+        "It eliminates the need for transformers",
+        "Less reactive current flows, cutting line voltage drop and I²R loss"
+      ],
+      "answer": 3,
+      "explanation": "Higher pf reduces the current for the same real power, lowering voltage drop and I²R losses on the line.",
+      "source": "L2 homework Problem 2"
+    },
+    {
+      "id": "ECEN3008-010",
+      "topic": "Transmission line parameters",
+      "difficulty": 1,
+      "type": "mcq",
+      "text": "Which transmission line parameter is mainly responsible for line-charging current?",
+      "options": [
+        "Shunt capacitance",
+        "Series inductance",
+        "Series resistance",
+        "Shunt conductance"
+      ],
+      "answer": 0,
+      "explanation": "R gives I²R losses, L gives series voltage drop, G gives leakage losses, and C gives line-charging current.",
+      "source": "Lecture3A line parameters"
+    },
+    {
+      "id": "ECEN3008-011",
+      "topic": "Transmission line parameters",
+      "difficulty": 2,
+      "type": "mcq",
+      "text": "What is a main benefit of using bundled conductors on EHV lines?",
+      "options": [
+        "Elimination of the need for transposition",
+        "Higher DC resistance for better damping",
+        "Higher line inductance to limit fault current",
+        "Lower surface electric field (less corona) and lower series reactance"
+      ],
+      "answer": 3,
+      "explanation": "Bundling increases the effective GMR, reducing reactance, and lowers the conductor surface gradient that causes corona.",
+      "source": "Lecture3A line parameters"
+    },
+    {
+      "id": "ECEN3008-012",
+      "topic": "Transmission line parameters",
+      "difficulty": 2,
+      "type": "numeric",
+      "text": "A 60 Hz three-phase line has D_eq = 12.6 m and bundle GMR D_SL = 0.0889 m. Find the per-phase inductive reactance (Ω/km).",
+      "answer": 0.3735,
+      "tolerance": 0.02,
+      "unit": "Ω/km",
+      "explanation": "L = 2×10⁻⁷·ln(12.6/0.0889) = 9.9×10⁻⁷ H/m; X = 2π·60·L·1000 ≈ 0.374 Ω/km.",
+      "source": "Lecture3A bundled conductor example"
+    },
+    {
+      "id": "ECEN3008-013",
+      "topic": "Transmission line parameters",
+      "difficulty": 1,
+      "type": "mcq",
+      "text": "Why is the AC resistance of a conductor higher than its DC resistance?",
+      "options": [
+        "Capacitance adds to resistance at AC",
+        "AC voltage is always higher than DC voltage",
+        "Skin effect pushes current toward the conductor surface",
+        "Corona current flows inside the conductor"
+      ],
+      "answer": 2,
+      "explanation": "With AC, current crowds toward the surface (skin effect, stronger at higher frequency), reducing the effective area; stranding and temperature also raise R.",
+      "source": "Lecture3A line parameters"
+    },
+    {
+      "id": "ECEN3008-014",
+      "topic": "Transmission line parameters",
+      "difficulty": 2,
+      "type": "mcq",
+      "text": "Compared with an overhead line, an underground cable typically has:",
+      "options": [
+        "Lower inductance and much higher capacitance",
+        "Higher inductance and lower capacitance",
+        "The same inductance and capacitance",
+        "Higher inductance and higher capacitance"
+      ],
+      "answer": 0,
+      "explanation": "Conductors in a cable sit close together, so L (∝ ln D/Ds) falls and C rises; the high charging current limits cable length.",
+      "source": "Lecture3A line parameters"
+    },
+    {
+      "id": "ECEN3008-015",
+      "topic": "Transmission line models",
+      "difficulty": 1,
+      "type": "mcq",
+      "text": "In the short-line model, which parameters are kept?",
+      "options": [
+        "Only the series resistance and reactance",
+        "Only the shunt capacitance",
+        "Series impedance plus half the shunt admittance at each end",
+        "Distributed parameters with hyperbolic functions"
+      ],
+      "answer": 0,
+      "explanation": "Short lines ignore shunt capacitance; the medium (nominal π) model splits Y/2 at each end; long lines use the exact cosh/sinh model.",
+      "source": "Lecture3B line models"
+    },
+    {
+      "id": "ECEN3008-016",
+      "topic": "Transmission line models",
+      "difficulty": 2,
+      "type": "numeric",
+      "text": "A lossless line of reactance 100 Ω connects two buses both held at 230 kV (line-to-line). What is the maximum three-phase power transfer (MW)?",
+      "answer": 529,
+      "tolerance": 0.02,
+      "unit": "MW",
+      "explanation": "P_max = V1·V2/X = 230²/100 ≈ 529 MW, reached at a 90° angle difference.",
+      "source": "Lecture3B maximum power transfer"
+    },
+    {
+      "id": "ECEN3008-017",
+      "topic": "Transmission line models",
+      "difficulty": 2,
+      "type": "numeric",
+      "text": "A lossless 500 kV line has a surge impedance of 250 Ω. What is its surge impedance loading (MW)?",
+      "answer": 1000,
+      "tolerance": 0.02,
+      "unit": "MW",
+      "explanation": "SIL = V_LL²/Z_c = 500²/250 = 1000 MW; at SIL the voltage profile along the line is flat.",
+      "source": "Lecture3B surge impedance loading"
+    },
+    {
+      "id": "ECEN3008-018",
+      "topic": "Transmission line models",
+      "difficulty": 3,
+      "type": "numeric",
+      "text": "A line has A = 0.8793∠0.66° and B = 134.81∠85.30° Ω with V_S = V_R = 500 kV. Using P_Rmax = V_R·V_S/B − A·V_R²·cos(θ_Z−θ_A)/B, find P_Rmax (MW).",
+      "answer": 1702,
+      "tolerance": 0.02,
+      "unit": "MW",
+      "explanation": "P = 500²/134.81 − 0.8793·500²·cos(84.64°)/134.81 ≈ 1854.5 − 152.3 ≈ 1702 MW.",
+      "source": "L3-B homework Problem 4"
+    },
+    {
+      "id": "ECEN3008-019",
+      "topic": "Transmission line models",
+      "difficulty": 2,
+      "type": "mcq",
+      "text": "When are shunt reactors typically switched in on a long transmission line?",
+      "options": [
+        "At heavy load, to raise the receiving-end voltage",
+        "Only when series capacitors are bypassed",
+        "At light load, to absorb reactive power and limit overvoltage",
+        "During faults, to increase fault current"
+      ],
+      "answer": 2,
+      "explanation": "Light load lets line charging raise voltages, so shunt reactors absorb Q; shunt capacitors are used at heavy load.",
+      "source": "Lecture3B compensation"
+    },
+    {
+      "id": "ECEN3008-020",
+      "topic": "Transmission line models",
+      "difficulty": 2,
+      "type": "mcq",
+      "text": "For a lossless line, which statement about the propagation constant γ = α + jβ is correct?",
+      "options": [
+        "α = β = √(L/C)",
+        "γ is real and equal to √(L/C)",
+        "α = 0 and β = ω√(LC)",
+        "β = 0 and α = ω√(LC)"
+      ],
+      "answer": 2,
+      "explanation": "With R = G = 0, γ = √(jωL·jωC) = jω√(LC): no attenuation, pure phase shift; Z_c = √(L/C) is real.",
+      "source": "Lecture3B lossless line"
+    },
+    {
+      "id": "ECEN3008-021",
+      "topic": "Transformers",
+      "difficulty": 2,
+      "type": "numeric",
+      "text": "A 100 MVA, 200/80 kV transformer's short-circuit test at rated current reads 30 kV and 500 kW on the 200 kV side. Find R_eq (Ω).",
+      "answer": 2,
+      "tolerance": 0.02,
+      "unit": "Ω",
+      "explanation": "I_rated = 100 MVA/200 kV = 500 A; R_eq = P_sc/I² = 500000/500² = 2 Ω (and |Z| = 30 kV/500 A = 60 Ω).",
+      "source": "Lecture4 transformer example"
+    },
+    {
+      "id": "ECEN3008-022",
+      "topic": "Transformers",
+      "difficulty": 2,
+      "type": "mcq",
+      "text": "Which transformer equivalent-circuit elements are found from the open-circuit test?",
+      "options": [
+        "The turns ratio only",
+        "The series winding resistance and leakage reactance",
+        "The load impedance",
+        "The shunt core-loss conductance and magnetizing susceptance"
+      ],
+      "answer": 3,
+      "explanation": "The open-circuit test (rated voltage, other side open) gives G_c and B_m; the short-circuit test (rated current) gives R_eq and X_eq.",
+      "source": "Lecture4 transformer"
+    },
+    {
+      "id": "ECEN3008-023",
+      "topic": "Transformers",
+      "difficulty": 1,
+      "type": "mcq",
+      "text": "What is a defining feature of a Δ-Y three-phase transformer connection?",
+      "options": [
+        "It introduces a 30° phase shift between primary and secondary line voltages",
+        "It blocks positive-sequence current",
+        "It has no phase shift and a ratio of exactly a",
+        "It allows grounding on both sides"
+      ],
+      "answer": 0,
+      "explanation": "Δ-Y introduces a 30° shift and an extra √3 voltage ratio; it is common for step-down because the Y side provides a neutral.",
+      "source": "Lecture4 three-phase transformers"
+    },
+    {
+      "id": "ECEN3008-024",
+      "topic": "Transformers",
+      "difficulty": 1,
+      "type": "mcq",
+      "text": "What is the main purpose of a phase-shifting transformer?",
+      "options": [
+        "To regulate bus voltage magnitude by ±10%",
+        "To convert AC to DC",
+        "To filter harmonics",
+        "To control real power flow by adjusting the voltage angle"
+      ],
+      "answer": 3,
+      "explanation": "It adds a quadrature voltage, shifting the angle across it; since P depends on angle, it regulates power flow and prevents loop flow.",
+      "source": "Lecture4 other topics"
+    },
+    {
+      "id": "ECEN3008-025",
+      "topic": "Transformers",
+      "difficulty": 2,
+      "type": "mcq",
+      "text": "Why do load tap changing (LTC) transformers usually include a time delay (about 30 s) before acting?",
+      "options": [
+        "Because taps can only move at zero current",
+        "To synchronize with the generator governor",
+        "To avoid repeated mechanical tap changes on short voltage fluctuations",
+        "To allow the core to demagnetize"
+      ],
+      "answer": 2,
+      "explanation": "Tap changing is mechanical; a deadband/delay prevents hunting. Typical range is ±10% in small steps.",
+      "source": "Lecture4 LTC transformers"
+    },
+    {
+      "id": "ECEN3008-026",
+      "topic": "Per-unit system",
+      "difficulty": 2,
+      "type": "numeric",
+      "text": "With S_base = 15 MVA and V_base = 69 kV, what is the per-unit value of a 500 Ω load?",
+      "answer": 1.575,
+      "tolerance": 0.02,
+      "unit": "pu",
+      "explanation": "Z_base = V²/S = 69000²/15×10⁶ = 317.4 Ω; Z_pu = 500/317.4 ≈ 1.575 pu.",
+      "source": "L5 per-unit homework Problem 1"
+    },
+    {
+      "id": "ECEN3008-027",
+      "topic": "Per-unit system",
+      "difficulty": 3,
+      "type": "numeric",
+      "text": "A 1.0 pu source feeds, through a total network reactance j0.5 pu (100 MVA base), a load of 1+j1.5 Ω at an 11 kV base. Find the load real power (MW).",
+      "answer": 22.28,
+      "tolerance": 0.02,
+      "unit": "MW",
+      "explanation": "Z_base = 11²/100 = 1.21 Ω so Z_load = 0.826+j1.240 pu; I = 1/(j0.5+Z_load) = 0.517 pu; P = I²·0.826·100 ≈ 22.3 MW.",
+      "source": "L5 per-unit homework Problem 2"
+    },
+    {
+      "id": "ECEN3008-028",
+      "topic": "Per-unit system",
+      "difficulty": 2,
+      "type": "numeric",
+      "text": "A 54 MVA transformer has 3.69% leakage reactance. What is it on a 100 MVA base at the same voltage base (pu)?",
+      "answer": 0.06833,
+      "tolerance": 0.02,
+      "unit": "pu",
+      "explanation": "x_new = 0.0369·(100/54) ≈ 0.0683 pu.",
+      "source": "Lecture5 change of base"
+    },
+    {
+      "id": "ECEN3008-029",
+      "topic": "Per-unit system",
+      "difficulty": 2,
+      "type": "mcq",
+      "text": "When choosing per-unit bases across a transformer, which rule applies?",
+      "options": [
+        "Z_base is chosen first and kept equal on both sides",
+        "V_base is common; S_base changes with the turns ratio",
+        "Both S_base and V_base must be identical on both sides",
+        "S_base is common to the whole system; the V_base ratio equals the turns ratio"
+      ],
+      "answer": 3,
+      "explanation": "With one S_base and V_B1/V_B2 = N1/N2, a per-unit impedance is the same from either side, so the ideal transformer disappears.",
+      "source": "Lecture5 per-unit systems"
+    },
+    {
+      "id": "ECEN3008-030",
+      "topic": "Power flow analysis",
+      "difficulty": 1,
+      "type": "mcq",
+      "text": "For a PV (generator) bus in a power flow study, which quantities are specified?",
+      "options": [
+        "Q and angle θ",
+        "Real power P and voltage magnitude |V|",
+        "|V| and angle θ",
+        "P and reactive power Q"
+      ],
+      "answer": 1,
+      "explanation": "PQ bus: P, Q given; PV bus: P, |V| given (solve Q, θ); slack bus: |V|, θ given (solve P, Q).",
+      "source": "Lecture6B power flow"
+    },
+    {
+      "id": "ECEN3008-031",
+      "topic": "Power flow analysis",
+      "difficulty": 1,
+      "type": "mcq",
+      "text": "Why must one bus be designated as the slack bus?",
+      "options": [
+        "It fixes the reactive power of all generators",
+        "It removes the need for iteration",
+        "It is the bus with the largest load",
+        "It provides the angle reference and supplies the unknown system losses"
+      ],
+      "answer": 3,
+      "explanation": "Losses are unknown until the solution is found, so P cannot be fixed everywhere; the slack bus balances P and sets θ = 0.",
+      "source": "Lecture6B power flow"
+    },
+    {
+      "id": "ECEN3008-032",
+      "topic": "Power flow analysis",
+      "difficulty": 2,
+      "type": "mcq",
+      "text": "Lines Z12 = 0.1+j0.2 pu and Z23 = 0.1+j0.2 pu connect to bus 2 (no shunts). What is the diagonal element Y22 of Ybus?",
+      "options": [
+        "0.2 + j0.4 pu",
+        "4 − j8 pu",
+        "−4 + j8 pu",
+        "2 − j4 pu"
+      ],
+      "answer": 1,
+      "explanation": "1/(0.1+j0.2) = 2−j4 for each line; Y22 is the sum of admittances at bus 2 = 4−j8; off-diagonals are −2+j4.",
+      "source": "L6 power flow homework"
+    },
+    {
+      "id": "ECEN3008-033",
+      "topic": "Power flow analysis",
+      "difficulty": 2,
+      "type": "numeric",
+      "text": "DC power flow: buses 1 and 2 are joined by a line with X = 0.05 pu. If θ1 = 0 and θ2 = −0.1 rad, what real power flows from bus 1 to 2 (pu)?",
+      "answer": 2,
+      "tolerance": 0.02,
+      "unit": "pu",
+      "explanation": "P12 = (θ1 − θ2)/X12 = 0.1/0.05 = 2.0 pu.",
+      "source": "Lecture6B DC power flow"
+    },
+    {
+      "id": "ECEN3008-034",
+      "topic": "Power flow analysis",
+      "difficulty": 2,
+      "type": "mcq",
+      "text": "Which is NOT an approximation made in DC power flow?",
+      "options": [
+        "sin θ ≈ θ for small angle differences",
+        "All voltage magnitudes are 1.0 pu",
+        "Line resistance dominates line reactance",
+        "Reactive power is ignored"
+      ],
+      "answer": 2,
+      "explanation": "DC power flow neglects R (X dominates), sets |V| = 1, ignores Q and linearizes sin θ, giving P = B·θ.",
+      "source": "Lecture6B DC power flow"
+    },
+    {
+      "id": "ECEN3008-035",
+      "topic": "Power flow analysis",
+      "difficulty": 1,
+      "type": "mcq",
+      "text": "Why does Gauss-Seidel usually converge faster than plain Gauss iteration?",
+      "options": [
+        "It solves all equations simultaneously by matrix inversion",
+        "Each newly computed bus voltage is used immediately within the same iteration",
+        "It uses the Jacobian matrix",
+        "It linearizes sin θ"
+      ],
+      "answer": 1,
+      "explanation": "Gauss-Seidel substitutes updated values as soon as they are available; an acceleration factor α > 1 can speed it further.",
+      "source": "Lecture6B Gauss-Seidel"
+    },
+    {
+      "id": "ECEN3008-036",
+      "topic": "Power flow analysis",
+      "difficulty": 2,
+      "type": "mcq",
+      "text": "In a transmission network (X ≫ R), voltage magnitude differences between buses are mainly driven by:",
+      "options": [
+        "Real power flow",
+        "System frequency",
+        "Reactive power flow",
+        "Line conductance"
+      ],
+      "answer": 2,
+      "explanation": "In transmission networks |V| is coupled to Q, while angle differences are coupled to P.",
+      "source": "Lecture6B power flow"
+    },
+    {
+      "id": "ECEN3008-037",
+      "topic": "Symmetric faults",
+      "difficulty": 2,
+      "type": "numeric",
+      "text": "A 500 MVA, 20 kV generator at 1.05 pu internal voltage has X_d″ = 0.15 pu. Find the subtransient RMS current for a bolted 3φ terminal fault (kA).",
+      "answer": 101,
+      "tolerance": 0.02,
+      "unit": "kA",
+      "explanation": "I″ = 1.05/0.15 = 7 pu; I_base = 500 MVA/(√3·20 kV) = 14.43 kA; I″ ≈ 101 kA.",
+      "source": "Lecture7 generator fault example"
+    },
+    {
+      "id": "ECEN3008-038",
+      "topic": "Symmetric faults",
+      "difficulty": 3,
+      "type": "numeric",
+      "text": "A 300 MVA, 13.8 kV generator at 1.0 pu no-load has a terminal fault RMS current i(t) = 10⁴(1 + e^(−t/τ′) + 6e^(−t/τ″)) A. Find X_d″ in pu.",
+      "answer": 0.1569,
+      "tolerance": 0.02,
+      "unit": "pu",
+      "explanation": "I_base = 12551 A so i = 0.797(1+…) pu; at t = 0 i = 8·0.797 pu, so X_d″ = 1/(8·0.797) ≈ 0.157 pu.",
+      "source": "L7 homework Problem 1"
+    },
+    {
+      "id": "ECEN3008-039",
+      "topic": "Symmetric faults",
+      "difficulty": 1,
+      "type": "mcq",
+      "text": "How do a synchronous generator's direct-axis reactances compare in magnitude?",
+      "options": [
+        "X_d″ < X_d′ < X_d",
+        "X_d < X_d′ < X_d″",
+        "All three are equal",
+        "X_d′ < X_d″ < X_d"
+      ],
+      "answer": 0,
+      "explanation": "The subtransient reactance (first few cycles) is smallest, then transient, then synchronous reactance at steady state.",
+      "source": "Lecture7 symmetric faults"
+    },
+    {
+      "id": "ECEN3008-040",
+      "topic": "Unsymmetric faults",
+      "difficulty": 1,
+      "type": "mcq",
+      "text": "Which fault type is by far the most common on three-phase power systems?",
+      "options": [
+        "Balanced three-phase",
+        "Single line-to-ground",
+        "Line-to-line",
+        "Double line-to-ground"
+      ],
+      "answer": 1,
+      "explanation": "SLG faults dominate; balanced 3φ faults are rare but are the easiest to analyse.",
+      "source": "Lecture8 unsymmetric faults"
+    },
+    {
+      "id": "ECEN3008-041",
+      "topic": "Unsymmetric faults",
+      "difficulty": 2,
+      "type": "mcq",
+      "text": "For a single line-to-ground fault, how are the sequence networks connected?",
+      "options": [
+        "Positive and negative in parallel; zero open",
+        "All three in parallel",
+        "Positive, negative and zero networks in series (with 3Z_f)",
+        "Only the positive network is used"
+      ],
+      "answer": 2,
+      "explanation": "SLG: I0 = I1 = I2 = I_a/3, networks in series. LL: positive ∥ negative, no zero. DLG: all three in parallel.",
+      "source": "Lecture8 unsymmetric faults"
+    },
+    {
+      "id": "ECEN3008-042",
+      "topic": "Unsymmetric faults",
+      "difficulty": 3,
+      "type": "numeric",
+      "text": "SLG fault, Z_f = 0: E = 1.05 pu, Z1 = j0.1389, Z2 = j0.1456, Z0 = j0.168 pu. Find the faulted phase current magnitude (pu).",
+      "answer": 6.961,
+      "tolerance": 0.02,
+      "unit": "pu",
+      "explanation": "I1 = I2 = I0 = 1.05/(0.1389+0.1456+0.168) = 2.32 pu; I_a = 3·I1 ≈ 6.96 pu.",
+      "source": "L8 homework Problem 2"
+    },
+    {
+      "id": "ECEN3008-043",
+      "topic": "Unsymmetric faults",
+      "difficulty": 3,
+      "type": "numeric",
+      "text": "Line-to-line fault (phases b, c), Z_f = 0: E = 1.05 pu, Z1 = j0.1389, Z2 = j0.1456 pu. Find the magnitude of the fault current in phase b (pu).",
+      "answer": 6.392,
+      "tolerance": 0.02,
+      "unit": "pu",
+      "explanation": "I1 = −I2 = 1.05/(0.2845) = 3.691 pu; |I_b| = √3·|I1| ≈ 6.39 pu.",
+      "source": "Lecture8 LL fault example"
+    },
+    {
+      "id": "ECEN3008-044",
+      "topic": "Unsymmetric faults",
+      "difficulty": 1,
+      "type": "mcq",
+      "text": "Which description fits a zero-sequence set of three phasors?",
+      "options": [
+        "Equal magnitudes, 120° apart, sequence a-c-b",
+        "Unequal magnitudes summing to zero",
+        "Equal magnitudes, 120° apart, sequence a-b-c",
+        "Equal magnitudes and identical angles"
+      ],
+      "answer": 3,
+      "explanation": "Zero-sequence phasors are in phase (I_a0 = I_b0 = I_c0); positive and negative sets are 120° apart with opposite rotation.",
+      "source": "Lecture8 symmetrical components"
+    },
+    {
+      "id": "ECEN3008-045",
+      "topic": "Transient stability",
+      "difficulty": 2,
+      "type": "numeric",
+      "text": "SMIB: E = 1.2 pu behind total reactance 0.5 pu to an infinite bus at 1.0 pu. With P_m = 1.2 pu, what is the stable equilibrium rotor angle (degrees)?",
+      "answer": 30,
+      "tolerance": 0.02,
+      "unit": "°",
+      "explanation": "P_max = 1.2·1.0/0.5 = 2.4 pu; δ = asin(1.2/2.4) = 30° (the other root, 150°, is unstable).",
+      "source": "Lecture9 SMIB equilibrium"
+    },
+    {
+      "id": "ECEN3008-046",
+      "topic": "Transient stability",
+      "difficulty": 1,
+      "type": "mcq",
+      "text": "In the swing equation M·δ″ = P_m − P_e(δ), what does M equal in per unit (system frequency f_s)?",
+      "options": [
+        "H/(π·f_s)",
+        "2H·f_s",
+        "H·ω_s/2",
+        "π·f_s/H"
+      ],
+      "answer": 0,
+      "explanation": "Dividing J·ω_s·δ″ by S_B and using H = Jω_s²/(2S_B) gives (2H/ω_s)·δ″ = (H/πf_s)·δ″.",
+      "source": "Lecture9 swing equation"
+    },
+    {
+      "id": "ECEN3008-047",
+      "topic": "Transient stability",
+      "difficulty": 1,
+      "type": "mcq",
+      "text": "By the equal-area criterion, a SMIB system remains stable after fault clearing if:",
+      "options": [
+        "The rotor angle exceeds 90° before clearing",
+        "The available decelerating area is at least the accelerating area",
+        "The accelerating area exceeds the decelerating area",
+        "Mechanical power is larger than P_max"
+      ],
+      "answer": 1,
+      "explanation": "Kinetic energy gained while P_m > P_e (A1) must be removed while P_e > P_m (A2) before δ reaches δ_max.",
+      "source": "Lecture9 equal area criterion"
+    },
+    {
+      "id": "ECEN3008-048",
+      "topic": "Transient stability",
+      "difficulty": 3,
+      "type": "numeric",
+      "text": "During a fault P_e = 0, so δ(t) = (π·f·P_m/2H)·t² + δ0. With H = 3 s, f = 60 Hz, P_m = 1.0 pu, δ0 = 0.4179 rad and δ_cr = 1.5489 rad, find the critical clearing time (s).",
+      "answer": 0.1897,
+      "tolerance": 0.02,
+      "unit": "s",
+      "explanation": "t_cr = √(2H(δ_cr−δ0)/(π·f·P_m)) = √(6·1.131/188.5) ≈ 0.1897 s.",
+      "source": "Lecture9 critical clearing time"
+    },
+    {
+      "id": "ECEN3008-049",
+      "topic": "Transient stability",
+      "difficulty": 2,
+      "type": "mcq",
+      "text": "Which method is by far the most common for transient stability studies of large power systems?",
+      "options": [
+        "Gauss-Seidel iteration",
+        "DC power flow",
+        "Numerical integration of the differential-algebraic equations",
+        "The equal-area criterion"
+      ],
+      "answer": 2,
+      "explanation": "Equal-area (direct/energy) methods give insight for two-bus systems; large systems are simulated by numerical integration (Euler, Runge-Kutta, etc.).",
+      "source": "Lecture9 solution methods"
+    },
+    {
+      "id": "ECEN3008-050",
+      "topic": "Transient stability",
+      "difficulty": 3,
+      "type": "mcq",
+      "text": "For a SMIB system the fault is cleared slightly later than the critical clearing time. What does the equal-area criterion predict?",
+      "options": [
+        "The rotor angle passes δ_max and the generator loses synchronism",
+        "The rotor settles at a larger but stable angle",
+        "The system remains stable because P_m is unchanged",
+        "Only the frequency deviates; the angle is unaffected"
+      ],
+      "answer": 0,
+      "explanation": "Clearing later enlarges the accelerating area and shrinks the available decelerating area; once A1 > A2 max, δ exceeds δ_max where P_e < P_m again.",
+      "source": "Lecture9 critical clearing"
+    },
+    {
+      "id": "ECEN3008-051",
+      "topic": "Unsymmetric faults",
+      "difficulty": 3,
+      "type": "mcq",
+      "text": "A Δ-Y grounded step-up transformer connects a generator to a line. For zero-sequence current from a line SLG fault, the transformer's zero-sequence model is:",
+      "options": [
+        "A straight series path between both sides",
+        "A short circuit from the Δ side to ground",
+        "Open on both sides with no path to ground",
+        "Grounded on the Y side and open toward the Δ (generator) side"
+      ],
+      "answer": 3,
+      "explanation": "Zero-sequence current can flow in the grounded Y winding and circulates inside the Δ, but cannot pass to the Δ-side network, so the generator is isolated.",
+      "source": "Lecture8 sequence networks"
+    },
+    {
+      "id": "ECEN3008-052",
+      "topic": "Symmetric faults",
+      "difficulty": 3,
+      "type": "mcq",
+      "text": "Why is subtransient reactance X_d″ used when selecting circuit breaker interrupting ratings?",
+      "options": [
+        "It is the steady-state value after the DC offset decays",
+        "It yields the largest fault current, during the first cycles when breakers act",
+        "It ignores the generator entirely",
+        "It gives the smallest current, which is conservative"
+      ],
+      "answer": 1,
+      "explanation": "X_d″ < X_d′ < X_d, so the subtransient current is highest; breakers open within a few cycles and must also handle the DC offset (asymmetry factor).",
+      "source": "Lecture7 symmetric faults"
+    },
+    {
+      "id": "ECEN3008-053",
+      "topic": "Power flow analysis",
+      "difficulty": 3,
+      "type": "mcq",
+      "text": "Compared with Gauss-Seidel, the Newton-Raphson power flow method:",
+      "options": [
+        "Cannot handle PV buses",
+        "Converges quadratically in few iterations but needs a Jacobian each iteration",
+        "Always takes more iterations than Gauss-Seidel",
+        "Needs no matrix operations at all"
+      ],
+      "answer": 1,
+      "explanation": "NR linearizes the mismatch equations via the Jacobian; iterations are costlier but far fewer, and convergence is quadratic near the solution.",
+      "source": "Lecture6B Newton-Raphson"
+    },
+    {
+      "id": "ECEN3008-054",
+      "topic": "Transmission line models",
+      "difficulty": 3,
+      "type": "mcq",
+      "text": "A long lossless line operating below its surge impedance loading behaves how at the receiving end under light load?",
+      "options": [
+        "Net reactive generation raises the receiving-end voltage above the sending end",
+        "Current becomes zero everywhere",
+        "Voltage falls sharply because the line absorbs Q",
+        "Voltage is exactly flat along the line"
+      ],
+      "answer": 0,
+      "explanation": "Below SIL the line's charging Q exceeds its I²X absorption (Ferranti effect), so voltage rises toward the receiving end.",
+      "source": "Lecture3B surge impedance loading"
+    }
+  ]
+}

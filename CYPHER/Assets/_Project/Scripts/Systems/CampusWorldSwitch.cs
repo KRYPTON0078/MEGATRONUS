@@ -13,8 +13,8 @@ namespace Cypher.Systems
         [Tooltip("Root of the Cesium georeference + tileset (created disabled by the scene builder).")]
         public GameObject cesiumRoot;
 
-        [Tooltip("Procedural scene roots to inspect (Structures child is hidden in real mode).")]
-        public string[] proceduralRootNames = { "Campus_Day_Geo", "Campus_Night_Geo" };
+        [Tooltip("Procedural scene roots to inspect (Structures/Dressing children are hidden in real mode).")]
+        public string[] proceduralRootNames = { "Campus_Day_Geo", "Campus_Night_Geo", "UM_OSM_Campus" };
 
         [Tooltip("Also hide the Dressing layer (neon/benches) in real mode so fake props don't float over real UM.")]
         public bool hideProceduralDressing = true;
@@ -42,9 +42,10 @@ namespace Cypher.Systems
 
             if (wantReal)
             {
-                // Procedural layers stay visible until the tiles are calibrated under the
-                // player (OnRealGroundReady), so nobody spawns into an empty world.
+                // Structures stay visible until tiles calibrate (walkable fallback). Dressing
+                // (dense OSM props) hides immediately so it never fights Cesium for GPU time.
                 ApplyCredentialsAndActivate(cfg);
+                HideDressingOnly();
             }
             else if (cesiumRoot != null)
             {
@@ -77,9 +78,11 @@ namespace Cypher.Systems
 
                 tileset.createPhysicsMeshes = tilePhysics;
                 tileset.showCreditsOnScreen = true;
-                tileset.maximumScreenSpaceError = nightGrading ? 8f : 6f;
+                tileset.maximumScreenSpaceError = nightGrading
+                    ? GraphicsQuality.CesiumSseNight
+                    : GraphicsQuality.CesiumSseDay;
                 tileset.maximumCachedBytes = 4096L * 1024L * 1024L;
-                tileset.maximumSimultaneousTileLoads = 32;
+                tileset.maximumSimultaneousTileLoads = (uint)(GraphicsQuality.Current == GraphicsQuality.Tier.Low ? 12 : 32);
                 tileset.enableFogCulling = false;
                 // Keep physics ground behind the camera too, so NPCs and markers there never lose their floor.
                 tileset.enableFrustumCulling = false;
@@ -94,13 +97,33 @@ namespace Cypher.Systems
 #endif
         }
 
+        System.Collections.Generic.List<GameObject> ProceduralRoots()
+        {
+            var seen = new System.Collections.Generic.HashSet<int>();
+            var list = new System.Collections.Generic.List<GameObject>();
+            void Add(GameObject go)
+            {
+                if (go == null || !seen.Add(go.GetInstanceID())) return;
+                list.Add(go);
+            }
+            if (proceduralRootNames != null)
+                foreach (var rootName in proceduralRootNames)
+                    Add(GameObject.Find(rootName));
+            Add(GameObject.Find("UM_OSM_Campus"));
+            return list;
+        }
+
+        void HideDressingOnly()
+        {
+            if (!hideProceduralDressing) return;
+            foreach (var root in ProceduralRoots())
+                HideChildLayer(root.transform, "Dressing", keepGroundCollider: false);
+        }
+
         void HideProceduralLayers()
         {
-            foreach (var rootName in proceduralRootNames)
+            foreach (var root in ProceduralRoots())
             {
-                var root = GameObject.Find(rootName);
-                if (root == null) continue;
-
                 HideChildLayer(root.transform, "Structures", keepGroundCollider: true);
                 if (hideProceduralDressing)
                     HideChildLayer(root.transform, "Dressing", keepGroundCollider: false);
@@ -114,6 +137,9 @@ namespace Cypher.Systems
 
             foreach (var r in layer.GetComponentsInChildren<Renderer>())
                 r.enabled = false;
+
+            foreach (var light in layer.GetComponentsInChildren<Light>())
+                light.enabled = false;
 
             foreach (var c in layer.GetComponentsInChildren<Collider>())
             {
@@ -140,6 +166,9 @@ namespace Cypher.Systems
         void Start()
         {
             realStartTime = Time.unscaledTime;
+            // Awake can race the OSM campus spawn; hide dense Dressing again once the hierarchy is up.
+            if (RealCampusActive)
+                HideDressingOnly();
         }
 
         void Update()

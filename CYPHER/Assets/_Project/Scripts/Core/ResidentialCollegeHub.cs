@@ -36,7 +36,9 @@ namespace Cypher.Core
             if (mm != null && !mm.NightUnlocked)
             {
                 mm.ShowBanner("NIGHT LOCKED",
-                    "Finish the day mission first: enroll, study, and pass the FST quiz.",
+                    mm.Chapter == 2
+                        ? "Finish the day mission first: the Library loan desk, then pass study room 3-17."
+                        : "Finish the day mission first: enroll, study, and pass the FST quiz.",
                     3.5f, new Color(1f, 0.5f, 0.3f));
                 return;
             }

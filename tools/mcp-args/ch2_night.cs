@@ -1,0 +1,10 @@
+Cypher.Core.ChapterProgress.Unlock(2);
+Cypher.Core.ChapterProgress.Current = 2;
+var mm = Cypher.Systems.MissionManager.EnsureExists();
+mm.BeginChapter(2);
+mm.MarkStudied();
+mm.SetStep(Cypher.Systems.Ch1Step.NightUnlocked);
+if (Cypher.Core.GameState.Instance == null) new GameObject("GameState").AddComponent<Cypher.Core.GameState>();
+Cypher.Core.GameState.Instance.SetPeriod(Cypher.Core.PlayPeriod.Night);
+UnityEngine.SceneManagement.SceneManager.LoadScene("Campus_Night");
+return "night chapter=" + mm.Chapter;

@@ -1608,6 +1608,8 @@ MonoBehaviour:
     unblockable: 0
     minPhase: 1
     weight: 1
+    projectile: 0
+    projectiles: 1
   - state: atk_punch
     damage: 16
     kind: 1
@@ -1622,6 +1624,8 @@ MonoBehaviour:
     unblockable: 0
     minPhase: 1
     weight: 1
+    projectile: 0
+    projectiles: 1
   - state: atk_overhead
     damage: 28
     kind: 2
@@ -1636,6 +1640,8 @@ MonoBehaviour:
     unblockable: 1
     minPhase: 1
     weight: 0.6
+    projectile: 0
+    projectiles: 1
   hitLength: 1.5333334
   hitBigLength: 2.1666667
   knockdownLength: 3.3333335
@@ -1644,6 +1650,7 @@ MonoBehaviour:
   hasGetup: 1
   hasWalk: 1
   glow: {r: 1, g: 0.45, b: 0.1, a: 1}
+  shielded: 0
 --- !u!114 &55105566796163377
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -1,0 +1,817 @@
+{
+  "code": "ECEN2018",
+  "title": "Linear Algebra and Probability and Statistics for ECE",
+  "topics": [
+    "Linear systems and Gaussian elimination",
+    "Matrix algebra and inverses",
+    "Determinants and Cramer's rule",
+    "Vectors in 2-space and 3-space",
+    "General vector spaces and bases",
+    "Rank, nullity and matrix transformations",
+    "Eigenvalues and diagonalization",
+    "Probability and random variables"
+  ],
+  "questions": [
+    {
+      "id": "ECEN2018-001",
+      "topic": "Linear systems and Gaussian elimination",
+      "difficulty": 1,
+      "type": "mcq",
+      "text": "How many solutions can a system of linear equations have?",
+      "options": [
+        "No solution, exactly one, or infinitely many",
+        "Any finite number, e.g. exactly two",
+        "Either none or exactly one",
+        "Exactly one, always"
+      ],
+      "answer": 0,
+      "explanation": "Geometrically the equations are lines/planes; they can miss, meet at one point, or share a whole line/plane. If two distinct solutions exist, every point on the line through them is also a solution.",
+      "source": "Chapter 1.1 Introduction to systems of linear equations"
+    },
+    {
+      "id": "ECEN2018-002",
+      "topic": "Linear systems and Gaussian elimination",
+      "difficulty": 1,
+      "type": "mcq",
+      "text": "Which property distinguishes reduced row echelon form from (ordinary) row echelon form?",
+      "options": [
+        "Zero rows are placed at the top",
+        "Every entry on the main diagonal is 1",
+        "Each column containing a leading 1 has zeros everywhere else, above as well as below",
+        "Each leading entry is to the left of the one above it"
+      ],
+      "answer": 2,
+      "explanation": "Both forms need leading 1s moving right and zero rows at the bottom; RREF additionally clears the entries above each leading 1 (Gauss–Jordan elimination), which makes the solution readable directly.",
+      "source": "Chapter 1.2 Gaussian elimination"
+    },
+    {
+      "id": "ECEN2018-003",
+      "topic": "Linear systems and Gaussian elimination",
+      "difficulty": 2,
+      "type": "mcq",
+      "text": "A homogeneous system Ax = 0 has 4 equations and 6 unknowns. What can be concluded?",
+      "options": [
+        "It has only the trivial solution",
+        "It has no solution",
+        "It has infinitely many solutions",
+        "It has exactly 2 solutions"
+      ],
+      "answer": 2,
+      "explanation": "A homogeneous system is always consistent (x = 0 works). With more unknowns than equations there are at least 6 − 4 = 2 free variables, hence infinitely many solutions.",
+      "source": "Chapter 1.2 Homogeneous linear systems"
+    },
+    {
+      "id": "ECEN2018-004",
+      "topic": "Linear systems and Gaussian elimination",
+      "difficulty": 2,
+      "type": "numeric",
+      "text": "Solve the system x + y + z = 6, 2x − y + z = 3, x + 2y − z = 2. What is the value of y?",
+      "answer": 2,
+      "tolerance": 0.001,
+      "explanation": "Elimination gives x = 1, y = 2, z = 3. Check: 1 + 2 + 3 = 6, 2 − 2 + 3 = 3, 1 + 4 − 3 = 2.",
+      "source": "Chapter 1.2 Gaussian elimination"
+    },
+    {
+      "id": "ECEN2018-005",
+      "topic": "Linear systems and Gaussian elimination",
+      "difficulty": 3,
+      "type": "mcq",
+      "text": "For which value of k does the system x + ky = 1, kx + y = 1 have NO solution?",
+      "options": [
+        "k = −1",
+        "k = 1",
+        "k = ±1 (both)",
+        "k = 0"
+      ],
+      "answer": 0,
+      "explanation": "The coefficient determinant is 1 − k², zero at k = ±1. For k = 1 both equations are x + y = 1 (infinitely many solutions); for k = −1 they become x − y = 1 and −x + y = 1, i.e. x − y = −1, a contradiction.",
+      "source": "Chapter 1.2 / 1.6 Consistency of linear systems"
+    },
+    {
+      "id": "ECEN2018-006",
+      "topic": "Linear systems and Gaussian elimination",
+      "difficulty": 2,
+      "type": "mcq",
+      "text": "The augmented matrix of a system of 3 equations in 5 unknowns reduces to an echelon form with 3 leading 1s and no inconsistent row. How many free parameters does the general solution have?",
+      "options": [
+        "0",
+        "5",
+        "3",
+        "2"
+      ],
+      "answer": 3,
+      "explanation": "Free variables = number of unknowns − number of leading variables = 5 − 3 = 2.",
+      "source": "Chapter 1.2 Gaussian elimination"
+    },
+    {
+      "id": "ECEN2018-007",
+      "topic": "Matrix algebra and inverses",
+      "difficulty": 1,
+      "type": "mcq",
+      "text": "If A and B are invertible n×n matrices, (AB)⁻¹ equals:",
+      "options": [
+        "(BA)⁻¹ᵀ",
+        "B⁻¹A⁻¹",
+        "A⁻¹B⁻¹",
+        "A⁻¹ + B⁻¹"
+      ],
+      "answer": 1,
+      "explanation": "(AB)(B⁻¹A⁻¹) = A(BB⁻¹)A⁻¹ = I, so the inverse reverses the order. Matrix multiplication is not commutative, so A⁻¹B⁻¹ is generally different.",
+      "source": "Chapter 1.4 Inverses; algebraic properties of matrices"
+    },
+    {
+      "id": "ECEN2018-008",
+      "topic": "Matrix algebra and inverses",
+      "difficulty": 1,
+      "type": "mcq",
+      "text": "For matrices with compatible sizes, (AB)ᵀ equals:",
+      "options": [
+        "AB",
+        "BᵀAᵀ",
+        "(BA)⁻¹",
+        "AᵀBᵀ"
+      ],
+      "answer": 1,
+      "explanation": "Transposition reverses the order of a product, just like inversion: the (i,j) entry of (AB)ᵀ is row j of A times column i of B.",
+      "source": "Chapter 1.4 Properties of the transpose"
+    },
+    {
+      "id": "ECEN2018-009",
+      "topic": "Matrix algebra and inverses",
+      "difficulty": 2,
+      "type": "numeric",
+      "text": "Let A = [[2, 1], [5, 3]] (rows listed). What is the entry in row 2, column 1 of A⁻¹?",
+      "answer": -5,
+      "tolerance": 0.001,
+      "explanation": "det A = 2·3 − 1·5 = 1, so A⁻¹ = (1/1)[[3, −1], [−5, 2]]: swap the diagonal, negate the off-diagonal, divide by the determinant.",
+      "source": "Chapter 1.4 Inverse of a 2×2 matrix"
+    },
+    {
+      "id": "ECEN2018-010",
+      "topic": "Matrix algebra and inverses",
+      "difficulty": 2,
+      "type": "mcq",
+      "text": "A and B are symmetric n×n matrices. When is the product AB symmetric?",
+      "options": [
+        "Never",
+        "Only when both are diagonal",
+        "Always",
+        "Exactly when A and B commute (AB = BA)"
+      ],
+      "answer": 3,
+      "explanation": "(AB)ᵀ = BᵀAᵀ = BA. So AB is symmetric iff AB = BA. Diagonal matrices commute, but they are only a special case.",
+      "source": "Chapter 1.7 Diagonal, triangular and symmetric matrices"
+    },
+    {
+      "id": "ECEN2018-011",
+      "topic": "Matrix algebra and inverses",
+      "difficulty": 3,
+      "type": "numeric",
+      "text": "Let A = [[1, 2], [3, 4]] (rows listed). What is the trace of A²?",
+      "answer": 29,
+      "tolerance": 0.001,
+      "explanation": "A² = [[1·1+2·3, 1·2+2·4], [3·1+4·3, 3·2+4·4]] = [[7, 10], [15, 22]], so tr(A²) = 7 + 22 = 29. (Check: eigenvalues λ satisfy λ1² + λ2² = tr² − 2det = 25 + 4 = 29.)",
+      "source": "Chapter 1.3 Matrix multiplication and trace"
+    },
+    {
+      "id": "ECEN2018-012",
+      "topic": "Determinants and Cramer's rule",
+      "difficulty": 1,
+      "type": "mcq",
+      "text": "What happens to the determinant of a square matrix when two of its rows are interchanged?",
+      "options": [
+        "It is multiplied by 2",
+        "It changes sign",
+        "It becomes zero",
+        "It is unchanged"
+      ],
+      "answer": 1,
+      "explanation": "Row interchange multiplies det by −1; multiplying a row by k multiplies det by k; adding a multiple of one row to another leaves det unchanged.",
+      "source": "Chapter 2 Evaluating determinants by row reduction"
+    },
+    {
+      "id": "ECEN2018-013",
+      "topic": "Determinants and Cramer's rule",
+      "difficulty": 1,
+      "type": "mcq",
+      "text": "The determinant of an upper triangular matrix is:",
+      "options": [
+        "Always 1",
+        "The product of its diagonal entries",
+        "The product of its first row",
+        "The sum of its diagonal entries"
+      ],
+      "answer": 1,
+      "explanation": "Cofactor expansion down the first column of a triangular matrix leaves only the diagonal term each time, so det = a11·a22·…·ann.",
+      "source": "Chapter 2 Determinants of triangular matrices"
+    },
+    {
+      "id": "ECEN2018-014",
+      "topic": "Determinants and Cramer's rule",
+      "difficulty": 2,
+      "type": "mcq",
+      "text": "A is a 3×3 matrix with det A = 2. What is det(3A)?",
+      "options": [
+        "18",
+        "6",
+        "8",
+        "54"
+      ],
+      "answer": 3,
+      "explanation": "Each of the 3 rows is multiplied by 3, so det(3A) = 3³·det A = 27 × 2 = 54. In general det(kA) = kⁿ det A for n×n A.",
+      "source": "Chapter 2 Properties of determinants"
+    },
+    {
+      "id": "ECEN2018-015",
+      "topic": "Determinants and Cramer's rule",
+      "difficulty": 2,
+      "type": "numeric",
+      "text": "Compute det of the matrix with rows (2, 0, 1), (1, 3, 2), (1, 1, 4).",
+      "answer": 18,
+      "tolerance": 0.001,
+      "explanation": "Expand along row 1: 2·(3·4 − 2·1) − 0 + 1·(1·1 − 3·1) = 2·10 − 2 = 18.",
+      "source": "Chapter 2 Cofactor expansion"
+    },
+    {
+      "id": "ECEN2018-016",
+      "topic": "Determinants and Cramer's rule",
+      "difficulty": 2,
+      "type": "mcq",
+      "text": "A and B are 3×3 with det A = 4 and det B = −2. What is det(A⁻¹Bᵀ)?",
+      "options": [
+        "0.5",
+        "−0.5",
+        "−8",
+        "2"
+      ],
+      "answer": 1,
+      "explanation": "det(A⁻¹) = 1/det A = 1/4 and det(Bᵀ) = det B = −2, so the product is −2/4 = −0.5.",
+      "source": "Chapter 2 Properties of determinants"
+    },
+    {
+      "id": "ECEN2018-017",
+      "topic": "Determinants and Cramer's rule",
+      "difficulty": 3,
+      "type": "numeric",
+      "text": "Use Cramer's rule on x + 2z = 6, −3x + 4y + 6z = 30, −x − 2y + 3z = 8. What is y? (give a decimal)",
+      "answer": 1.63636,
+      "tolerance": 0.01,
+      "explanation": "det A = 44. Replacing column 2 by (6, 30, 8) gives det A₂ = 72, so y = 72/44 = 18/11 ≈ 1.636 (x = −10/11, z = 38/11).",
+      "source": "Chapter 2 Cramer's rule"
+    },
+    {
+      "id": "ECEN2018-018",
+      "topic": "Determinants and Cramer's rule",
+      "difficulty": 3,
+      "type": "mcq",
+      "text": "For an invertible square matrix A, which formula gives A⁻¹?",
+      "options": [
+        "The cofactor matrix divided by det(A), without transposing",
+        "Aᵀ/det(A)",
+        "adj(A)/det(A), where adj(A) is the transpose of the cofactor matrix",
+        "det(A)·adj(A)"
+      ],
+      "answer": 2,
+      "explanation": "A·adj(A) = det(A)·I, so A⁻¹ = adj(A)/det(A). The adjoint is the TRANSPOSE of the matrix of cofactors; forgetting the transpose is a common error.",
+      "source": "Chapter 2 Adjoint and inverse"
+    },
+    {
+      "id": "ECEN2018-019",
+      "topic": "Vectors in 2-space and 3-space",
+      "difficulty": 1,
+      "type": "mcq",
+      "text": "Two non-zero vectors u and v satisfy u·v = 0. This means:",
+      "options": [
+        "They have equal length",
+        "They are parallel",
+        "They are orthogonal (the angle between them is 90°)",
+        "One of them is the zero vector"
+      ],
+      "answer": 2,
+      "explanation": "u·v = ‖u‖‖v‖cos θ, so for non-zero vectors the dot product vanishes only when cos θ = 0.",
+      "source": "Chapter 3 Dot product"
+    },
+    {
+      "id": "ECEN2018-020",
+      "topic": "Vectors in 2-space and 3-space",
+      "difficulty": 1,
+      "type": "mcq",
+      "text": "For the standard unit vectors in a right-handed system, j × i equals:",
+      "options": [
+        "k",
+        "0",
+        "i",
+        "−k"
+      ],
+      "answer": 3,
+      "explanation": "Going around i → j → k in the cyclic order gives positive results (i × j = k); reversing the order gives the negative, so j × i = −k.",
+      "source": "Chapter 3.4 Cross product of standard unit vectors"
+    },
+    {
+      "id": "ECEN2018-021",
+      "topic": "Vectors in 2-space and 3-space",
+      "difficulty": 2,
+      "type": "numeric",
+      "text": "What is the angle between u = (1, 1, 0) and v = (1, 0, 1), in degrees?",
+      "answer": 60,
+      "tolerance": 0.02,
+      "unit": "°",
+      "explanation": "cos θ = u·v/(‖u‖‖v‖) = 1/(√2·√2) = 1/2, so θ = 60°.",
+      "source": "Chapter 3 Dot product and angle"
+    },
+    {
+      "id": "ECEN2018-022",
+      "topic": "Vectors in 2-space and 3-space",
+      "difficulty": 2,
+      "type": "mcq",
+      "text": "Compute u × v for u = (1, 2, −2) and v = (3, 0, 1).",
+      "options": [
+        "(−2, 7, 6)",
+        "(3, 0, −2)",
+        "(2, 7, −6)",
+        "(2, −7, −6)"
+      ],
+      "answer": 3,
+      "explanation": "Using the determinant form: i(2·1 − (−2)·0) − j(1·1 − (−2)·3) + k(1·0 − 2·3) = (2, −7, −6). Reversing the order would give (−2, 7, 6).",
+      "source": "Chapter 3.4 Determinant form of the cross product"
+    },
+    {
+      "id": "ECEN2018-023",
+      "topic": "Vectors in 2-space and 3-space",
+      "difficulty": 2,
+      "type": "mcq",
+      "text": "What is the length of the orthogonal projection of u = (2, −1, 3) onto a = (4, −1, 2)?",
+      "options": [
+        "15",
+        "15/√21 ≈ 3.27",
+        "15/21 ≈ 0.71",
+        "√14 ≈ 3.74"
+      ],
+      "answer": 1,
+      "explanation": "‖proj_a u‖ = |u·a|/‖a‖ = |8 + 1 + 6|/√21 = 15/√21 ≈ 3.27. Dividing by ‖a‖² gives the scalar multiplying a, not the length.",
+      "source": "Chapter 3 Orthogonal projections"
+    },
+    {
+      "id": "ECEN2018-024",
+      "topic": "Vectors in 2-space and 3-space",
+      "difficulty": 3,
+      "type": "numeric",
+      "text": "What is the area of the triangle with vertices P1(2, 2, 0), P2(−1, 0, 2) and P3(0, 4, 3)?",
+      "answer": 7.5,
+      "tolerance": 0.02,
+      "explanation": "P1P2 = (−3, −2, 2), P1P3 = (−2, 2, 3). Their cross product is (−10, 5, −10) with norm 15, so the area is ½·15 = 7.5.",
+      "source": "Chapter 3.4 Area of a triangle via cross product"
+    },
+    {
+      "id": "ECEN2018-025",
+      "topic": "Vectors in 2-space and 3-space",
+      "difficulty": 3,
+      "type": "numeric",
+      "text": "What is the distance from the point P(−3, 1, 3) to the plane 5x + z = 3y − 4?",
+      "answer": 1.85934,
+      "tolerance": 0.02,
+      "explanation": "Rewrite as 5x − 3y + z + 4 = 0. D = |5(−3) − 3(1) + 3 + 4|/√(25 + 9 + 1) = 11/√35 ≈ 1.859.",
+      "source": "Chapter 3.5 Distance from a point to a plane; Test 2"
+    },
+    {
+      "id": "ECEN2018-026",
+      "topic": "General vector spaces and bases",
+      "difficulty": 1,
+      "type": "mcq",
+      "text": "A non-empty subset W of a vector space V is a subspace if and only if:",
+      "options": [
+        "W is closed under vector addition and scalar multiplication",
+        "W is closed under addition only",
+        "W contains the standard basis vectors",
+        "W contains at least two vectors"
+      ],
+      "answer": 0,
+      "explanation": "The other axioms are inherited from V, so only closure under + and scalar multiplication must be checked (closure under scalars also guarantees 0 ∈ W).",
+      "source": "Chapter 4.2 Subspaces"
+    },
+    {
+      "id": "ECEN2018-027",
+      "topic": "General vector spaces and bases",
+      "difficulty": 2,
+      "type": "mcq",
+      "text": "Which of these subsets of R³ is a subspace?",
+      "options": [
+        "The plane x − y = 0",
+        "The set of vectors with all components ≥ 0",
+        "The union of the x-axis and the y-axis",
+        "The plane x + y = 1"
+      ],
+      "answer": 0,
+      "explanation": "x − y = 0 passes through the origin and is closed under both operations. x + y = 1 misses 0; the first octant fails scalar multiplication by −1; the union of two axes fails addition ((1,0,0) + (0,1,0)).",
+      "source": "Chapter 4.2 Subspaces; Test 2"
+    },
+    {
+      "id": "ECEN2018-028",
+      "topic": "General vector spaces and bases",
+      "difficulty": 2,
+      "type": "mcq",
+      "text": "What is the dimension of the subspace of R³ defined by x − y = 0, and which is a basis?",
+      "options": [
+        "3; the standard basis",
+        "2; for example {(1, −1, 0), (0, 0, 1)}",
+        "2; for example {(1, 1, 0), (0, 0, 1)}",
+        "1; for example {(1, 1, 0)}"
+      ],
+      "answer": 2,
+      "explanation": "Set y = x and keep z free: (x, x, z) = x(1, 1, 0) + z(0, 0, 1). Two free parameters give dimension 2. (1, −1, 0) does not satisfy x − y = 0.",
+      "source": "Chapter 4.4–4.5 Basis and dimension; Test 2"
+    },
+    {
+      "id": "ECEN2018-029",
+      "topic": "General vector spaces and bases",
+      "difficulty": 3,
+      "type": "mcq",
+      "text": "For which real a are v1 = (a, 1, 1), v2 = (1, a, 1), v3 = (1, 1, a) linearly dependent?",
+      "options": [
+        "a = 0 only",
+        "a = 1 only",
+        "a = −1 or a = 2",
+        "a = 1 or a = −2"
+      ],
+      "answer": 3,
+      "explanation": "They are dependent exactly when det = a³ − 3a + 2 = (a − 1)²(a + 2) = 0. At a = 1 all three vectors coincide; at a = −2 they sum to zero.",
+      "source": "Chapter 4.3 Linear independence; Test 2"
+    },
+    {
+      "id": "ECEN2018-030",
+      "topic": "General vector spaces and bases",
+      "difficulty": 1,
+      "type": "mcq",
+      "text": "Any set of 5 vectors in R⁴ is:",
+      "options": [
+        "Linearly dependent",
+        "A spanning set of R⁴",
+        "A basis of R⁴",
+        "Linearly independent"
+      ],
+      "answer": 0,
+      "explanation": "In an n-dimensional space any set with more than n vectors is linearly dependent. A set of 5 vectors may or may not span R⁴.",
+      "source": "Chapter 4.5 Dimension"
+    },
+    {
+      "id": "ECEN2018-031",
+      "topic": "General vector spaces and bases",
+      "difficulty": 3,
+      "type": "mcq",
+      "text": "Find the coordinate vector of v = (1, 0, 1) relative to the basis S = {(1, 2, 2), (2, 1, 1), (−1, 0, 1)}.",
+      "options": [
+        "(−2/3, 4/3, 1)",
+        "(−2/3, 4/3, −1)",
+        "(1, 0, 1)",
+        "(2/3, −4/3, 1)"
+      ],
+      "answer": 0,
+      "explanation": "Solve c1(1,2,2) + c2(2,1,1) + c3(−1,0,1) = (1,0,1). Subtracting the y- and z-equations gives c3 = 1; then c1 + 2c2 = 2 and 2c1 + c2 = 0 give c1 = −2/3, c2 = 4/3.",
+      "source": "Chapter 4.4 Coordinates and basis; Test 2"
+    },
+    {
+      "id": "ECEN2018-032",
+      "topic": "General vector spaces and bases",
+      "difficulty": 1,
+      "type": "mcq",
+      "text": "What is the dimension of P2, the vector space of polynomials of degree at most 2?",
+      "options": [
+        "1",
+        "3",
+        "2",
+        "Infinite"
+      ],
+      "answer": 1,
+      "explanation": "The standard basis is {1, x, x²}, which has three elements.",
+      "source": "Chapter 4.5 Dimension"
+    },
+    {
+      "id": "ECEN2018-033",
+      "topic": "Rank, nullity and matrix transformations",
+      "difficulty": 1,
+      "type": "mcq",
+      "text": "For an m×n matrix A, the dimension theorem (rank–nullity) states:",
+      "options": [
+        "rank(A) · nullity(A) = n",
+        "rank(A) + nullity(A) = m, the number of rows",
+        "rank(A) + nullity(A) = n, the number of columns",
+        "rank(A) = nullity(A)"
+      ],
+      "answer": 2,
+      "explanation": "The leading variables count the rank and the free variables count the nullity; together they account for all n unknowns of Ax = 0.",
+      "source": "Chapter 4.8 Rank and nullity"
+    },
+    {
+      "id": "ECEN2018-034",
+      "topic": "Rank, nullity and matrix transformations",
+      "difficulty": 2,
+      "type": "numeric",
+      "text": "A 4×6 matrix has rank 3. What is the dimension of its null space?",
+      "answer": 3,
+      "tolerance": 0.001,
+      "explanation": "nullity = n − rank = 6 − 3 = 3 (n is the number of columns).",
+      "source": "Chapter 4.8 Rank and nullity"
+    },
+    {
+      "id": "ECEN2018-035",
+      "topic": "Rank, nullity and matrix transformations",
+      "difficulty": 2,
+      "type": "mcq",
+      "text": "Which is the standard matrix of the counter-clockwise rotation by θ in R² (rows listed)?",
+      "options": [
+        "[[sin θ, cos θ], [cos θ, −sin θ]]",
+        "[[cos θ, sin θ], [−sin θ, cos θ]]",
+        "[[cos θ, −sin θ], [sin θ, cos θ]]",
+        "[[cos θ, 0], [0, sin θ]]"
+      ],
+      "answer": 2,
+      "explanation": "The columns are the images of e1 = (1,0) → (cos θ, sin θ) and e2 = (0,1) → (−sin θ, cos θ). [[cos θ, sin θ], [−sin θ, cos θ]] is the clockwise rotation.",
+      "source": "Chapter 4.9 Rotation operators"
+    },
+    {
+      "id": "ECEN2018-036",
+      "topic": "Rank, nullity and matrix transformations",
+      "difficulty": 1,
+      "type": "mcq",
+      "text": "The system Ax = b is consistent if and only if:",
+      "options": [
+        "b lies in the column space of A",
+        "A is square",
+        "b lies in the null space of A",
+        "b lies in the row space of A"
+      ],
+      "answer": 0,
+      "explanation": "Ax is a linear combination of the columns of A with weights x, so a solution exists exactly when b is such a combination.",
+      "source": "Chapter 4.7 Row space, column space and null space"
+    },
+    {
+      "id": "ECEN2018-037",
+      "topic": "Rank, nullity and matrix transformations",
+      "difficulty": 3,
+      "type": "mcq",
+      "text": "Let A have rows (1, 0, −3), (2, x, −6), (1, 3, x − 5). For which x is rank(A) = 2?",
+      "options": [
+        "x = 0 or x = 2 (otherwise rank 3)",
+        "x = 0 only",
+        "x = 5 only",
+        "No value: rank is always 3"
+      ],
+      "answer": 0,
+      "explanation": "R2 − 2R1 = (0, x, 0) and R3 − R1 = (0, 3, x − 2). The remaining 2×2 block has det x(x − 2), so the rank drops to 2 when x = 0 or x = 2; then nullity = 1.",
+      "source": "Chapter 4.8 Rank and nullity; Test 3"
+    },
+    {
+      "id": "ECEN2018-038",
+      "topic": "Rank, nullity and matrix transformations",
+      "difficulty": 2,
+      "type": "numeric",
+      "text": "A two-state Markov chain has transition matrix P = [[0.8, 0.3], [0.2, 0.7]] (columns sum to 1). In the steady-state vector q = (q1, q2), what is q1?",
+      "answer": 0.6,
+      "tolerance": 0.01,
+      "explanation": "Solve Pq = q with q1 + q2 = 1: 0.8q1 + 0.3q2 = q1 → 0.2q1 = 0.3q2 → q1 = 1.5q2, so q = (0.6, 0.4).",
+      "source": "Chapter 4.12 Regular Markov chains"
+    },
+    {
+      "id": "ECEN2018-039",
+      "topic": "Eigenvalues and diagonalization",
+      "difficulty": 1,
+      "type": "mcq",
+      "text": "The eigenvalues of a triangular matrix are:",
+      "options": [
+        "The row sums",
+        "The entries of its first row",
+        "Its diagonal entries",
+        "Always 0 and 1"
+      ],
+      "answer": 2,
+      "explanation": "det(λI − A) for triangular A is the product of (λ − aii), so the roots are the diagonal entries.",
+      "source": "Chapter 5.1 Eigenvalues of triangular matrices"
+    },
+    {
+      "id": "ECEN2018-040",
+      "topic": "Eigenvalues and diagonalization",
+      "difficulty": 2,
+      "type": "numeric",
+      "text": "What is the largest eigenvalue of A = [[4, 1], [2, 3]] (rows listed)?",
+      "answer": 5,
+      "tolerance": 0.001,
+      "explanation": "Characteristic equation λ² − 7λ + 10 = 0 (trace 7, det 10), giving λ = 5 and λ = 2.",
+      "source": "Chapter 5.1 Characteristic equation"
+    },
+    {
+      "id": "ECEN2018-041",
+      "topic": "Eigenvalues and diagonalization",
+      "difficulty": 2,
+      "type": "mcq",
+      "text": "For any n×n matrix A with eigenvalues λ1, …, λn (counted with multiplicity):",
+      "options": [
+        "Πλi = tr(A²)",
+        "Σλi = 0 always",
+        "Σλi = tr(A) and Πλi = det(A)",
+        "Σλi = det(A) and Πλi = tr(A)"
+      ],
+      "answer": 2,
+      "explanation": "Comparing the coefficients of the characteristic polynomial with (λ − λ1)…(λ − λn) gives these identities; in particular A is singular iff 0 is an eigenvalue.",
+      "source": "Chapter 5.1–5.2 Similarity invariants"
+    },
+    {
+      "id": "ECEN2018-042",
+      "topic": "Eigenvalues and diagonalization",
+      "difficulty": 3,
+      "type": "numeric",
+      "text": "A 3×3 matrix A has eigenvalues 1, 2 and 3. Let B = A + A² + 2A³. What is det(B)?",
+      "answer": 5808,
+      "tolerance": 0.001,
+      "explanation": "B has eigenvalues f(λ) = λ + λ² + 2λ³: f(1) = 4, f(2) = 22, f(3) = 66. det B = 4·22·66 = 5808. (B is diagonalizable since A has distinct eigenvalues.)",
+      "source": "Chapter 5 Eigenvalues of polynomials in A; Test 3"
+    },
+    {
+      "id": "ECEN2018-043",
+      "topic": "Eigenvalues and diagonalization",
+      "difficulty": 3,
+      "type": "mcq",
+      "text": "A 3×3 matrix A has eigenvalues 1, 2 and 3. What is det(A − 5I)?",
+      "options": [
+        "−9",
+        "−24",
+        "6",
+        "24"
+      ],
+      "answer": 1,
+      "explanation": "A − 5I has eigenvalues 1 − 5, 2 − 5, 3 − 5 = −4, −3, −2, whose product is −24.",
+      "source": "Chapter 5 Eigenvalues; Test 3"
+    },
+    {
+      "id": "ECEN2018-044",
+      "topic": "Eigenvalues and diagonalization",
+      "difficulty": 1,
+      "type": "mcq",
+      "text": "An n×n matrix A is diagonalizable if and only if:",
+      "options": [
+        "It is invertible",
+        "Its determinant is positive",
+        "All its eigenvalues are non-zero",
+        "It has n linearly independent eigenvectors"
+      ],
+      "answer": 3,
+      "explanation": "Then P = [eigenvectors] is invertible and P⁻¹AP = D. Distinct eigenvalues are sufficient but not necessary; invertibility is unrelated.",
+      "source": "Chapter 5.2 Diagonalization"
+    },
+    {
+      "id": "ECEN2018-045",
+      "topic": "Eigenvalues and diagonalization",
+      "difficulty": 3,
+      "type": "numeric",
+      "text": "Let A = [[1, 2], [2, 1]] (rows listed). Using diagonalization, what is the (1,1) entry of A⁵?",
+      "answer": 121,
+      "tolerance": 0.001,
+      "explanation": "Eigenvalues 3 and −1 with eigenvectors (1,1) and (1,−1). A⁵ = PD⁵P⁻¹ gives the (1,1) entry (3⁵ + (−1)⁵)/2 = (243 − 1)/2 = 121.",
+      "source": "Chapter 5.2 Powers of a matrix; Test 3"
+    },
+    {
+      "id": "ECEN2018-046",
+      "topic": "Eigenvalues and diagonalization",
+      "difficulty": 2,
+      "type": "mcq",
+      "text": "Which statement is true for every real symmetric matrix?",
+      "options": [
+        "It has only one distinct eigenvalue",
+        "Its eigenvalues are all positive",
+        "It is always invertible",
+        "Its eigenvalues are real and it can be orthogonally diagonalized"
+      ],
+      "answer": 3,
+      "explanation": "Symmetric matrices have real eigenvalues and orthogonal eigenvectors for distinct eigenvalues, so A = QDQᵀ with Q orthogonal. Positive eigenvalues require positive definiteness.",
+      "source": "Syllabus week 6–7: symmetric matrices; Chapter 5"
+    },
+    {
+      "id": "ECEN2018-047",
+      "topic": "Eigenvalues and diagonalization",
+      "difficulty": 2,
+      "type": "mcq",
+      "text": "If B = P⁻¹AP (A and B are similar), which property is NOT necessarily shared by A and B?",
+      "options": [
+        "Their determinant",
+        "Their eigenvalues",
+        "Their trace",
+        "Their eigenvectors"
+      ],
+      "answer": 3,
+      "explanation": "Similar matrices share det, trace, rank, characteristic polynomial and eigenvalues. Eigenvectors transform: if Ax = λx then B(P⁻¹x) = λ(P⁻¹x).",
+      "source": "Chapter 5.2 Similarity invariants"
+    },
+    {
+      "id": "ECEN2018-048",
+      "topic": "Probability and random variables",
+      "difficulty": 1,
+      "type": "mcq",
+      "text": "P(A) = 0.5, P(B) = 0.4 and P(A∩B) = 0.2. What is P(A∪B)?",
+      "options": [
+        "0.7",
+        "0.9",
+        "0.1",
+        "0.2"
+      ],
+      "answer": 0,
+      "explanation": "Inclusion–exclusion: P(A∪B) = P(A) + P(B) − P(A∩B) = 0.5 + 0.4 − 0.2 = 0.7. Here P(A∩B) = P(A)P(B), so A and B are also independent.",
+      "source": "Syllabus week 8: sample spaces, events, probability"
+    },
+    {
+      "id": "ECEN2018-049",
+      "topic": "Probability and random variables",
+      "difficulty": 2,
+      "type": "numeric",
+      "text": "A binary channel sends 1 with probability 0.6. A sent 1 is received as 1 with probability 0.9; a sent 0 is received as 1 with probability 0.2. Given that 1 is received, what is the probability that 1 was sent?",
+      "answer": 0.870968,
+      "tolerance": 0.01,
+      "explanation": "P(R1) = 0.6·0.9 + 0.4·0.2 = 0.62 (total probability). P(S1|R1) = 0.54/0.62 ≈ 0.871 (Bayes' rule).",
+      "source": "Syllabus weeks 9–10: total probability, Bayes rule"
+    },
+    {
+      "id": "ECEN2018-050",
+      "topic": "Probability and random variables",
+      "difficulty": 2,
+      "type": "numeric",
+      "text": "X is uniformly distributed on [0, 4]. What is Var(X)?",
+      "answer": 1.33333,
+      "tolerance": 0.01,
+      "explanation": "For U(a, b), Var = (b − a)²/12 = 16/12 ≈ 1.333 (and E[X] = 2).",
+      "source": "Syllabus weeks 11–12: continuous random variables, variance"
+    },
+    {
+      "id": "ECEN2018-051",
+      "topic": "Probability and random variables",
+      "difficulty": 1,
+      "type": "mcq",
+      "text": "Events A and B (with non-zero probabilities) are independent if and only if:",
+      "options": [
+        "P(A|B) = P(B|A)",
+        "P(A∩B) = P(A)·P(B)",
+        "P(A∩B) = 0",
+        "P(A∪B) = P(A) + P(B)"
+      ],
+      "answer": 1,
+      "explanation": "Independence means knowing B does not change the probability of A: P(A|B) = P(A), equivalently P(A∩B) = P(A)P(B). P(A∩B) = 0 describes mutually exclusive events.",
+      "source": "Syllabus week 10: independence"
+    },
+    {
+      "id": "ECEN2018-052",
+      "topic": "Probability and random variables",
+      "difficulty": 2,
+      "type": "mcq",
+      "text": "X and Y are independent with Var(X) = 1 and Var(Y) = 2. What is Var(2X − 3Y)?",
+      "options": [
+        "−4",
+        "22",
+        "14",
+        "8"
+      ],
+      "answer": 1,
+      "explanation": "For independent variables Var(aX + bY) = a²Var X + b²Var Y = 4·1 + 9·2 = 22. The minus sign does not reduce the variance because b is squared.",
+      "source": "Syllabus weeks 12–14: variance, covariance"
+    },
+    {
+      "id": "ECEN2018-053",
+      "topic": "Probability and random variables",
+      "difficulty": 2,
+      "type": "mcq",
+      "text": "Cov(X, Y) = 3, Var(X) = 4 and Var(Y) = 9. What is the correlation coefficient ρ(X, Y)?",
+      "options": [
+        "0.5",
+        "3",
+        "0.083",
+        "0.75"
+      ],
+      "answer": 0,
+      "explanation": "ρ = Cov/(σXσY) = 3/(2·3) = 0.5. Dividing by the variances instead of standard deviations (3/36) is a common slip.",
+      "source": "Syllabus week 14: covariance and correlation"
+    },
+    {
+      "id": "ECEN2018-054",
+      "topic": "Probability and random variables",
+      "difficulty": 3,
+      "type": "numeric",
+      "text": "The lifetime of a component is exponential with rate λ = 0.5 per year. What is the probability it survives more than 3 years?",
+      "answer": 0.22313,
+      "tolerance": 0.01,
+      "explanation": "For an exponential variable P(X > t) = e^(−λt) = e^(−0.5·3) = e^(−1.5) ≈ 0.2231. Mean lifetime is 1/λ = 2 years.",
+      "source": "Syllabus week 11: continuous random variables"
+    },
+    {
+      "id": "ECEN2018-055",
+      "topic": "Probability and random variables",
+      "difficulty": 1,
+      "type": "mcq",
+      "text": "The central limit theorem states that the standardized sum (or mean) of many i.i.d. random variables with finite variance:",
+      "options": [
+        "Tends to the original distribution",
+        "Becomes exactly uniform",
+        "Tends to a standard normal distribution, whatever the original distribution",
+        "Converges to zero variance in its standardized form"
+      ],
+      "answer": 2,
+      "explanation": "(ΣXi − nμ)/(σ√n) → N(0,1). The law of large numbers, by contrast, says the sample mean itself converges to μ.",
+      "source": "Syllabus: law of large numbers and central limit theorem"
+    }
+  ]
+}

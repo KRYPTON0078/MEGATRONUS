@@ -1,0 +1,612 @@
+{
+  "code": "ECEN3004",
+  "title": "Fundamental Bio-Electricity",
+  "topics": [
+    "Biochemistry basics",
+    "Cells and biomolecules",
+    "Membrane biophysics",
+    "Electrokinetics",
+    "Spectroscopy",
+    "Electrochemistry",
+    "Biosensors",
+    "Sensor instrumentation",
+    "Microfluidics"
+  ],
+  "questions": [
+    {
+      "id": "ECEN3004-001",
+      "topic": "Biochemistry basics",
+      "difficulty": 1,
+      "type": "mcq",
+      "text": "A laboratory buffer that resists pH change is usually prepared from which combination?",
+      "options": [
+        "A strong acid and a strong base in equal moles",
+        "A strong acid and its salt",
+        "Pure water with dissolved NaCl",
+        "A weak acid and its salt (conjugate base)"
+      ],
+      "answer": 3,
+      "explanation": "The weak acid HA neutralises added OH− and its conjugate base A− neutralises added H+, so the pH changes little.",
+      "source": "L1 - Acids, bases and buffers"
+    },
+    {
+      "id": "ECEN3004-002",
+      "topic": "Biochemistry basics",
+      "difficulty": 1,
+      "type": "mcq",
+      "text": "The pKa of a weak acid is equal to the pH at which:",
+      "options": [
+        "all of the acid molecules are dissociated",
+        "the solution is exactly neutral (pH 7)",
+        "half of the acid molecules are dissociated",
+        "the acid no longer reacts with OH−"
+      ],
+      "answer": 2,
+      "explanation": "From Henderson-Hasselbalch, pH = pKa + log([A−]/[HA]); when [A−] = [HA] the log term is 0, so pH = pKa.",
+      "source": "L1 - Titration of weak acids"
+    },
+    {
+      "id": "ECEN3004-003",
+      "topic": "Biochemistry basics",
+      "difficulty": 2,
+      "type": "numeric",
+      "text": "How many grams of NaCl (molecular weight 58 g/mol) are needed to make 250 mL of a 0.2 M solution?",
+      "answer": 2.9,
+      "tolerance": 0.02,
+      "unit": "g",
+      "explanation": "Moles = 0.2 mol/L × 0.25 L = 0.05 mol; mass = 0.05 × 58 = 2.9 g.",
+      "source": "L1 - Concentration calculation"
+    },
+    {
+      "id": "ECEN3004-004",
+      "topic": "Biochemistry basics",
+      "difficulty": 2,
+      "type": "numeric",
+      "text": "An acetic acid buffer (pKa = 4.76) contains acetate and acetic acid in a 10:1 ratio. What is its pH?",
+      "answer": 5.76,
+      "tolerance": 0.01,
+      "explanation": "Henderson-Hasselbalch: pH = pKa + log([A−]/[HA]) = 4.76 + log(10) = 5.76.",
+      "source": "L1 - Henderson-Hasselbalch equation"
+    },
+    {
+      "id": "ECEN3004-005",
+      "topic": "Cells and biomolecules",
+      "difficulty": 1,
+      "type": "mcq",
+      "text": "Which interaction mainly stabilises the alpha helix and beta sheet of protein secondary structure?",
+      "options": [
+        "Disulphide bridges between cysteines",
+        "Peptide bonds between side chains",
+        "Ionic salt bridges only",
+        "Hydrogen bonds between backbone amide groups"
+      ],
+      "answer": 3,
+      "explanation": "Secondary structures are held by regular hydrogen bonds between backbone C=O and N–H groups (3.6 residues per helix turn).",
+      "source": "L2 - Protein structures"
+    },
+    {
+      "id": "ECEN3004-006",
+      "topic": "Cells and biomolecules",
+      "difficulty": 1,
+      "type": "mcq",
+      "text": "Compared with DNA, RNA:",
+      "options": [
+        "uses uracil in place of cytosine and is double-stranded",
+        "uses thymine in place of uracil and is more rigid",
+        "uses uracil in place of thymine and is usually single-stranded",
+        "contains deoxyribose and forms a stable double helix"
+      ],
+      "answer": 2,
+      "explanation": "RNA bases are A, C, G, U (U replaces T); RNA is single-stranded and more flexible than DNA.",
+      "source": "L2 - Nucleotides, DNA and RNA"
+    },
+    {
+      "id": "ECEN3004-007",
+      "topic": "Cells and biomolecules",
+      "difficulty": 1,
+      "type": "mcq",
+      "text": "Which process converts RNA into DNA, as happens in HIV-infected cells?",
+      "options": [
+        "Reverse transcription",
+        "Transcription",
+        "Translation",
+        "DNA replication"
+      ],
+      "answer": 0,
+      "explanation": "Normally DNA→RNA is transcription and RNA→protein is translation; retroviruses such as HIV use reverse transcription (RNA→DNA).",
+      "source": "L2 - Central dogma"
+    },
+    {
+      "id": "ECEN3004-008",
+      "topic": "Membrane biophysics",
+      "difficulty": 1,
+      "type": "mcq",
+      "text": "A red blood cell placed in a hypertonic solution will:",
+      "options": [
+        "gain water and swell",
+        "lose water and shrink",
+        "show no net water movement",
+        "actively pump water inward using ATP"
+      ],
+      "answer": 1,
+      "explanation": "Hypertonic means higher solute outside, so water moves out of the cell by osmosis and the cell shrinks.",
+      "source": "L3 - Tonicity"
+    },
+    {
+      "id": "ECEN3004-009",
+      "topic": "Membrane biophysics",
+      "difficulty": 2,
+      "type": "numeric",
+      "text": "What is the osmolarity of a solution containing 100 mM NaCl and 20 mM MgCl2, assuming full dissociation?",
+      "answer": 260,
+      "tolerance": 0,
+      "unit": "mOsm",
+      "explanation": "Osmolarity = particles × molarity: NaCl gives 2 × 100 = 200 mOsm and MgCl2 gives 3 × 20 = 60 mOsm; total 260 mOsm.",
+      "source": "L3 - Osmolarity"
+    },
+    {
+      "id": "ECEN3004-010",
+      "topic": "Membrane biophysics",
+      "difficulty": 2,
+      "type": "mcq",
+      "text": "At the same molar concentration, which solution screens electrostatic interactions most effectively (shortest Debye length)?",
+      "options": [
+        "CaCl2",
+        "NaCl",
+        "KCl",
+        "Glucose"
+      ],
+      "answer": 0,
+      "explanation": "Multivalent ions raise the ionic strength more, which shortens the Debye screening length; CaCl2 screens better than NaCl, and glucose is non-ionic.",
+      "source": "L3 - Debye screening length"
+    },
+    {
+      "id": "ECEN3004-011",
+      "topic": "Membrane biophysics",
+      "difficulty": 1,
+      "type": "mcq",
+      "text": "The sodium-potassium pump is an example of:",
+      "options": [
+        "simple diffusion through the lipid bilayer",
+        "active transport that uses ATP to move ions against their gradients",
+        "facilitated diffusion through a gated channel",
+        "osmosis"
+      ],
+      "answer": 1,
+      "explanation": "Active transport uses ATP-powered transporter proteins to keep high K+ inside and high Na+ outside the cell.",
+      "source": "L3 - Active transport"
+    },
+    {
+      "id": "ECEN3004-012",
+      "topic": "Membrane biophysics",
+      "difficulty": 1,
+      "type": "mcq",
+      "text": "The hydrophobic effect that drives protein folding is mainly:",
+      "options": [
+        "a covalent attraction between nonpolar molecules",
+        "entropy-driven, from the ordering of water around nonpolar groups",
+        "a repulsive force between nonpolar molecules and water",
+        "an electrostatic attraction between ions"
+      ],
+      "answer": 1,
+      "explanation": "The lecture stresses the hydrophobic effect involves neither a true repulsion nor attraction; burying nonpolar groups frees ordered water and raises entropy.",
+      "source": "L3 - Hydrophobic and hydration forces"
+    },
+    {
+      "id": "ECEN3004-013",
+      "topic": "Membrane biophysics",
+      "difficulty": 2,
+      "type": "mcq",
+      "text": "According to the Goldman (GHK) equation, the resting membrane potential lies closest to the Nernst potential of:",
+      "options": [
+        "the ion with the highest membrane permeability",
+        "the ion with the highest extracellular concentration",
+        "the ion with the largest valence",
+        "the ion with the lowest membrane permeability"
+      ],
+      "answer": 0,
+      "explanation": "Each ion is weighted by its permeability P, so the potential is set by the ion whose flux dominates (K+ at rest).",
+      "source": "L3 - Equilibrium membrane potential"
+    },
+    {
+      "id": "ECEN3004-014",
+      "topic": "Membrane biophysics",
+      "difficulty": 3,
+      "type": "numeric",
+      "text": "At 37 °C, [K+] is 140 mM inside a cell and 5 mM outside. Using the Nernst equation, what is the K+ equilibrium potential (Vin − Vout)?",
+      "answer": -89.0,
+      "tolerance": 0.02,
+      "unit": "mV",
+      "explanation": "V = (RT/zF) ln([K]out/[K]in) = (8.31 × 310 / 96485) × ln(5/140) = 26.7 mV × (−3.33) ≈ −89 mV.",
+      "source": "L3 - Nernst equation"
+    },
+    {
+      "id": "ECEN3004-015",
+      "topic": "Membrane biophysics",
+      "difficulty": 3,
+      "type": "numeric",
+      "text": "Equal volumes: side 1 has 0.1 M K+ with a non-diffusible anion P−, side 2 has 0.1 M KCl. Only K+ and Cl− cross. At Donnan equilibrium, what is [K+] on side 1?",
+      "answer": 0.1333,
+      "tolerance": 0.02,
+      "unit": "M",
+      "explanation": "If x M of KCl moves to side 1: [K]1[Cl]1 = [K]2[Cl]2 gives (0.1 + x)x = (0.1 − x)², so x = 0.0333 M and [K+]1 = 0.133 M.",
+      "source": "L3 - Donnan equilibrium"
+    },
+    {
+      "id": "ECEN3004-016",
+      "topic": "Membrane biophysics",
+      "difficulty": 3,
+      "type": "numeric",
+      "text": "A spherical cell of radius 10 μm has membrane capacitance 10 mF/m² and rests at −70 mV. How many monovalent ions must cross the membrane to set this potential? Give millions of ions.",
+      "answer": 5.49,
+      "tolerance": 0.03,
+      "unit": "million ions",
+      "explanation": "Q = Cm × 4πr² × V = 0.01 × 1.257×10⁻⁹ m² × 0.07 V = 8.8×10⁻¹³ C; N = Q/e = 8.8×10⁻¹³ / 1.602×10⁻¹⁹ ≈ 5.5×10⁶.",
+      "source": "L3 - Probing electrical properties of cells"
+    },
+    {
+      "id": "ECEN3004-017",
+      "topic": "Membrane biophysics",
+      "difficulty": 3,
+      "type": "mcq",
+      "text": "A neuron rests at −70 mV, with E_K = −90 mV and E_Na = +60 mV. If Na+ permeability suddenly rises far above K+ permeability, the membrane potential will:",
+      "options": [
+        "move toward −90 mV (hyperpolarise)",
+        "move toward +60 mV (depolarise)",
+        "stay at −70 mV, since permeability does not matter",
+        "settle at exactly 0 mV"
+      ],
+      "answer": 1,
+      "explanation": "In the Goldman equation the potential is pulled toward the Nernst potential of the most permeable ion, so it moves toward E_Na.",
+      "source": "L3 - Membrane potentials"
+    },
+    {
+      "id": "ECEN3004-018",
+      "topic": "Electrokinetics",
+      "difficulty": 2,
+      "type": "mcq",
+      "text": "A protein with isoelectric point pI = 6 is electrophoresed in a buffer at pH 8. It will:",
+      "options": [
+        "carry a net positive charge and migrate toward the cathode (−)",
+        "carry a net negative charge and migrate toward the anode (+)",
+        "be neutral and not migrate",
+        "carry a net negative charge and migrate toward the cathode (−)"
+      ],
+      "answer": 1,
+      "explanation": "Above its pI a protein is negatively charged, so it moves toward the positive electrode; it would stop where pH = pI in isoelectric focusing.",
+      "source": "L3.2 - Isoelectric focusing"
+    },
+    {
+      "id": "ECEN3004-019",
+      "topic": "Electrokinetics",
+      "difficulty": 1,
+      "type": "mcq",
+      "text": "Dielectrophoresis (DEP) is:",
+      "options": [
+        "the motion of charged particles in a uniform DC field",
+        "fluid flow driven by the double layer at a charged wall",
+        "droplet motion caused by local heating",
+        "the motion of electrically neutral, polarisable particles in a non-uniform electric field"
+      ],
+      "answer": 3,
+      "explanation": "DEP acts on induced dipoles and needs a field gradient; it works with AC or DC and is used to isolate cells and bacteria.",
+      "source": "L3.2 - Dielectrophoresis"
+    },
+    {
+      "id": "ECEN3004-020",
+      "topic": "Spectroscopy",
+      "difficulty": 1,
+      "type": "mcq",
+      "text": "Which spectroscopy works in the radio-frequency region and probes nuclear spin transitions in a magnetic field?",
+      "options": [
+        "ESR (EPR)",
+        "Infrared spectroscopy",
+        "NMR",
+        "UV-visible absorbance"
+      ],
+      "answer": 2,
+      "explanation": "NMR uses RF radiation for nuclear spin flips; ESR uses microwaves for electron spins, IR probes vibrations and UV-vis probes electronic transitions.",
+      "source": "L4 - NMR spectroscopy"
+    },
+    {
+      "id": "ECEN3004-021",
+      "topic": "Spectroscopy",
+      "difficulty": 2,
+      "type": "mcq",
+      "text": "Electron spin resonance (ESR) can only detect molecules that:",
+      "options": [
+        "have unpaired electrons (are paramagnetic)",
+        "have a permanent electric dipole",
+        "contain C=C double bonds",
+        "are in the gas phase"
+      ],
+      "answer": 0,
+      "explanation": "ESR measures transitions between ms = ±1/2 electron spin states, which only exist net in molecules with unpaired (odd-number) electrons.",
+      "source": "L4 - Electron spin resonance"
+    },
+    {
+      "id": "ECEN3004-022",
+      "topic": "Spectroscopy",
+      "difficulty": 2,
+      "type": "mcq",
+      "text": "Treating a diatomic bond as a spring, which case gives the highest vibrational frequency?",
+      "options": [
+        "A stiff bond (large k) between light atoms",
+        "A weak bond between heavy atoms",
+        "A weak bond between light atoms",
+        "A stiff bond between heavy atoms"
+      ],
+      "answer": 0,
+      "explanation": "f = (1/2π)√(k/μ) with reduced mass μ = m1m2/(m1 + m2): large k and small μ give the highest frequency.",
+      "source": "L4 - Vibrational spectroscopy"
+    },
+    {
+      "id": "ECEN3004-023",
+      "topic": "Spectroscopy",
+      "difficulty": 3,
+      "type": "numeric",
+      "text": "A sample transmits 25% of the incident light at 340 nm in a 1 cm cuvette. With ε = 6220 M⁻¹cm⁻¹, what is the analyte concentration?",
+      "answer": 96.8,
+      "tolerance": 0.02,
+      "unit": "μM",
+      "explanation": "A = log10(Iinc/Itr) = log10(4) = 0.602; c = A/(εl) = 0.602 / 6220 = 9.68×10⁻⁵ M ≈ 96.8 μM.",
+      "source": "L4 - Beer-Lambert law"
+    },
+    {
+      "id": "ECEN3004-024",
+      "topic": "Spectroscopy",
+      "difficulty": 3,
+      "type": "mcq",
+      "text": "A sample has absorbance 0.8 in a 1 cm cuvette. It is diluted 2× and measured in a 0.5 cm cuvette. The expected absorbance is:",
+      "options": [
+        "0.4",
+        "0.8",
+        "1.6",
+        "0.2"
+      ],
+      "answer": 3,
+      "explanation": "A = εlc: halving c and halving l each halve A, so A = 0.8 × 0.5 × 0.5 = 0.2.",
+      "source": "L4 - Beer-Lambert law"
+    },
+    {
+      "id": "ECEN3004-025",
+      "topic": "Electrochemistry",
+      "difficulty": 1,
+      "type": "mcq",
+      "text": "In an electrochemical cell, the anode is the electrode where:",
+      "options": [
+        "reduction occurs",
+        "no reaction occurs",
+        "the reference potential is fixed",
+        "oxidation occurs"
+      ],
+      "answer": 3,
+      "explanation": "Anode = oxidation (electrons leave the species), cathode = reduction.",
+      "source": "L5 - Electrochemical cells"
+    },
+    {
+      "id": "ECEN3004-026",
+      "topic": "Electrochemistry",
+      "difficulty": 2,
+      "type": "mcq",
+      "text": "A species with a more positive standard reduction potential (vs SHE):",
+      "options": [
+        "has a greater tendency to be oxidised",
+        "can never react spontaneously",
+        "has a greater tendency to accept electrons and be reduced",
+        "is always the anode in a galvanic cell"
+      ],
+      "answer": 2,
+      "explanation": "The more positive E0, the greater the affinity for electrons; F2 is the strongest oxidising agent at the top of the series.",
+      "source": "L5 - Standard reduction potential"
+    },
+    {
+      "id": "ECEN3004-027",
+      "topic": "Electrochemistry",
+      "difficulty": 2,
+      "type": "numeric",
+      "text": "For Zn2+ + 2e− → Zn, E0 = −0.7618 V. Using the Nernst equation at 25 °C, what is the electrode potential when [Zn2+] = 0.01 M?",
+      "answer": -0.821,
+      "tolerance": 0.01,
+      "unit": "V",
+      "explanation": "E = E0 + (0.059/n) lg([O]/[R]) = −0.7618 + (0.059/2) × lg(0.01) = −0.7618 − 0.059 ≈ −0.821 V (solid Zn has activity 1).",
+      "source": "L5 - The Nernst equation"
+    },
+    {
+      "id": "ECEN3004-028",
+      "topic": "Electrochemistry",
+      "difficulty": 3,
+      "type": "mcq",
+      "text": "E0(Cu2+/Cu) = +0.34 V and E0(Zn2+/Zn) = −0.76 V. For a standard Zn–Cu galvanic cell, which is correct?",
+      "options": [
+        "Cu is the anode and the cell EMF is 1.10 V",
+        "Zn is the anode and the cell EMF is 1.10 V",
+        "Zn is the anode and the cell EMF is 0.42 V",
+        "Cu is the anode and the cell EMF is 0.42 V"
+      ],
+      "answer": 1,
+      "explanation": "Zn has the lower reduction potential so it is oxidised (anode); EMF = E(cathode) − E(anode) = 0.34 − (−0.76) = 1.10 V.",
+      "source": "L5 - Standard electrode potentials"
+    },
+    {
+      "id": "ECEN3004-029",
+      "topic": "Electrochemistry",
+      "difficulty": 2,
+      "type": "mcq",
+      "text": "In a three-electrode potentiostat setup, which electrode ideally carries no current?",
+      "options": [
+        "The reference electrode",
+        "The working electrode",
+        "The counter (auxiliary) electrode",
+        "All three carry equal current"
+      ],
+      "answer": 0,
+      "explanation": "The reference electrode holds a constant potential with no current; the counter electrode supplies the current needed at the working electrode.",
+      "source": "L5 - Three-electrode system"
+    },
+    {
+      "id": "ECEN3004-030",
+      "topic": "Biosensors",
+      "difficulty": 2,
+      "type": "mcq",
+      "text": "What distinguishes a 2nd-generation glucose biosensor from the 1st generation?",
+      "options": [
+        "It uses artificial electron-transfer mediators, removing the dependence on oxygen",
+        "It uses direct electron transfer from FAD with no mediator",
+        "It measures glucose optically by fluorescence lifetime",
+        "It replaces glucose oxidase with an antibody"
+      ],
+      "answer": 0,
+      "explanation": "1st gen relied on O2 (low readings when O2 is short); 2nd gen added mediators; 3rd gen aims for direct electron transfer.",
+      "source": "L6 - Glucose sensors"
+    },
+    {
+      "id": "ECEN3004-031",
+      "topic": "Biosensors",
+      "difficulty": 1,
+      "type": "mcq",
+      "text": "In biosensor specifications, precision describes:",
+      "options": [
+        "how close a measurement is to the true value",
+        "how closely repeated measurements agree with each other",
+        "the lowest detectable analyte concentration",
+        "the span between the minimum and maximum measurable values"
+      ],
+      "answer": 1,
+      "explanation": "Precision is repeatability (scatter, e.g. standard deviation); accuracy is closeness to the true value.",
+      "source": "L6 - Biosensor parameters"
+    },
+    {
+      "id": "ECEN3004-032",
+      "topic": "Biosensors",
+      "difficulty": 2,
+      "type": "numeric",
+      "text": "A biosensor's blank signal has standard deviation 0.02 μA and its calibration slope is 0.5 μA/mM. Using the 3σ criterion, what is the limit of detection?",
+      "answer": 0.12,
+      "tolerance": 0.01,
+      "unit": "mM",
+      "explanation": "LoD = 3σ_blank / slope = 3 × 0.02 / 0.5 = 0.12 mM.",
+      "source": "L6 - Detection limit"
+    },
+    {
+      "id": "ECEN3004-033",
+      "topic": "Biosensors",
+      "difficulty": 3,
+      "type": "mcq",
+      "text": "Blank mean 0.10 μA, σ_blank = 0.01 μA, slope 2 μA/mM. A sample reads 0.12 μA. Using the 3σ rule, is the analyte reliably detected?",
+      "options": [
+        "Yes: any signal above the blank mean is a detection",
+        "Yes: its concentration of 0.06 mM exceeds the LoD",
+        "No: the LoD is 0.3 mM",
+        "No: 0.12 μA is below blank + 3σ = 0.13 μA"
+      ],
+      "answer": 3,
+      "explanation": "Detection threshold = 0.10 + 3 × 0.01 = 0.13 μA (LoD = 0.03/2 = 0.015 mM); the net signal 0.02 μA corresponds to only 0.01 mM.",
+      "source": "L6 - Detection limit and decision limit"
+    },
+    {
+      "id": "ECEN3004-034",
+      "topic": "Sensor instrumentation",
+      "difficulty": 1,
+      "type": "mcq",
+      "text": "Which is one of the ideal op-amp 'golden rules' used in negative-feedback circuit analysis?",
+      "options": [
+        "The output current is always zero",
+        "The input impedance is zero",
+        "No current flows into the inputs, and V+ = V−",
+        "The gain is exactly 1 at all frequencies"
+      ],
+      "answer": 2,
+      "explanation": "Golden rules: no input current, the inputs sit at equal voltage, and the output supplies whatever current is needed.",
+      "source": "L7 - The operational amplifier"
+    },
+    {
+      "id": "ECEN3004-035",
+      "topic": "Sensor instrumentation",
+      "difficulty": 2,
+      "type": "numeric",
+      "text": "A Pt100 RTD (100 Ω at 0 °C, temperature coefficient 0.00385 /K) reads 113.86 Ω. Assuming linear behaviour, what is the temperature?",
+      "answer": 36.0,
+      "tolerance": 0.01,
+      "unit": "°C",
+      "explanation": "R = R0(1 + αT) → T = (113.86/100 − 1) / 0.00385 = 0.1386 / 0.00385 = 36 °C.",
+      "source": "L8 - Resistance temperature detectors"
+    },
+    {
+      "id": "ECEN3004-036",
+      "topic": "Sensor instrumentation",
+      "difficulty": 2,
+      "type": "mcq",
+      "text": "Why are piezoelectric sensors unsuitable for measuring a constant (static) force?",
+      "options": [
+        "They need an external magnetic field to operate",
+        "Their output grows without limit under a constant force",
+        "They only produce a useful signal while the applied force is changing",
+        "They respond only to temperature"
+      ],
+      "answer": 2,
+      "explanation": "Piezoelectric charge leaks away under a steady load, so 'DC' mechanical signals cannot be measured; piezoresistive or capacitive sensors are used instead.",
+      "source": "L8 - Piezoelectric effect"
+    },
+    {
+      "id": "ECEN3004-037",
+      "topic": "Sensor instrumentation",
+      "difficulty": 3,
+      "type": "mcq",
+      "text": "A sensor with 10 MΩ output resistance is wired directly to an amplifier with 1 MΩ input resistance. What fraction of the sensor voltage reaches the amplifier, and what is the fix?",
+      "options": [
+        "About 91%; no fix is needed",
+        "About 9%; use an inverting amplifier with a low input resistor",
+        "About 9%; insert a high-input-impedance voltage follower (buffer)",
+        "About 50%; use a transimpedance amplifier"
+      ],
+      "answer": 2,
+      "explanation": "Voltage divider: 1/(10 + 1) ≈ 0.09. A buffer has very high input and low output impedance, isolating the high-impedance sensor.",
+      "source": "L7 - Sensor amplification / buffer amplifier"
+    },
+    {
+      "id": "ECEN3004-038",
+      "topic": "Microfluidics",
+      "difficulty": 1,
+      "type": "mcq",
+      "text": "Flow in typical microfluidic channels is laminar, so two co-flowing streams mix mainly by:",
+      "options": [
+        "diffusion across their interface",
+        "turbulent eddies",
+        "gravity-driven convection",
+        "cavitation"
+      ],
+      "answer": 0,
+      "explanation": "Low Reynolds number means no turbulence; mixing relies on molecular diffusion across the boundary between laminar streams.",
+      "source": "L10 - Physics at the micro- and nanoscale"
+    },
+    {
+      "id": "ECEN3004-039",
+      "topic": "Microfluidics",
+      "difficulty": 2,
+      "type": "mcq",
+      "text": "A low Bond number in a microfluidic system means:",
+      "options": [
+        "gravity dominates over surface tension",
+        "inertia dominates over viscosity",
+        "the flow is turbulent",
+        "surface tension dominates over gravity"
+      ],
+      "answer": 3,
+      "explanation": "Bond number = gravity / interfacial tension forces; at small scales it is low, so surface tension effects dominate.",
+      "source": "L10 - Bond number"
+    },
+    {
+      "id": "ECEN3004-040",
+      "topic": "Microfluidics",
+      "difficulty": 3,
+      "type": "numeric",
+      "text": "Two microchannels with hydraulic resistances 2×10¹² and 3×10¹² Pa·s/m³ are connected in series under a 1 kPa pressure drop. What is the flow rate?",
+      "answer": 0.2,
+      "tolerance": 0.01,
+      "unit": "μL/s",
+      "explanation": "Electrical analogue ΔP = Q·R: series resistances add to 5×10¹², so Q = 1000 / 5×10¹² = 2×10⁻¹⁰ m³/s = 0.2 μL/s.",
+      "source": "L9 - Electrical analogue of fluid flow"
+    }
+  ]
+}

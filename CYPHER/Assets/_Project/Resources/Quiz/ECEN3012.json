@@ -1,0 +1,805 @@
+{
+  "code": "ECEN3012",
+  "title": "Principles of Communication Systems",
+  "topics": [
+    "Signals and Spectra",
+    "Correlation and Spectral Density",
+    "Transmission, Distortion and Loss",
+    "Linear CW Modulation",
+    "Angle Modulation",
+    "Noise in Analog Modulation",
+    "Sampling and Pulse Modulation",
+    "Baseband Digital Transmission"
+  ],
+  "questions": [
+    {
+      "id": "ECEN3012-001",
+      "topic": "Signals and Spectra",
+      "difficulty": 2,
+      "type": "mcq",
+      "text": "v(t) is purely imaginary and even. Its Fourier transform V(f) is:",
+      "options": [
+        "Imaginary and even",
+        "Real and even",
+        "Real and odd",
+        "Imaginary and odd"
+      ],
+      "answer": 0,
+      "explanation": "Write v = j·g with g real and even; then G(f) is real and even, so V(f) = jG(f) is imaginary and even.",
+      "source": "Mid-term 2025 Q1(1)"
+    },
+    {
+      "id": "ECEN3012-002",
+      "topic": "Signals and Spectra",
+      "difficulty": 2,
+      "type": "mcq",
+      "text": "x(t) = 4cos(20πt + π/3) + 8sin(40πt + π/4). What is the fundamental frequency f0 of its Fourier series?",
+      "options": [
+        "20 Hz",
+        "10 Hz",
+        "5 Hz",
+        "40 Hz"
+      ],
+      "answer": 1,
+      "explanation": "The components are at 10 Hz and 20 Hz; their greatest common divisor is f0 = 10 Hz (and 20 Hz is the 2nd harmonic).",
+      "source": "Mid-term 2025 Q5(1)"
+    },
+    {
+      "id": "ECEN3012-003",
+      "topic": "Signals and Spectra",
+      "difficulty": 1,
+      "type": "mcq",
+      "text": "With rect(t/τ) = 1 for |t| < τ/2, its Fourier transform is:",
+      "options": [
+        "sinc(f/τ)/τ",
+        "τ·sinc(2fτ)",
+        "τ·sinc(fτ)",
+        "2τ·sinc(fτ)"
+      ],
+      "answer": 2,
+      "explanation": "∫ from −τ/2 to τ/2 of e^(−j2πft)dt = τ·sin(πfτ)/(πfτ) = τ·sinc(fτ), with first nulls at f = ±1/τ.",
+      "source": "Part 2.1 Signals"
+    },
+    {
+      "id": "ECEN3012-004",
+      "topic": "Signals and Spectra",
+      "difficulty": 2,
+      "type": "numeric",
+      "text": "Find the null-to-null bandwidth of x(t) = rect(20t)·cos(100πt).",
+      "answer": 40,
+      "tolerance": 0,
+      "explanation": "rect(20t) ↔ (1/20)sinc(f/20), with nulls at ±20 Hz. The cosine shifts this to ±50 Hz, so the main lobe spans 30–70 Hz: B = 40 Hz.",
+      "source": "Tutorial 2 Example 1",
+      "unit": "Hz"
+    },
+    {
+      "id": "ECEN3012-005",
+      "topic": "Signals and Spectra",
+      "difficulty": 2,
+      "type": "mcq",
+      "text": "An RF pulse z(t) = A·rect(t/τ)·cos(2πfc t) with fc·τ >> 1. What is its main-lobe bandwidth?",
+      "options": [
+        "1/τ",
+        "1/(2τ)",
+        "fc + 1/τ",
+        "2/τ"
+      ],
+      "answer": 3,
+      "explanation": "The sinc spectrum τ·sinc(fτ) has nulls at ±1/τ; after shifting to ±fc, the main lobe around fc is 2/τ wide.",
+      "source": "Mid-term 2025 Q1(7)"
+    },
+    {
+      "id": "ECEN3012-006",
+      "topic": "Correlation and Spectral Density",
+      "difficulty": 1,
+      "type": "mcq",
+      "text": "What does the Wiener–Khinchine theorem state?",
+      "options": [
+        "The autocorrelation and the power (or energy) spectral density form a Fourier transform pair",
+        "The autocorrelation equals the convolution of two spectra",
+        "Energy equals the squared peak amplitude",
+        "The PSD is the time derivative of the autocorrelation"
+      ],
+      "answer": 0,
+      "explanation": "Gv(f) = F{Rv(τ)}; for energy signals, F{Rv(τ)} = |V(f)|².",
+      "source": "Tutorial 3"
+    },
+    {
+      "id": "ECEN3012-007",
+      "topic": "Correlation and Spectral Density",
+      "difficulty": 1,
+      "type": "mcq",
+      "text": "For a power signal v(t), what does its autocorrelation at zero lag, Rv(0), equal?",
+      "options": [
+        "The peak amplitude",
+        "The average power of v(t)",
+        "The DC value",
+        "The bandwidth"
+      ],
+      "answer": 1,
+      "explanation": "Rv(0) = <|v(t)|²> = Pv, and |Rv(τ)| ≤ Rv(0). For energy signals, Rv(0) is the energy (Rayleigh).",
+      "source": "Tutorial 3"
+    },
+    {
+      "id": "ECEN3012-008",
+      "topic": "Correlation and Spectral Density",
+      "difficulty": 2,
+      "type": "numeric",
+      "text": "v(t) = 10cos(200πt + π/3) + 6cos(400πt + π/4). Using Rv(τ), find the average power Rv(0).",
+      "answer": 68,
+      "tolerance": 0,
+      "explanation": "Rv(τ) = 50cos(200πτ) + 18cos(400πτ); the phases drop out. Rv(0) = 50 + 18 = 68, which equals 10²/2 + 6²/2.",
+      "source": "Homework 4 Q2",
+      "unit": "W"
+    },
+    {
+      "id": "ECEN3012-009",
+      "topic": "Correlation and Spectral Density",
+      "difficulty": 2,
+      "type": "mcq",
+      "text": "v[n] = δ[n] + δ[n−1] + δ[n−2] + δ[n−4] and w[n] = δ[n] + δ[n−1] + δ[n−3] + δ[n−6]. What is the cross-correlation Rvw[0] = Σ v[n]w[n]?",
+      "options": [
+        "4",
+        "1",
+        "2",
+        "0"
+      ],
+      "answer": 2,
+      "explanation": "Both sequences are 1 only at n = 0 and n = 1, so Rvw[0] = 1 + 1 = 2.",
+      "source": "Homework 4 Q3"
+    },
+    {
+      "id": "ECEN3012-010",
+      "topic": "Transmission, Distortion and Loss",
+      "difficulty": 1,
+      "type": "mcq",
+      "text": "Distortionless transmission requires the channel response to be:",
+      "options": [
+        "Constant phase and linearly rising magnitude",
+        "Unity gain at the carrier only",
+        "Zero phase at all frequencies",
+        "H(f) = K·e^(−j2πf·td): constant magnitude and linear phase"
+      ],
+      "answer": 3,
+      "explanation": "y(t) = K·x(t − td) keeps the waveform shape: |H(f)| = K and ∠H(f) = −2πf·td (± mπ).",
+      "source": "Tutorial 2"
+    },
+    {
+      "id": "ECEN3012-011",
+      "topic": "Transmission, Distortion and Loss",
+      "difficulty": 3,
+      "type": "mcq",
+      "text": "Input cos(200πt) + cos(400πt) gives output 2cos(200πt − 0.4π) + cos(400πt − 0.8π). The channel causes:",
+      "options": [
+        "Amplitude distortion only",
+        "No distortion",
+        "Delay (phase) distortion only",
+        "Both amplitude and delay distortion"
+      ],
+      "answer": 0,
+      "explanation": "The phase −0.4π at 100 Hz and −0.8π at 200 Hz is linear (td = 2 ms), so there is no delay distortion, but the gains 2 and 1 differ: amplitude distortion.",
+      "source": "Tutorial 2 Example 2"
+    },
+    {
+      "id": "ECEN3012-012",
+      "topic": "Transmission, Distortion and Loss",
+      "difficulty": 3,
+      "type": "numeric",
+      "text": "A 500 km link uses m identical fiber sections (0.5 dB/km) and m amplifiers of at most 20 dB gain. With Pin = 2 W and required Pout = 50 mW, what is the minimum m?",
+      "answer": 12,
+      "tolerance": 0,
+      "explanation": "The cable loss is 250 dB and the allowed net loss is 10log(2/0.05) ≈ 16 dB. Need 20m ≥ 250 − 16 = 234, so m ≥ 11.7 and m = 12 (each amp ≈ 19.5 dB).",
+      "source": "Homework 4 Q1",
+      "unit": "sections"
+    },
+    {
+      "id": "ECEN3012-013",
+      "topic": "Transmission, Distortion and Loss",
+      "difficulty": 1,
+      "type": "mcq",
+      "text": "Which change increases the free-space transmission loss L = (4πfl/c)²?",
+      "options": [
+        "Lowering the carrier frequency",
+        "Increasing the transmission distance",
+        "Reducing the transmit power",
+        "Switching from DSB to SSB"
+      ],
+      "answer": 1,
+      "explanation": "L depends only on frequency and distance (it grows as l²). Transmit power and modulation type do not change the path loss itself.",
+      "source": "Mid-term 2025 Q1(3)"
+    },
+    {
+      "id": "ECEN3012-014",
+      "topic": "Transmission, Distortion and Loss",
+      "difficulty": 2,
+      "type": "numeric",
+      "text": "In free space, by how many dB does the path loss increase when the distance is doubled (same frequency)?",
+      "answer": 6.02,
+      "tolerance": 0.02,
+      "explanation": "L ∝ l², so doubling l multiplies L by 4: 10log10(4) ≈ 6.02 dB.",
+      "source": "Tutorial 3",
+      "unit": "dB"
+    },
+    {
+      "id": "ECEN3012-015",
+      "topic": "Transmission, Distortion and Loss",
+      "difficulty": 3,
+      "type": "mcq",
+      "text": "Channel hc(t) = 2δ(t−2) + 3δ(t−3) − 4δ(t−4). Which equalizer Heq(f) makes the overall output 2x(t − 2)?",
+      "options": [
+        "2 + 3e^(−j2πf) − 4e^(−j4πf)",
+        "e^(−j4πf)/(2 + 3e^(−j2πf))",
+        "1/(1 + 1.5e^(−j2πf) − 2e^(−j4πf))",
+        "1 + 1.5e^(−j2πf) − 2e^(−j4πf)"
+      ],
+      "answer": 2,
+      "explanation": "Hc = 2e^(−j4πf)(1 + 1.5e^(−j2πf) − 2e^(−j4πf)). The target is 2e^(−j4πf), so Heq = target/Hc; in practice it is approximated by a series (tapped delay line).",
+      "source": "Mid-term 2025 Q2"
+    },
+    {
+      "id": "ECEN3012-016",
+      "topic": "Linear CW Modulation",
+      "difficulty": 1,
+      "type": "mcq",
+      "text": "What transmission bandwidth does conventional AM need for a message of bandwidth W?",
+      "options": [
+        "W",
+        "W/2",
+        "4W",
+        "2W"
+      ],
+      "answer": 3,
+      "explanation": "AM keeps both sidebands, fc ± W, so BT = 2W, the same as DSB. SSB needs only W.",
+      "source": "Tutorial 4"
+    },
+    {
+      "id": "ECEN3012-017",
+      "topic": "Linear CW Modulation",
+      "difficulty": 2,
+      "type": "mcq",
+      "text": "An AM modulator outputs 8cos(1400πt) + 20cos(2000πt) + 8cos(2600πt) for a tone message. What is the modulation index μ?",
+      "options": [
+        "0.8",
+        "0.4",
+        "1.6",
+        "0.5"
+      ],
+      "answer": 0,
+      "explanation": "The carrier amplitude is Ac = 20 (at 1000 Hz). Each side tone has amplitude μAc/2 = 8, so μ = 16/20 = 0.8.",
+      "source": "Tutorial 4 Example 1"
+    },
+    {
+      "id": "ECEN3012-018",
+      "topic": "Linear CW Modulation",
+      "difficulty": 3,
+      "type": "numeric",
+      "text": "For that AM signal (tone message, μ = 0.8), compute the power efficiency η = μ²Sx/(1 + μ²Sx).",
+      "answer": 0.2424,
+      "tolerance": 0.02,
+      "explanation": "A unit-amplitude tone has Sx = 1/2, so η = 0.64·0.5/(1 + 0.32) = 0.32/1.32 ≈ 0.24; most power sits in the carrier.",
+      "source": "Tutorial 4 Example 1"
+    },
+    {
+      "id": "ECEN3012-019",
+      "topic": "Linear CW Modulation",
+      "difficulty": 2,
+      "type": "numeric",
+      "text": "AM signal xc(t) = 4cos(6200πt) + 4cos(3800πt) + 20cos(5000πt). What is its transmission bandwidth?",
+      "answer": 1200,
+      "tolerance": 0,
+      "explanation": "The carrier is at 2500 Hz and the sidebands at 3100 and 1900 Hz, so fm = 600 Hz and BT = 2fm = 1200 Hz.",
+      "source": "Mid-term 2025 Q3",
+      "unit": "Hz"
+    },
+    {
+      "id": "ECEN3012-020",
+      "topic": "Linear CW Modulation",
+      "difficulty": 1,
+      "type": "mcq",
+      "text": "Which detector does DSB-SC require?",
+      "options": [
+        "An envelope detector",
+        "A coherent (synchronous) detector",
+        "No detector; the receiver needs no carrier",
+        "A simple diode rectifier"
+      ],
+      "answer": 1,
+      "explanation": "The DSB envelope is |x(t)|, not x(t), so the receiver must multiply by a synchronized local carrier and lowpass filter.",
+      "source": "Tutorial 4"
+    },
+    {
+      "id": "ECEN3012-021",
+      "topic": "Linear CW Modulation",
+      "difficulty": 3,
+      "type": "mcq",
+      "text": "In DSB coherent detection the local carrier is cos(2πfc t + φ). After the ideal LPF, how does the output power ratio Pout/ST depend on φ?",
+      "options": [
+        "cos φ",
+        "(sin²φ)/2",
+        "(cos²φ)/2",
+        "cos²φ"
+      ],
+      "answer": 2,
+      "explanation": "The LPF output is (Ac/2)x(t)cos φ, so Pout = (Ac²/4)Sx·cos²φ. With ST = Ac²Sx/2, the ratio is cos²φ/2, and the output vanishes at φ = 90°.",
+      "source": "Homework 5 Q2"
+    },
+    {
+      "id": "ECEN3012-022",
+      "topic": "Linear CW Modulation",
+      "difficulty": 1,
+      "type": "mcq",
+      "text": "What transmission bandwidth does SSB need for a message of bandwidth W?",
+      "options": [
+        "2W",
+        "W/2",
+        "2W plus a guard band",
+        "W"
+      ],
+      "answer": 3,
+      "explanation": "SSB sends only one sideband, so BT = W, half the bandwidth of AM or DSB.",
+      "source": "Tutorial 5"
+    },
+    {
+      "id": "ECEN3012-023",
+      "topic": "Linear CW Modulation",
+      "difficulty": 2,
+      "type": "mcq",
+      "text": "What is the Hilbert transform of cos(2πf0 t)?",
+      "options": [
+        "sin(2πf0 t)",
+        "−sin(2πf0 t)",
+        "cos(2πf0 t)",
+        "−cos(2πf0 t)"
+      ],
+      "answer": 0,
+      "explanation": "HQ(f) = −j·sgn(f) shifts positive frequencies by −90°: cos → sin and sin → −cos.",
+      "source": "Tutorial 5 / Homework 6"
+    },
+    {
+      "id": "ECEN3012-024",
+      "topic": "Linear CW Modulation",
+      "difficulty": 3,
+      "type": "numeric",
+      "text": "x(t) = cos(200πt) + 5cos(800πt) + 8cos(1600πt) is sent by LSSB with carrier amplitude Ac = 10. Find the transmitted power ST = Ac²Sx/4.",
+      "answer": 1125,
+      "tolerance": 0,
+      "explanation": "Sx = (1 + 25 + 64)/2 = 45, so ST = 100·45/4 = 1125 W (half of the DSB power Ac²Sx/2).",
+      "source": "Homework 6 Q1",
+      "unit": "W"
+    },
+    {
+      "id": "ECEN3012-025",
+      "topic": "Linear CW Modulation",
+      "difficulty": 2,
+      "type": "mcq",
+      "text": "For the same message, which scheme(s) occupy the largest transmission bandwidth?",
+      "options": [
+        "SSB",
+        "Both AM and DSB-SC (2W each)",
+        "AM only",
+        "DSB-SC only"
+      ],
+      "answer": 1,
+      "explanation": "AM and DSB both carry two sidebands (2W); SSB needs only W.",
+      "source": "Mid-term 2025 Q1(6)"
+    },
+    {
+      "id": "ECEN3012-026",
+      "topic": "Angle Modulation",
+      "difficulty": 1,
+      "type": "mcq",
+      "text": "What does Carson's rule give as the transmission bandwidth of an FM/PM signal?",
+      "options": [
+        "BT ≈ 2DW",
+        "BT ≈ (D + 1)W",
+        "BT ≈ 2(D + 1)W",
+        "BT ≈ 2W/D"
+      ],
+      "answer": 2,
+      "explanation": "D = fΔ/W is the deviation ratio. Carson: BT ≈ 2(D + 1)W, which gives 2W for D << 1 and 2DW = 2fΔ for D >> 1.",
+      "source": "Tutorial 6"
+    },
+    {
+      "id": "ECEN3012-027",
+      "topic": "Angle Modulation",
+      "difficulty": 2,
+      "type": "numeric",
+      "text": "A unit-amplitude message with W = 2000 Hz drives FM with fΔ = 400 Hz. Find Carson's bandwidth.",
+      "answer": 4800,
+      "tolerance": 0,
+      "explanation": "D = fΔ/W = 0.2, so BT = 2(D + 1)W = 2(1.2)(2000) = 4800 Hz.",
+      "source": "Homework 7 Q3(b)",
+      "unit": "Hz"
+    },
+    {
+      "id": "ECEN3012-028",
+      "topic": "Angle Modulation",
+      "difficulty": 2,
+      "type": "mcq",
+      "text": "xc(t) = 10cos(2π·10⁶t + 3sin(2π·1000t)). What is the peak frequency deviation?",
+      "options": [
+        "3 Hz",
+        "1 kHz",
+        "6 kHz",
+        "3 kHz"
+      ],
+      "answer": 3,
+      "explanation": "fi = fc + (1/2π)dφ/dt = fc + 3·1000·cos(2π·1000t), so fΔ = β·fm = 3 × 1000 Hz = 3 kHz (peak phase deviation 3 rad).",
+      "source": "Homework 7 Q1"
+    },
+    {
+      "id": "ECEN3012-029",
+      "topic": "Angle Modulation",
+      "difficulty": 1,
+      "type": "mcq",
+      "text": "In FM, which quantity of the carrier varies in proportion to the message x(t)?",
+      "options": [
+        "The instantaneous frequency",
+        "The instantaneous phase",
+        "The amplitude",
+        "The pulse position"
+      ],
+      "answer": 0,
+      "explanation": "FM: fi(t) = fc + fΔx(t), so the phase is 2πfΔ∫x(τ)dτ. In PM the phase itself is φΔx(t).",
+      "source": "Part 3.2 Angle CW modulation"
+    },
+    {
+      "id": "ECEN3012-030",
+      "topic": "Angle Modulation",
+      "difficulty": 3,
+      "type": "mcq",
+      "text": "Tone FM with fixed fΔ: the tone amplitude Am and frequency fm are both reduced by the same factor. What happens to the spectrum?",
+      "options": [
+        "The bandwidth is unchanged; the line amplitudes change",
+        "The bandwidth shrinks; the line amplitudes Jn(β) are unchanged",
+        "Nothing changes",
+        "The bandwidth grows"
+      ],
+      "answer": 1,
+      "explanation": "β = AmfΔ/fm stays constant, so each line amplitude AcJn(β) is unchanged, but the lines at fc ± n·fm move closer together.",
+      "source": "Homework 7 Q2(c)"
+    },
+    {
+      "id": "ECEN3012-031",
+      "topic": "Angle Modulation",
+      "difficulty": 3,
+      "type": "numeric",
+      "text": "xc(t) = 20cos(4000πt + 5sin(200πt)) passes an ideal BPF centred at 2000 Hz with 500 Hz bandwidth. What fraction of the FM power is passed? (J0(5) = −0.178, J1 = −0.328, J2 = 0.047)",
+      "answer": 0.25,
+      "tolerance": 0.03,
+      "explanation": "With fm = 100 Hz the filter passes 1750–2250 Hz, i.e. n = −2…2. The fraction is J0² + 2J1² + 2J2² ≈ 0.0315 + 0.2146 + 0.0043 ≈ 0.25 (total power 200 W).",
+      "source": "Homework 7 Q4"
+    },
+    {
+      "id": "ECEN3012-032",
+      "topic": "Angle Modulation",
+      "difficulty": 3,
+      "type": "numeric",
+      "text": "A DSB system needs ST = 100 W for its target (S/N)D. With FM, fΔ = 6 kHz, W = 2 kHz and Sx = 1, what ST gives the same (S/N)D?",
+      "answer": 3.704,
+      "tolerance": 0.02,
+      "explanation": "D = 3, so FM improves on DSB by 3D²Sx = 27; ST = 100/27 ≈ 3.70 W (assuming above threshold).",
+      "source": "Part 4 FM example",
+      "unit": "W"
+    },
+    {
+      "id": "ECEN3012-033",
+      "topic": "Noise in Analog Modulation",
+      "difficulty": 1,
+      "type": "mcq",
+      "text": "With synchronous detection, how does the DSB destination SNR compare with γ = SR/(N0W)?",
+      "options": [
+        "(S/N)D = γ/2",
+        "(S/N)D = 2γ",
+        "(S/N)D = γ, the same as baseband",
+        "(S/N)D = 3D²Sxγ"
+      ],
+      "answer": 2,
+      "explanation": "Coherent detection adds the two sidebands coherently, which offsets the doubled noise bandwidth, so DSB (and SSB) give (S/N)D = γ.",
+      "source": "Part 4 Noise"
+    },
+    {
+      "id": "ECEN3012-034",
+      "topic": "Noise in Analog Modulation",
+      "difficulty": 2,
+      "type": "mcq",
+      "text": "The threshold effect, where output SNR collapses at low input SNR, occurs in:",
+      "options": [
+        "Synchronous DSB detection",
+        "Coherent SSB detection",
+        "Analog baseband transmission",
+        "Envelope-detected AM and FM"
+      ],
+      "answer": 3,
+      "explanation": "Nonlinear detectors (envelope and frequency) mutilate the message when noise dominates the carrier. Coherent linear detectors have no threshold.",
+      "source": "Part 4 Noise"
+    },
+    {
+      "id": "ECEN3012-035",
+      "topic": "Noise in Analog Modulation",
+      "difficulty": 3,
+      "type": "numeric",
+      "text": "FM with deviation ratio D = 5, message power Sx = 0.5 and γ = 20 dB (above threshold). Find the destination SNR (S/N)D in dB.",
+      "answer": 35.74,
+      "tolerance": 0.02,
+      "explanation": "(S/N)D = 3D²Sx·γ = 3·25·0.5·100 = 3750, i.e. 10log10(3750) ≈ 35.74 dB.",
+      "source": "Part 4 / Tutorial 6",
+      "unit": "dB"
+    },
+    {
+      "id": "ECEN3012-036",
+      "topic": "Noise in Analog Modulation",
+      "difficulty": 1,
+      "type": "mcq",
+      "text": "White noise with PSD G(f) = N0/2 has autocorrelation:",
+      "options": [
+        "R(τ) = (N0/2)δ(τ)",
+        "R(τ) = N0/2 for all τ",
+        "R(τ) = N0·sinc(τ)",
+        "R(τ) = 0 for all τ"
+      ],
+      "answer": 0,
+      "explanation": "The inverse Fourier transform of a constant is an impulse, so white noise is uncorrelated at any non-zero lag.",
+      "source": "Part 4 Noise"
+    },
+    {
+      "id": "ECEN3012-037",
+      "topic": "Sampling and Pulse Modulation",
+      "difficulty": 1,
+      "type": "mcq",
+      "text": "What is the Nyquist rate of x(t) = cos(100πt) + 2sin(200πt)?",
+      "options": [
+        "100 Hz",
+        "200 Hz",
+        "400 Hz",
+        "300 Hz"
+      ],
+      "answer": 1,
+      "explanation": "The highest frequency is 200π/(2π) = 100 Hz, so the Nyquist rate is 2W = 200 Hz (Nyquist interval 5 ms).",
+      "source": "Tutorial 7 Example 1"
+    },
+    {
+      "id": "ECEN3012-038",
+      "topic": "Sampling and Pulse Modulation",
+      "difficulty": 2,
+      "type": "mcq",
+      "text": "A lowpass signal with W = 5 kHz must be sampled with a 2 kHz guard band. What is the minimum fs?",
+      "options": [
+        "10 kHz",
+        "14 kHz",
+        "12 kHz",
+        "7 kHz"
+      ],
+      "answer": 2,
+      "explanation": "The guard band is fs − 2W = 2000 Hz, so fs = 10000 + 2000 = 12 kHz.",
+      "source": "Homework 8 Q1(b)"
+    },
+    {
+      "id": "ECEN3012-039",
+      "topic": "Sampling and Pulse Modulation",
+      "difficulty": 3,
+      "type": "mcq",
+      "text": "x(t) = 10sin(400πt) is sampled at 300 Hz and reconstructed with an ideal LPF of cutoff 150 Hz. Which frequency appears at the output?",
+      "options": [
+        "50 Hz",
+        "150 Hz",
+        "200 Hz",
+        "100 Hz"
+      ],
+      "answer": 3,
+      "explanation": "The 200 Hz tone has copies at |n·300 ± 200|: 100, 200, 400, 500 … Only 100 Hz lies below 150 Hz, so the tone aliases to 100 Hz.",
+      "source": "Tutorial 7 Example 3"
+    },
+    {
+      "id": "ECEN3012-040",
+      "topic": "Sampling and Pulse Modulation",
+      "difficulty": 3,
+      "type": "numeric",
+      "text": "A 5 kHz lowpass signal is reconstructed by a filter flat to 7 kHz that rolls off to zero at 8 kHz. What is the minimum sampling frequency?",
+      "answer": 13000,
+      "tolerance": 0,
+      "explanation": "The lowest image starts at fs − W and must lie at or beyond the filter's stop edge: fs − 5000 ≥ 8000, so fs = 13 kHz (and K = 1/fs).",
+      "source": "Homework 8 Q1(c)",
+      "unit": "Hz"
+    },
+    {
+      "id": "ECEN3012-041",
+      "topic": "Sampling and Pulse Modulation",
+      "difficulty": 1,
+      "type": "mcq",
+      "text": "In pulse-time modulation (PDM/PWM and PPM), the message is carried by:",
+      "options": [
+        "The pulse duration or position",
+        "The pulse amplitude",
+        "The carrier phase",
+        "The binary code word"
+      ],
+      "answer": 0,
+      "explanation": "PAM varies the amplitude, while PDM and PPM vary the pulse timing (width or position); timing modulation allows wideband noise reduction.",
+      "source": "Part 5"
+    },
+    {
+      "id": "ECEN3012-042",
+      "topic": "Baseband Digital Transmission",
+      "difficulty": 1,
+      "type": "mcq",
+      "text": "Binary data at bit rate rb is sent with M-ary signaling. What is the symbol (signaling) rate r?",
+      "options": [
+        "r = rb·log2 M",
+        "r = rb/log2 M",
+        "r = rb/M",
+        "r = M·rb"
+      ],
+      "answer": 1,
+      "explanation": "Each M-ary symbol carries log2 M bits, so the baud rate drops by that factor, reducing the required bandwidth.",
+      "source": "Tutorial 8 / Part 6"
+    },
+    {
+      "id": "ECEN3012-043",
+      "topic": "Baseband Digital Transmission",
+      "difficulty": 2,
+      "type": "numeric",
+      "text": "A 9600 bit/s stream is sent with 16-ary PAM. What is the symbol rate?",
+      "answer": 2400,
+      "tolerance": 0,
+      "explanation": "r = rb/log2 M = 9600/4 = 2400 baud.",
+      "source": "Tutorial 8",
+      "unit": "baud"
+    },
+    {
+      "id": "ECEN3012-044",
+      "topic": "Baseband Digital Transmission",
+      "difficulty": 1,
+      "type": "mcq",
+      "text": "By Nyquist's criterion, what is the maximum ISI-free signaling rate over an ideal lowpass channel of bandwidth B?",
+      "options": [
+        "B baud",
+        "B/2 baud",
+        "2B baud",
+        "4B baud"
+      ],
+      "answer": 2,
+      "explanation": "sinc pulses with r = 2B give zero ISI at the sampling instants. Practical raised-cosine pulses trade this for r < 2B.",
+      "source": "Part 6"
+    },
+    {
+      "id": "ECEN3012-045",
+      "topic": "Baseband Digital Transmission",
+      "difficulty": 2,
+      "type": "mcq",
+      "text": "Raised-cosine pulses with rolloff β (in Hz) need B = r/2 + β. For r = 2400 baud and β = 600 Hz, what is B?",
+      "options": [
+        "1200 Hz",
+        "2400 Hz",
+        "3000 Hz",
+        "1800 Hz"
+      ],
+      "answer": 3,
+      "explanation": "B = 2400/2 + 600 = 1800 Hz. With 100% rolloff (β = r/2) the bandwidth would be B = r.",
+      "source": "Part 6 Nyquist pulse shaping"
+    },
+    {
+      "id": "ECEN3012-046",
+      "topic": "Baseband Digital Transmission",
+      "difficulty": 2,
+      "type": "mcq",
+      "text": "By the Hartley–Shannon law, what is the capacity of a 3 kHz channel with S/N = 1023?",
+      "options": [
+        "30 kbit/s",
+        "3 kbit/s",
+        "10.23 kbit/s",
+        "3.069 Mbit/s"
+      ],
+      "answer": 0,
+      "explanation": "C = B·log2(1 + S/N) = 3000·log2(1024) = 3000 × 10 = 30 kbit/s.",
+      "source": "Part 1 Fundamental limitations"
+    },
+    {
+      "id": "ECEN3012-047",
+      "topic": "Baseband Digital Transmission",
+      "difficulty": 1,
+      "type": "mcq",
+      "text": "For a pulse s(t) observed in AWGN and sampled at time T, what is the impulse response of the matched filter?",
+      "options": [
+        "h(t) = K·s(t − T)",
+        "h(t) = K·s(T − t)",
+        "h(t) = K·s(t)",
+        "h(t) = K/s(T − t)"
+      ],
+      "answer": 1,
+      "explanation": "The time-reversed, delayed pulse maximizes the output SNR, giving (S/N)o = 2E/N0 at the sampling instant.",
+      "source": "Tutorial 9"
+    },
+    {
+      "id": "ECEN3012-048",
+      "topic": "Baseband Digital Transmission",
+      "difficulty": 3,
+      "type": "numeric",
+      "text": "The channel pulse samples are x(−1) = 0.3, x(0) = 0.9, x(1) = 0.3. Design a 3-tap zero-forcing equalizer (q0 = 1, q±1 = 0). Find the centre tap c0.",
+      "answer": 1.4286,
+      "tolerance": 0.01,
+      "explanation": "q1 = 0.3c0 + 0.9c1 = 0 gives c±1 = −c0/3. Then q0 = 0.9c0 + 0.3(c1 + c−1) = 0.7c0 = 1, so c0 = 10/7 ≈ 1.429 and c±1 = −10/21.",
+      "source": "Tutorial 9 Example 1"
+    },
+    {
+      "id": "ECEN3012-049",
+      "topic": "Baseband Digital Transmission",
+      "difficulty": 2,
+      "type": "mcq",
+      "text": "A source has symbol probabilities 1/2, 1/4, 1/8, 1/16, 1/16. What is the average length of its Huffman code?",
+      "options": [
+        "2 bits/symbol",
+        "2.32 bits/symbol",
+        "1.875 bits/symbol",
+        "1.5 bits/symbol"
+      ],
+      "answer": 2,
+      "explanation": "Huffman gives code lengths 1, 2, 3, 4, 4 (0, 10, 110, 1110, 1111). L = 0.5 + 0.5 + 0.375 + 0.25 + 0.25 = 1.875, which equals the entropy here.",
+      "source": "Tutorial 8 Example 2"
+    },
+    {
+      "id": "ECEN3012-050",
+      "topic": "Baseband Digital Transmission",
+      "difficulty": 2,
+      "type": "mcq",
+      "text": "Code words 00000, 10100, 01111, 11011 encode 2-bit messages. Find the code rate Rc and the minimum Hamming distance dmin.",
+      "options": [
+        "Rc = 0.4, dmin = 4",
+        "Rc = 2.5, dmin = 2",
+        "Rc = 0.6, dmin = 3",
+        "Rc = 0.4, dmin = 2"
+      ],
+      "answer": 3,
+      "explanation": "Rc = k/n = 2/5 = 0.4. Pairwise distances are 2, 4, 4, 4, 4, 2 (e.g. 00000 vs 10100 differ in 2 bits), so dmin = 2.",
+      "source": "Tutorial 8 Example 3"
+    },
+    {
+      "id": "ECEN3012-051",
+      "topic": "Baseband Digital Transmission",
+      "difficulty": 2,
+      "type": "mcq",
+      "text": "At the same Eb/N0 in AWGN, which binary scheme has the lower bit-error probability, and by how much?",
+      "options": [
+        "Antipodal signaling, by 3 dB",
+        "Orthogonal signaling, by 3 dB",
+        "They perform identically",
+        "Antipodal signaling, by 6 dB"
+      ],
+      "answer": 0,
+      "explanation": "Antipodal: Pe = Q(√(2Eb/N0)). Orthogonal: Pe = Q(√(Eb/N0)). Orthogonal therefore needs twice (3 dB more) the energy for the same Pe.",
+      "source": "Tutorial 9"
+    },
+    {
+      "id": "ECEN3012-052",
+      "topic": "Baseband Digital Transmission",
+      "difficulty": 1,
+      "type": "mcq",
+      "text": "What is the code rate of the (7, 4) Hamming code?",
+      "options": [
+        "3/7",
+        "4/7",
+        "7/4",
+        "1/2"
+      ],
+      "answer": 1,
+      "explanation": "Rc = k/n = 4/7: 4 information bits plus 3 parity bits in each 7-bit code word.",
+      "source": "Tutorial 8 Channel coding"
+    },
+    {
+      "id": "ECEN3012-053",
+      "topic": "Baseband Digital Transmission",
+      "difficulty": 1,
+      "type": "mcq",
+      "text": "What is a key advantage of split-phase Manchester line coding?",
+      "options": [
+        "The narrowest bandwidth of all line codes",
+        "No transitions, so it is simple to generate",
+        "No DC component and a transition in every bit (self-clocking)",
+        "It carries 2 bits per symbol"
+      ],
+      "answer": 2,
+      "explanation": "Each bit is a +/− or −/+ half-bit pair, so the average is zero and a mid-bit transition always gives timing. The cost is about twice the bandwidth of NRZ.",
+      "source": "Tutorial 8 Line coding"
+    }
+  ]
+}

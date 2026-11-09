@@ -1,0 +1,60 @@
+{
+  "lines": [
+    { "id": "ch2_intro_01", "speaker": "NARRATOR", "text": "Chapter Two. The Library That Reads Back." },
+    { "id": "ch2_intro_02", "speaker": "NARRATOR", "text": "Krypton did not sleep. He read his brother's page forty times. Four sentences. One accusation. And a name he could not stop seeing on his phone." },
+    { "id": "ch2_intro_03", "speaker": "NARRATOR", "text": "The Wu Yee Sun Library holds a million books and one rule older than the university. Nothing written inside it may leave after dark." },
+    { "id": "ch2_intro_04", "speaker": "NARRATOR", "text": "Daniel borrowed one book the week he vanished. It was never returned. Today, the library sent Krypton the overdue notice." },
+
+    { "id": "ch2_text_01", "speaker": "UNKNOWN NUMBER", "text": "You kept the page. Good. The library is open until ten. Find the desk, ask for Daniel's loan record, and do not let the librarian see the page. - Z.X." },
+    { "id": "ch2_text_a", "speaker": "KRYPTON", "text": "Daniel said not to trust you." },
+    { "id": "ch2_text_a_reply", "speaker": "UNKNOWN NUMBER", "text": "Daniel was right. Go anyway." },
+    { "id": "ch2_text_b", "speaker": "KRYPTON", "text": "Who wrote the curfew?" },
+    { "id": "ch2_text_b_reply", "speaker": "UNKNOWN NUMBER", "text": "I did. Tonight you'll find out why. Library. Now." },
+
+    { "id": "ch2_lib_01", "speaker": "LIBRARIAN", "text": "Quiet voice, please. Returning or borrowing?" },
+    { "id": "ch2_lib_02", "speaker": "KRYPTON", "text": "Neither. I got an overdue notice for a book I never borrowed." },
+    { "id": "ch2_lib_03", "speaker": "LIBRARIAN", "text": "Student number? ... Oh. This loan is three years old. Engineering Mathematics, Volume Zero. We don't have a Volume Zero. We never did." },
+    { "id": "ch2_lib_04", "speaker": "KRYPTON", "text": "Then why does it have a shelf mark?" },
+    { "id": "ch2_lib_05", "speaker": "LIBRARIAN", "text": "Because the catalogue writes itself at night. Every morning we find new entries. Equations. Names. Last week, yours." },
+    { "id": "ch2_lib_06", "speaker": "LIBRARIAN", "text": "The study rooms on the third floor lock themselves at dusk. Whoever is inside when they lock has to answer the room. Most people leave early." },
+    { "id": "ch2_lib_07", "speaker": "KRYPTON", "text": "And the ones who stay?" },
+    { "id": "ch2_lib_08", "speaker": "LIBRARIAN", "text": "They become very good students. Room 3-17 is free. Please... clean up before you go." },
+
+    { "id": "ch2_call_01", "speaker": "ZHANG XIAN", "text": "Room 3-17. Of course she gave you that one. That was Daniel's room." },
+    { "id": "ch2_call_02", "speaker": "KRYPTON", "text": "You wrote the curfew. Explain. Now." },
+    { "id": "ch2_call_03", "speaker": "ZHANG XIAN", "text": "After the exam. The room reads harder than the quiz desk did. Seven verses, a time limit, and it will not forgive careless arithmetic." },
+    { "id": "ch2_call_04", "speaker": "ZHANG XIAN", "text": "Pick the subject you actually know. The seal doesn't care which course, only that the answers are true." },
+    { "id": "ch2_call_05", "speaker": "ZHANG XIAN", "text": "I'll strike one trap per question again. After tonight, you're on your own." },
+
+    { "id": "ch2_quiz_fail", "speaker": "ZHANG XIAN", "text": "The room is still locked. Read the explanations, sit again. Daniel failed this room twice before he passed it." },
+    { "id": "ch2_quiz_pass", "speaker": "ZHANG XIAN", "text": "The lock turned. Listen to the shelves, Krypton. They're moving." },
+    { "id": "ch2_dusk_01", "speaker": "NARRATOR", "text": "At six fourteen, every book in the library turned its spine to the wall. Somewhere below the reading room, something started turning pages." },
+
+    { "id": "ch2_night_01", "speaker": "ZHANG XIAN", "text": "Outside, now. The library plaza. The things that live in the stacks don't like open sky." },
+    { "id": "ch2_night_02", "speaker": "KRYPTON", "text": "They're carrying doors. Library doors, as shields." },
+    { "id": "ch2_night_03", "speaker": "ZHANG XIAN", "text": "Proctors. You can't hit through the front. Make them swing, then get behind them. And watch the roofline. The Archivists throw." },
+
+    { "id": "ch2_wave1_done_01", "speaker": "KRYPTON", "text": "Every one of them has a library card. Same expiry date. The night Daniel disappeared." },
+    { "id": "ch2_wave1_done_02", "speaker": "ZHANG XIAN", "text": "They followed him in. He tried to bring them back out. Not all of them wanted to come." },
+
+    { "id": "ch2_wave2_start", "speaker": "ZHANG XIAN", "text": "Archivists on the steps. Burning pages. Close the distance or break their line of sight. Don't stand still." },
+    { "id": "ch2_wave2_done_01", "speaker": "KRYPTON", "text": "You knew all of them, didn't you." },
+    { "id": "ch2_wave2_done_02", "speaker": "ZHANG XIAN", "text": "I taught half of them. Engineering Mathematics. Volume One." },
+
+    { "id": "ch2_wave3_start", "speaker": "ZHANG XIAN", "text": "Shields and throwers together. Pick off the Archivists first, then turn the Proctors around." },
+
+    { "id": "ch2_boss_01", "speaker": "ZHANG XIAN", "text": "The glass is bending. That's the Curator. It catalogues everything the seal has ever eaten. Including Daniel." },
+    { "id": "ch2_boss_02", "speaker": "KRYPTON", "text": "Then it can give him back." },
+    { "id": "ch2_boss_phase2", "speaker": "ZHANG XIAN", "text": "It's reading your moves. Change your rhythm. Don't repeat the same combo." },
+    { "id": "ch2_boss_phase3", "speaker": "ZHANG XIAN", "text": "It's tearing its own pages out to stay alive. It's fast now and it's desperate. Finish it." },
+    { "id": "ch2_boss_dead", "speaker": "KRYPTON", "text": "A book. Volume Zero. It's warm." },
+
+    { "id": "ch2_end_01", "speaker": "DANIEL", "text": "K. You opened it. Then you're close enough to hear me. Don't come further." },
+    { "id": "ch2_end_02", "speaker": "DANIEL", "text": "She wrote the curfew to keep people out of the seal. That part is true. But the seal needs someone holding the door, and I'm running out." },
+    { "id": "ch2_end_03", "speaker": "DANIEL", "text": "She doesn't want you to free me. She wants you to take my place." },
+    { "id": "ch2_end_04", "speaker": "ZHANG XIAN", "text": "Both things can be true, Krypton. He goes free. You stay. Or forty thousand students learn what the Age of Hunger means." },
+    { "id": "ch2_end_05", "speaker": "KRYPTON", "text": "There's a third option. There's always a third option. That's what engineers do." },
+    { "id": "ch2_end_06", "speaker": "ZHANG XIAN", "text": "Then prove it. The Rectorate has the original blueprints of the Selo. Tomorrow night, we break in." },
+    { "id": "ch2_teaser_01", "speaker": "NARRATOR", "text": "Next. Chapter Three. The Rectorate. Every seal has a blueprint. Every blueprint has a flaw." }
+  ]
+}

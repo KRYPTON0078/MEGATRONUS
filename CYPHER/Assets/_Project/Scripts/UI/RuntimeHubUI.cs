@@ -13,6 +13,7 @@ namespace Cypher.UI
         [SerializeField] ResidentialCollegeHub hub;
         [SerializeField] AppearanceCreatorUI appearanceUI;
         [SerializeField] bool show = true;
+        StudyTerminalUI study;
         int collegeIndex;
 
         void Awake()
@@ -23,6 +24,9 @@ namespace Cypher.UI
                 appearanceUI = FindAnyObjectByType<AppearanceCreatorUI>();
             if (appearanceUI == null)
                 appearanceUI = gameObject.AddComponent<AppearanceCreatorUI>();
+            study = FindAnyObjectByType<StudyTerminalUI>();
+            if (study == null)
+                study = gameObject.AddComponent<StudyTerminalUI>();
 
             collegeIndex = HomeCollegePrefs.IndexOf(HomeCollegePrefs.Get());
         }
@@ -33,12 +37,14 @@ namespace Cypher.UI
                 return;
             if (appearanceUI != null && appearanceUI.IsOpen)
                 return;
+            if (study != null && study.IsOpen)
+                return;
 
             const float w = 320f;
             float x = (Screen.width - w) * 0.5f;
-            float y = Screen.height * 0.28f;
+            float y = Screen.height * 0.24f;
 
-            GUILayout.BeginArea(new Rect(x, y, w, 340));
+            GUILayout.BeginArea(new Rect(x, y, w, 500));
             GUILayout.BeginVertical("box");
             GUILayout.Label("MEGATRONUS - Residential College");
             GUILayout.Label("Home: " + HomeCollegePrefs.Get());
@@ -61,10 +67,24 @@ namespace Cypher.UI
 
             GUILayout.Space(8);
 
+            var mm = MissionManager.Instance;
+            int chapter = mm != null ? mm.Chapter : ChapterProgress.Current;
+            GUILayout.BeginHorizontal();
+            GUI.enabled = chapter > 1;
+            if (GUILayout.Button("<", GUILayout.Width(36)))
+                SelectChapter(chapter - 1);
+            GUI.enabled = true;
+            GUILayout.Label($"Chapter {chapter}: {ChapterTitle(chapter)}", GUILayout.Height(28));
+            GUI.enabled = chapter < ChapterProgress.Unlocked;
+            if (GUILayout.Button(chapter < ChapterProgress.LastChapter && chapter >= ChapterProgress.Unlocked ? "LOCKED" : ">",
+                    GUILayout.Width(chapter < ChapterProgress.LastChapter && chapter >= ChapterProgress.Unlocked ? 64 : 36)))
+                SelectChapter(chapter + 1);
+            GUI.enabled = true;
+            GUILayout.EndHorizontal();
+
             if (GUILayout.Button("Enter DAY", GUILayout.Height(36)))
                 hub.SelectDayMode();
 
-            var mm = MissionManager.Instance;
             bool nightLocked = mm != null && !mm.NightUnlocked;
             if (nightLocked)
             {
@@ -89,11 +109,33 @@ namespace Cypher.UI
             if (GUILayout.Button("Appearance", GUILayout.Height(32)))
                 appearanceUI?.Toggle();
 
+            int due = Cypher.Study.StudyProgress.DueCount(null);
+            if (GUILayout.Button(due > 0 ? $"Study Terminal  ({due} to review)" : "Study Terminal  (real UM courses)", GUILayout.Height(36)))
+                study?.OpenNextFrame();
+
+            if (GUILayout.Button($"Graphics: {GraphicsQuality.Current}", GUILayout.Height(28)))
+                GraphicsQuality.Cycle();
+
             GUILayout.Space(6);
             GUILayout.Label("Day = campus / exam   Night = raid");
             GUILayout.Label("WASD turns you  |  Cam follows  |  Jump: Alt  |  Dodge: Space");
             GUILayout.EndVertical();
             GUILayout.EndArea();
+        }
+
+        static string ChapterTitle(int ch) => ch switch
+        {
+            1 => "The Seal",
+            2 => "The Library",
+            _ => "",
+        };
+
+        /// <summary>Switching chapters restarts that chapter's day mission.</summary>
+        static void SelectChapter(int ch)
+        {
+            ch = Mathf.Clamp(ch, 1, ChapterProgress.Unlocked);
+            ChapterProgress.Current = ch;
+            MissionManager.EnsureExists().BeginChapter(ch);
         }
     }
 }

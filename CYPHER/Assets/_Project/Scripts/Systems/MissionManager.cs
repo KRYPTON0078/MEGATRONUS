@@ -27,8 +27,11 @@ namespace Cypher.Systems
 
         [SerializeField] Ch1Step step = Ch1Step.None;
         [SerializeField] bool studiedForQuiz;
+        [SerializeField] int chapter = 1;
 
         public Ch1Step Step => step;
+        /// <summary>Chapter being played; every chapter reuses the same step machine.</summary>
+        public int Chapter => chapter;
         public bool StudiedForQuiz => studiedForQuiz;
         public bool NightUnlocked => step >= Ch1Step.NightUnlocked;
 
@@ -70,10 +73,29 @@ namespace Cypher.Systems
                 Instance = this;
         }
 
-        public void BeginPartOne()
+        /// <summary>Starts the saved chapter unless it is already in progress.</summary>
+        public void BeginPartOne() => BeginChapter(Cypher.Core.ChapterProgress.Current);
+
+        public void BeginChapter(int ch)
         {
-            if (step == Ch1Step.None)
-                SetStep(Ch1Step.Enroll);
+            if (ch == chapter && step != Ch1Step.None && step != Ch1Step.PartOneComplete)
+                return;
+            chapter = ch;
+            studiedForQuiz = false;
+            step = Ch1Step.None;
+            SetStep(Ch1Step.Enroll);
+        }
+
+        /// <summary>Chapter finished: unlock and select the next one.</summary>
+        public void CompleteChapter()
+        {
+            SetStep(Ch1Step.PartOneComplete);
+            ClearTarget();
+            if (chapter < Cypher.Core.ChapterProgress.LastChapter)
+            {
+                Cypher.Core.ChapterProgress.Unlock(chapter + 1);
+                Cypher.Core.ChapterProgress.Current = chapter + 1;
+            }
         }
 
         public void SetStep(Ch1Step s)
@@ -104,19 +126,19 @@ namespace Cypher.Systems
         }
 
         /// <summary>Applies a quiz result. A fail keeps the Quiz step (retake); a pass starts nightfall.</summary>
-        public bool CompleteQuiz(ExamGrade grade)
+        public bool CompleteQuiz(ExamGrade grade, int correct, int total, int passAt)
         {
             if (grade == ExamGrade.Fail)
             {
-                ShowBanner("VERSE REJECTED", "Under 3/5. Press [E] at the desk to retake the quiz.", 5f,
+                ShowBanner("VERSE REJECTED", $"{correct}/{total} - you need {passAt}. Press [E] at the desk to retake.", 5f,
                     new Color(1f, 0.35f, 0.35f));
                 Cypher.Story.DialogueDirector.Say("quiz_fail", phoneCall: true);
                 return false;
             }
 
             string sub = grade == ExamGrade.A
-                ? "Grade A - 5/5. Estado de Aco primed for tonight."
-                : "Passed. The Selo has read you.";
+                ? $"Grade A - {correct}/{total}. Estado de Aco primed for tonight."
+                : $"Passed {correct}/{total}. The Selo has read you.";
             ShowBanner("VERSE ACCEPTED", sub, 5f, new Color(0.3f, 1f, 0.6f));
             SetStep(Ch1Step.NightUnlocked);
             Cypher.Story.DialogueDirector.Say("quiz_pass", () => DuskTransition.Begin(), phoneCall: true);
@@ -142,7 +164,7 @@ namespace Cypher.Systems
             BannerColor = color;
         }
 
-        public string ObjectiveText => step switch
+        public string ObjectiveText => chapter == 2 ? Chapter2Objective : step switch
         {
             Ch1Step.Enroll => "Enroll at the Registry - Admissions Office (N6)",
             Ch1Step.Study => "Walk to FST (E11) - Zhang Xian is calling",
@@ -154,5 +176,20 @@ namespace Cypher.Systems
             Ch1Step.PartOneComplete => "Chapter 1 - Part 1 complete",
             _ => ""
         };
+
+        string Chapter2Objective => step switch
+        {
+            Ch1Step.Enroll => "Ask about Daniel's overdue loan - Wu Yee Sun Library (E2)",
+            Ch1Step.Study => "Study room 3-17 - Zhang Xian is calling",
+            Ch1Step.Quiz => "Answer the study room - Library (E2)",
+            Ch1Step.NightUnlocked => "Nightfall at the Library",
+            Ch1Step.HuntWaves => "Hold the lawn east of the Library",
+            Ch1Step.HuntBoss => "Bring down the Curator",
+            Ch1Step.CluePickup => "Take Volume Zero",
+            Ch1Step.PartOneComplete => "Chapter 2 complete",
+            _ => ""
+        };
+
+        public string QuizPrompt => chapter == 2 ? "[E] Answer the study room (Chapter 2 exam)" : "[E] Sit the FST engineering quiz";
     }
 }

@@ -1,0 +1,2546 @@
+{
+ "code": "EMEN3010",
+ "title": "Computer Technology in Engineering",
+ "topics": [
+  "C basics & operators",
+  "Control flow & loops",
+  "Pointers, arrays & strings",
+  "Classes & objects",
+  "Constructors & destructors",
+  "References & dynamic memory",
+  "Overloading, templates & STL",
+  "Inheritance & polymorphism",
+  "Exception handling",
+  "C++ I/O, files & namespaces",
+  "C# Windows Forms (.NET)",
+  "Unity with C#"
+ ],
+ "questions": [
+  {
+   "id": "EMEN3010-001",
+   "topic": "C basics & operators",
+   "difficulty": 1,
+   "type": "mcq",
+   "text": "What is the decimal value of the C constant 0x80?",
+   "options": [
+    "80",
+    "256",
+    "128",
+    "64"
+   ],
+   "answer": 2,
+   "explanation": "A leading 0x marks a hexadecimal constant: 8 x 16 = 128.",
+   "source": "Lesson01"
+  },
+  {
+   "id": "EMEN3010-002",
+   "topic": "C basics & operators",
+   "difficulty": 1,
+   "type": "numeric",
+   "text": "A C constant written as 012 has which decimal value?",
+   "answer": 10,
+   "tolerance": 0,
+   "unit": "",
+   "explanation": "A leading 0 marks an octal constant: 1 x 8 + 2 = 10.",
+   "source": "Lesson01"
+  },
+  {
+   "id": "EMEN3010-003",
+   "topic": "C basics & operators",
+   "difficulty": 1,
+   "type": "mcq",
+   "text": "In C, which value of an expression is treated as false?",
+   "options": [
+    "-1",
+    "1",
+    "Any negative number",
+    "0"
+   ],
+   "answer": 3,
+   "explanation": "In C, zero is false and every non-zero value (including negatives) is true.",
+   "source": "Lesson01"
+  },
+  {
+   "id": "EMEN3010-004",
+   "topic": "C basics & operators",
+   "difficulty": 2,
+   "type": "mcq",
+   "text": "Postfix increment: what does this code print?",
+   "code": "int x = 10, y;\ny = x++ + 5;\ncout << x << \" \" << y;",
+   "options": [
+    "11 15",
+    "11 16",
+    "10 15",
+    "10 16"
+   ],
+   "answer": 0,
+   "explanation": "Postfix x++ yields the old value 10 (so y = 15) and then increments x to 11.",
+   "source": "Lesson01"
+  },
+  {
+   "id": "EMEN3010-005",
+   "topic": "C basics & operators",
+   "difficulty": 3,
+   "type": "mcq",
+   "text": "What is printed (one value per line, shown separated by ' / ')?",
+   "code": "int n = 6, k = 3;\ncout << ++n << endl;\ncout << n++ << endl;\ncout << n - k << endl;\ncout << --n << endl;\ncout << n-- + k << endl;\ncout << n << endl;",
+   "options": [
+    "7 / 8 / 5 / 7 / 10 / 6",
+    "7 / 7 / 5 / 7 / 9 / 6",
+    "6 / 7 / 5 / 7 / 10 / 7",
+    "7 / 7 / 5 / 7 / 10 / 6"
+   ],
+   "answer": 3,
+   "explanation": "++n prints the new value, n++ prints the old one; n-- + k uses 7 before n drops to 6.",
+   "source": "ME prep Q1"
+  },
+  {
+   "id": "EMEN3010-006",
+   "topic": "C basics & operators",
+   "difficulty": 2,
+   "type": "mcq",
+   "text": "Type conversion on assignment: what does this code print?",
+   "code": "int x = 65;\nchar ch;\nfloat f = 13.7f;\nch = x;\nx = f;\ncout << ch << \" \" << x;",
+   "options": [
+    "65 13",
+    "A 14",
+    "65 13.7",
+    "A 13"
+   ],
+   "answer": 3,
+   "explanation": "Assigning 65 to a char stores the character 'A'; assigning 13.7f to an int truncates to 13.",
+   "source": "Lesson01"
+  },
+  {
+   "id": "EMEN3010-007",
+   "topic": "C basics & operators",
+   "difficulty": 2,
+   "type": "mcq",
+   "text": "Integer remainder and a cast: what does this code print?",
+   "code": "int a = 17, b = 5;\ncout << a % b << \" \" << (double)a / b;",
+   "options": [
+    "3 3.4",
+    "2 3",
+    "2 3.4",
+    "3.4 2"
+   ],
+   "answer": 2,
+   "explanation": "17 % 5 is the remainder 2; casting a to double first makes the division real: 3.4.",
+   "source": "Lesson01"
+  },
+  {
+   "id": "EMEN3010-008",
+   "topic": "C basics & operators",
+   "difficulty": 2,
+   "type": "mcq",
+   "text": "What does printf display?",
+   "code": "enum direction {north, east, south, west};\nint main() {\n  printf(\"%d %d\", east, west);\n}",
+   "options": [
+    "0 3",
+    "1 4",
+    "east west",
+    "1 3"
+   ],
+   "answer": 3,
+   "explanation": "Enumeration symbols start at 0 and increase by 1: north=0, east=1, south=2, west=3.",
+   "source": "Lesson02"
+  },
+  {
+   "id": "EMEN3010-009",
+   "topic": "C basics & operators",
+   "difficulty": 1,
+   "type": "mcq",
+   "text": "How does #include \"myfile.h\" (with quotes) differ from #include <myfile.h>?",
+   "options": [
+    "Quotes search only the standard header folder",
+    "Quotes search the project folder first, then the standard header folder",
+    "Angle brackets search the project folder first",
+    "There is no difference at all"
+   ],
+   "answer": 1,
+   "explanation": "With double quotes the compiler looks in the project folder before the standard headers; angle brackets go to the standard folder.",
+   "source": "Lesson02"
+  },
+  {
+   "id": "EMEN3010-010",
+   "topic": "C basics & operators",
+   "difficulty": 3,
+   "type": "mcq",
+   "text": "What exactly is printed (spaces matter)?",
+   "code": "printf(\"[%8.3f|%-6d]\", 3.14159, 42);",
+   "options": [
+    "[   3.142|42    ]",
+    "[3.142   |    42]",
+    "[3.14159 |42    ]",
+    "[   3.142|    42]"
+   ],
+   "answer": 0,
+   "explanation": "%8.3f right-justifies 3.142 in 8 columns; %-6d left-justifies 42 in 6 columns.",
+   "source": "Tutorial 1 List-6"
+  },
+  {
+   "id": "EMEN3010-011",
+   "topic": "Control flow & loops",
+   "difficulty": 3,
+   "type": "mcq",
+   "text": "Trace the for loop with two control variables. What does it print?",
+   "code": "int i, j, k = 10;\nfor (i = 4, j = 30; i < j; ) {\n  k += i;\n  j -= i;\n  i += 2;\n}\ncout << \"k = \" << k << \", j = \" << j\n     << \", i = \" << i;",
+   "options": [
+    "k = 28, j = 12, i = 10",
+    "k = 38, j = 2, i = 12",
+    "k = 38, j = 12, i = 10",
+    "k = 50, j = -10, i = 14"
+   ],
+   "answer": 1,
+   "explanation": "Each pass adds i to k, subtracts i from j and adds 2 to i: (14,26,6), (20,20,8), (28,12,10), (38,2,12); then 12 < 2 fails.",
+   "source": "Midterm 2024 Q2 (variant)"
+  },
+  {
+   "id": "EMEN3010-012",
+   "topic": "Control flow & loops",
+   "difficulty": 3,
+   "type": "numeric",
+   "text": "What value of c is printed?",
+   "code": "int a, b, c = 50;\nfor (a = 2, b = 20; a < b; ) {\n  c += a;\n  b -= a;\n  a++;\n}\ncout << \"c = \" << c;",
+   "answer": 64,
+   "tolerance": 0,
+   "unit": "",
+   "explanation": "Trace (a, b, c): (2,20,50) -> (3,18,52) -> (4,15,55) -> (5,11,59) -> (6,6,64); the test 6 < 6 then fails.",
+   "source": "Midterm 2024 Q2 (variant)"
+  },
+  {
+   "id": "EMEN3010-013",
+   "topic": "Control flow & loops",
+   "difficulty": 2,
+   "type": "mcq",
+   "text": "What does this loop print?",
+   "code": "int n = 20;\nwhile (n > 0)\n  cout << (n /= 2) << \" \";",
+   "options": [
+    "10 5 2 1 0",
+    "10 5 2 1",
+    "20 10 5 2 1",
+    "10 5 2.5 1.25 0"
+   ],
+   "answer": 0,
+   "explanation": "n /= 2 is integer division and the new value is printed; the loop ends after printing 0.",
+   "source": "ME prep Q3 (variant)"
+  },
+  {
+   "id": "EMEN3010-014",
+   "topic": "Control flow & loops",
+   "difficulty": 2,
+   "type": "numeric",
+   "text": "switch without break statements: what value of s is printed?",
+   "code": "int x = 2, s = 0;\nswitch (x) {\n  case 1: s += 1;\n  case 2: s += 2;\n  case 3: s += 3;\n  default: s += 10;\n}\ncout << s;",
+   "answer": 15,
+   "tolerance": 0,
+   "unit": "",
+   "explanation": "Without break, control falls through from case 2 into case 3 and default: 2 + 3 + 10 = 15.",
+   "source": "Lesson01"
+  },
+  {
+   "id": "EMEN3010-015",
+   "topic": "Control flow & loops",
+   "difficulty": 2,
+   "type": "numeric",
+   "text": "Loop with continue and break: what value of s is printed?",
+   "code": "int s = 0;\nfor (int i = 1; i <= 10; i++) {\n  if (i % 3 == 0) continue;\n  if (i > 8) break;\n  s += i;\n}\ncout << s;",
+   "answer": 27,
+   "tolerance": 0,
+   "unit": "",
+   "explanation": "Multiples of 3 are skipped by continue; the loop breaks at i = 10. Sum = 1+2+4+5+7+8 = 27.",
+   "source": "Lesson01"
+  },
+  {
+   "id": "EMEN3010-016",
+   "topic": "Control flow & loops",
+   "difficulty": 1,
+   "type": "mcq",
+   "text": "Which loop is guaranteed to execute its body at least once?",
+   "options": [
+    "while",
+    "for",
+    "for with an empty condition",
+    "do-while"
+   ],
+   "answer": 3,
+   "explanation": "The do-while loop checks its condition only after the body has run.",
+   "source": "Lesson01"
+  },
+  {
+   "id": "EMEN3010-017",
+   "topic": "Control flow & loops",
+   "difficulty": 1,
+   "type": "mcq",
+   "text": "Inside a loop, what does the continue statement do?",
+   "options": [
+    "Terminates the loop immediately",
+    "Skips the rest of the body and starts the next iteration",
+    "Exits the whole program",
+    "Returns from the current function"
+   ],
+   "answer": 1,
+   "explanation": "continue skips the remaining statements of the body and proceeds to the next iteration; break leaves the loop.",
+   "source": "Lesson01"
+  },
+  {
+   "id": "EMEN3010-018",
+   "topic": "Control flow & loops",
+   "difficulty": 3,
+   "type": "mcq",
+   "text": "Trace the loop that indexes into the string s. What is printed?",
+   "code": "char s[] = \"Engineering is fun and rewarding.\";\nint j = 4;\nfor (int i = 10; i < 16; i += 2) {\n  j += j % i;\n  j > 20 ? j /= 2 : j += 5;\n  cout << s[j];\n}\ncout << \" \" << j;",
+   "options": [
+    "sai 12",
+    "sau 24",
+    "san 13",
+    "sai 24"
+   ],
+   "answer": 0,
+   "explanation": "i=10: j=8 -> 13 ('s'); i=12: j=14 -> 19 ('a'); i=14: j=24 > 20 -> 12 ('i'). Final j = 12.",
+   "source": "Midterm 2025 Q1 (variant)"
+  },
+  {
+   "id": "EMEN3010-019",
+   "topic": "Control flow & loops",
+   "difficulty": 3,
+   "type": "numeric",
+   "text": "How many times is \"*\" printed?",
+   "code": "for (int i = 0; i < 4; i++)\n  for (int j = 0; j <= i; j++)\n    cout << \"*\";",
+   "answer": 10,
+   "tolerance": 0,
+   "unit": "",
+   "explanation": "For i = 0..3 the inner loop runs i+1 times: 1 + 2 + 3 + 4 = 10.",
+   "source": "Lesson01"
+  },
+  {
+   "id": "EMEN3010-020",
+   "topic": "Pointers, arrays & strings",
+   "difficulty": 1,
+   "type": "mcq",
+   "text": "Given int sample[10]; int *p; which statement is equivalent to p = sample; ?",
+   "options": [
+    "p = &sample[0];",
+    "p = sample[0];",
+    "p = &sample;",
+    "*p = sample[0];"
+   ],
+   "answer": 0,
+   "explanation": "An array name without an index is the address of its first element.",
+   "source": "Lesson01"
+  },
+  {
+   "id": "EMEN3010-021",
+   "topic": "Pointers, arrays & strings",
+   "difficulty": 2,
+   "type": "mcq",
+   "text": "What does this code print (lines shown separated by ' / ')?",
+   "code": "char t[] = \"Popcorn\";\nchar ch = t[2];\nt[4] = ch;\ncout << t << endl;\ncout << ++ch << endl;",
+   "options": [
+    "Poppprn / q",
+    "Popcprn / p",
+    "Popcorn / q",
+    "Popcprn / q"
+   ],
+   "answer": 3,
+   "explanation": "ch = t[2] = 'p' is written into t[4], replacing the 'o'; ++ch then gives 'q'.",
+   "source": "ME prep Q2 (variant)"
+  },
+  {
+   "id": "EMEN3010-022",
+   "topic": "Pointers, arrays & strings",
+   "difficulty": 2,
+   "type": "mcq",
+   "text": "Pointer arithmetic on an int array: what does this code print?",
+   "code": "int a[5] = {2, 4, 6, 8, 10};\nint *p = a;\np += 2;\ncout << *p << \" \" << *(p + 1) << \" \" << p[-1];",
+   "options": [
+    "6 7 5",
+    "4 6 2",
+    "6 8 2",
+    "6 8 4"
+   ],
+   "answer": 3,
+   "explanation": "p points to a[2] = 6; *(p + 1) is a[3] = 8 and p[-1] is a[1] = 4.",
+   "source": "Lesson01"
+  },
+  {
+   "id": "EMEN3010-023",
+   "topic": "Pointers, arrays & strings",
+   "difficulty": 2,
+   "type": "numeric",
+   "text": "Two-dimensional array initialization: what value is printed?",
+   "code": "int d[3][2] = {13, 44, 124, 45, 87, 27};\ncout << d[2][0] + d[1][1];",
+   "answer": 132,
+   "tolerance": 0,
+   "unit": "",
+   "explanation": "Elements fill row by row: d[2][0] = 87 and d[1][1] = 45, sum 132.",
+   "source": "Lesson01"
+  },
+  {
+   "id": "EMEN3010-024",
+   "topic": "Pointers, arrays & strings",
+   "difficulty": 2,
+   "type": "mcq",
+   "text": "Pointer parameter vs value parameter: what does this program print?",
+   "code": "void f(int *p, int q) {\n  *p = *p + q;\n  q = *p * 2;\n}\nint main() {\n  int a = 3, b = 4;\n  f(&a, b);\n  cout << a << \" \" << b;\n}",
+   "options": [
+    "7 4",
+    "7 14",
+    "3 4",
+    "3 14"
+   ],
+   "answer": 0,
+   "explanation": "a is changed through the pointer (3 + 4 = 7); q is a copy, so b in main stays 4.",
+   "source": "Lesson04"
+  },
+  {
+   "id": "EMEN3010-025",
+   "topic": "Pointers, arrays & strings",
+   "difficulty": 2,
+   "type": "mcq",
+   "text": "Padding a string with a while loop: what does this code print?",
+   "code": "char s[20] = \"hi\";\nint n = strlen(s);\nwhile (n < 6) s[n++] = '*';\ns[n] = '\\0';\ncout << s << strlen(s);",
+   "options": [
+    "hi****7",
+    "hi****6",
+    "hi*****6",
+    "hi2"
+   ],
+   "answer": 1,
+   "explanation": "The loop appends '*' until the length is 6, then the string is re-terminated; strlen returns 6.",
+   "source": "Tutorial 1 List-3 (pad)"
+  },
+  {
+   "id": "EMEN3010-026",
+   "topic": "Pointers, arrays & strings",
+   "difficulty": 2,
+   "type": "mcq",
+   "text": "Copying a structure and stepping a structure pointer: what is printed?",
+   "code": "struct account { char name[12]; double bal; } id[2];\nint main() {\n  strcpy(id[0].name, \"Rose\");\n  id[0].bal = 100;\n  id[1] = id[0];\n  id[1].bal = id[0].bal * 2;\n  strcpy(id[1].name, \"Alan\");\n  account *p = id;\n  p++;\n  cout << p->name << \" \" << p->bal << \" \" << (p - 1)->bal;\n}",
+   "options": [
+    "Alan 200 100",
+    "Rose 200 100",
+    "Alan 100 200",
+    "Rose 100 100"
+   ],
+   "answer": 0,
+   "explanation": "id[1] is a full copy of id[0], then its balance and name are changed; p++ moves to id[1].",
+   "source": "Tutorial 1 List-6"
+  },
+  {
+   "id": "EMEN3010-027",
+   "topic": "Pointers, arrays & strings",
+   "difficulty": 1,
+   "type": "mcq",
+   "text": "Which operator accesses a structure member through a pointer to the structure?",
+   "options": [
+    "->",
+    ".",
+    "::",
+    "&"
+   ],
+   "answer": 0,
+   "explanation": "p->member is shorthand for (*p).member.",
+   "source": "Lesson02"
+  },
+  {
+   "id": "EMEN3010-028",
+   "topic": "Pointers, arrays & strings",
+   "difficulty": 2,
+   "type": "mcq",
+   "text": "Writing through a char pointer: what does this code print?",
+   "code": "char s[] = \"ABCDEF\";\nchar *p = s + 1;\n*(p + 2) = *p + 3;\ncout << s << \" \" << p[3];",
+   "options": [
+    "ABCEEF E",
+    "ABCDEF D",
+    "ABEDEF E",
+    "ABCEEF F"
+   ],
+   "answer": 0,
+   "explanation": "p points to 'B'; *(p + 2) is s[3], set to 'B' + 3 = 'E'; p[3] is s[4] = 'E'.",
+   "source": "Lesson01"
+  },
+  {
+   "id": "EMEN3010-029",
+   "topic": "Pointers, arrays & strings",
+   "difficulty": 3,
+   "type": "mcq",
+   "text": "A value parameter and a reference parameter inside a loop that indexes a string: what is printed?",
+   "code": "int todo(int a, int& b) {\n  return ++a * b--;\n}\nint main() {\n  char s[] = \"Practice makes perfect\";\n  int x = 5, y = 4, z;\n  for (int i = 0; i < 3; i++) {\n    z = todo(x, y) % 22;\n    x = (x + 3) % 22;\n    cout << s[z];\n  }\n  cout << y;\n}",
+   "options": [
+    "aia1",
+    "aia2",
+    "ria1",
+    "aca1"
+   ],
+   "answer": 0,
+   "explanation": "todo returns (a+1)*b and decrements y: 6*4=24 -> s[2]='a'; 9*3=27 -> s[5]='i'; 12*2=24 -> s[2]='a'; y ends at 1.",
+   "source": "Midterm 2024 Q3 (variant)"
+  },
+  {
+   "id": "EMEN3010-030",
+   "topic": "Classes & objects",
+   "difficulty": 1,
+   "type": "mcq",
+   "text": "By default, members of a C++ class are:",
+   "options": [
+    "public",
+    "protected",
+    "private",
+    "static"
+   ],
+   "answer": 2,
+   "explanation": "Class members are private unless stated otherwise; struct members are public by default.",
+   "source": "Lesson03"
+  },
+  {
+   "id": "EMEN3010-031",
+   "topic": "Classes & objects",
+   "difficulty": 1,
+   "type": "mcq",
+   "text": "What is the only difference between a struct and a class in C++?",
+   "options": [
+    "Only a class can contain member functions",
+    "Only a struct can be inherited",
+    "A struct cannot have a constructor",
+    "Default member access: public in a struct, private in a class"
+   ],
+   "answer": 3,
+   "explanation": "Syntactically they are the same; only the default access level differs.",
+   "source": "Lesson03"
+  },
+  {
+   "id": "EMEN3010-032",
+   "topic": "Classes & objects",
+   "difficulty": 1,
+   "type": "mcq",
+   "text": "Which three traits do all object-oriented languages share?",
+   "options": [
+    "Compilation, linking, execution",
+    "Encapsulation, inheritance, polymorphism",
+    "Abstraction, recursion, iteration",
+    "Classes, structures, unions"
+   ],
+   "answer": 1,
+   "explanation": "OOP is built on encapsulation, polymorphism and inheritance.",
+   "source": "Lesson03"
+  },
+  {
+   "id": "EMEN3010-033",
+   "topic": "Classes & objects",
+   "difficulty": 1,
+   "type": "mcq",
+   "text": "Which statement about classes and objects is correct?",
+   "options": [
+    "A class is a logical abstraction; an object is an instance with physical existence",
+    "An object is a template; a class is an instance of it",
+    "A class occupies memory for every member as soon as it is declared",
+    "Every class can have only one object"
+   ],
+   "answer": 0,
+   "explanation": "A class declaration defines a new type; objects created from it occupy memory.",
+   "source": "Lesson03"
+  },
+  {
+   "id": "EMEN3010-034",
+   "topic": "Classes & objects",
+   "difficulty": 2,
+   "type": "mcq",
+   "text": "Why does this program fail to compile?",
+   "code": "class Product {\n  float price;\npublic:\n  Product() { price = 0.0f; }\n  void setPrice(float p) { price = p; }\n};\nint main() {\n  Product a;\n  a.price = 6.5f;\n}",
+   "options": [
+    "Product has no destructor",
+    "price is private, so main() cannot access it directly",
+    "setPrice() must return a value",
+    "The default constructor cannot assign 0.0f"
+   ],
+   "answer": 1,
+   "explanation": "Class members are private by default; code outside the class must use setPrice().",
+   "source": "Midterm 2024 Q4 (variant)"
+  },
+  {
+   "id": "EMEN3010-035",
+   "topic": "Classes & objects",
+   "difficulty": 2,
+   "type": "mcq",
+   "text": "Public data members of two objects: what does this program print?",
+   "code": "class number {\npublic:\n  int x, y, z;\n};\nint main() {\n  number a, b;\n  a.x = 7; a.y = 6;\n  a.z = a.x * a.y;\n  b.z = a.z - a.x;\n  b.x = b.z / a.y;\n  cout << a.z << \" \" << b.z << \" \" << b.x;\n}",
+   "options": [
+    "42 35 5",
+    "42 35 6",
+    "42 42 7",
+    "13 6 1"
+   ],
+   "answer": 0,
+   "explanation": "a.z = 7*6 = 42; b.z = 42 - 7 = 35; b.x = 35 / 6 = 5 (integer division). a and b have separate members.",
+   "source": "Lesson03"
+  },
+  {
+   "id": "EMEN3010-036",
+   "topic": "Classes & objects",
+   "difficulty": 1,
+   "type": "mcq",
+   "text": "What is the this pointer?",
+   "options": [
+    "A pointer to the first object ever created of the class",
+    "A pointer to the base class",
+    "A keyword that copies the current object",
+    "An implicit pointer to the object that invoked the member function"
+   ],
+   "answer": 3,
+   "explanation": "Every member function call receives a hidden pointer, this, to the invoking object.",
+   "source": "Lesson04"
+  },
+  {
+   "id": "EMEN3010-037",
+   "topic": "Classes & objects",
+   "difficulty": 1,
+   "type": "mcq",
+   "text": "A friend function of a class can access:",
+   "options": [
+    "Only the public members of that class",
+    "Only static members",
+    "Nothing until it is declared as a member function",
+    "The private and protected members of that class"
+   ],
+   "answer": 3,
+   "explanation": "A friend is a non-member function granted access to all private and protected members.",
+   "source": "Lesson03"
+  },
+  {
+   "id": "EMEN3010-038",
+   "topic": "Classes & objects",
+   "difficulty": 2,
+   "type": "mcq",
+   "text": "Assigning one object to another: what does this program print?",
+   "code": "class Date {\n  int d;\npublic:\n  void set_d(int n) { d = n; }\n  int get_d() { return d; }\n};\nint main() {\n  Date today, tomorrow;\n  today.set_d(3);\n  tomorrow = today;\n  today.set_d(9);\n  cout << tomorrow.get_d() << today.get_d();\n}",
+   "options": [
+    "99",
+    "39",
+    "33",
+    "93"
+   ],
+   "answer": 1,
+   "explanation": "Object assignment copies the data at that moment; changing today afterwards does not affect tomorrow.",
+   "source": "Lesson03"
+  },
+  {
+   "id": "EMEN3010-039",
+   "topic": "Classes & objects",
+   "difficulty": 2,
+   "type": "mcq",
+   "text": "A pointer moving through an array of objects: what does this program print?",
+   "code": "class cl {\n  int i;\npublic:\n  cl(int j) { i = j; }\n  int get() { return i; }\n};\nint main() {\n  cl ob[4] = {5, 10, 15, 20};\n  cl *p = ob;\n  p += 3;\n  cout << p->get();\n  p--;\n  cout << \" \" << (p - 1)->get();\n}",
+   "options": [
+    "20 15",
+    "20 10",
+    "15 10",
+    "20 5"
+   ],
+   "answer": 1,
+   "explanation": "p += 3 points to ob[3] (20); after p-- it points to ob[2], so (p - 1) is ob[1] = 10.",
+   "source": "Lesson04"
+  },
+  {
+   "id": "EMEN3010-040",
+   "topic": "Classes & objects",
+   "difficulty": 1,
+   "type": "mcq",
+   "text": "What does the inline keyword ask the compiler to do?",
+   "options": [
+    "Make the function private",
+    "Expand the function's code at each call instead of performing a call",
+    "Allow the function to be overloaded",
+    "Run the function at compile time only"
+   ],
+   "answer": 1,
+   "explanation": "An inline function's body is substituted at the call site, avoiding call overhead for short functions.",
+   "source": "Lesson03"
+  },
+  {
+   "id": "EMEN3010-041",
+   "topic": "Constructors & destructors",
+   "difficulty": 1,
+   "type": "mcq",
+   "text": "Which statement about a constructor is correct?",
+   "options": [
+    "It has the same name as the class and no return type",
+    "It must be called explicitly after creating an object",
+    "It must return void",
+    "It is named with a ~ before the class name"
+   ],
+   "answer": 0,
+   "explanation": "A constructor is called automatically when an object is created; it has no return type.",
+   "source": "Lesson03"
+  },
+  {
+   "id": "EMEN3010-042",
+   "topic": "Constructors & destructors",
+   "difficulty": 3,
+   "type": "mcq",
+   "text": "Global, local and block-scoped objects: in what order do the constructor and destructor messages appear?",
+   "code": "class T {\n  int id;\npublic:\n  T(int i) : id(i) { cout << \"C\" << id << \" \"; }\n  ~T() { cout << \"D\" << id << \" \"; }\n};\nT g(1);\nint main() {\n  T a(2);\n  { T b(3); }\n  T c(4);\n  return 0;\n}",
+   "options": [
+    "C1 C2 C3 D3 C4 D4 D2 D1",
+    "C1 C2 C3 C4 D4 D3 D2 D1",
+    "C2 C3 D3 C4 D4 D2 C1 D1",
+    "C1 C2 C3 D3 C4 D2 D4 D1"
+   ],
+   "answer": 0,
+   "explanation": "Global objects are built before main and destroyed last; b dies at the end of its block; locals die in reverse order.",
+   "source": "Lesson03"
+  },
+  {
+   "id": "EMEN3010-043",
+   "topic": "Constructors & destructors",
+   "difficulty": 2,
+   "type": "numeric",
+   "text": "How many times is \"Destroy\" printed?",
+   "code": "class Date {\n  int d;\npublic:\n  Date(int k) : d(k) { cout << \"Construct \" << d << endl; }\n  ~Date() { cout << \"Destroy \" << d << endl; }\n  void set(int n) { d = n; }\n};\nvoid f(Date ob) { ob.set(23); }\nint main() {\n  Date today(1);\n  f(today);\n  return 0;\n}",
+   "answer": 2,
+   "tolerance": 0,
+   "unit": "",
+   "explanation": "f() receives a copy of today; the copy is destroyed when f() returns and today is destroyed at the end of main.",
+   "source": "Lesson03"
+  },
+  {
+   "id": "EMEN3010-044",
+   "topic": "Constructors & destructors",
+   "difficulty": 1,
+   "type": "mcq",
+   "text": "An object is passed by value to a function. Why does its destructor message appear twice but its constructor message only once?",
+   "options": [
+    "The compiler calls the destructor twice on the same object by mistake",
+    "The constructor message is suppressed for objects in main()",
+    "Destructors always run twice for safety",
+    "The parameter is created by the copy constructor, not the normal constructor, but both objects are destroyed"
+   ],
+   "answer": 3,
+   "explanation": "Passing by value makes a copy via the copy constructor; that copy is destroyed when the function ends, and the original later.",
+   "source": "Why there are 2 destructors being called?"
+  },
+  {
+   "id": "EMEN3010-045",
+   "topic": "Constructors & destructors",
+   "difficulty": 3,
+   "type": "numeric",
+   "text": "How many destructor calls (\"~\" outputs) occur in total?",
+   "code": "int g = 0;\nclass E {\n  int idx;\npublic:\n  E() : idx(g++) {}\n  ~E() { cout << \"~\" << idx << \" \"; }\n};\nE pass(E p) { return p; }\nint main() {\n  E a, b;\n  E c;\n  c = pass(a);\n  pass(b);\n  return 0;\n}",
+   "answer": 7,
+   "tolerance": 0,
+   "unit": "",
+   "explanation": "Each pass() call destroys its parameter copy and its returned temporary (2 x 2 = 4); then c, b, a are destroyed (3).",
+   "source": "Why there are 2 destructors being called? (variant)"
+  },
+  {
+   "id": "EMEN3010-046",
+   "topic": "Constructors & destructors",
+   "difficulty": 3,
+   "type": "mcq",
+   "text": "A user-defined copy constructor that changes the copied values: what is printed?",
+   "code": "class P {\n  int x, y;\npublic:\n  P(int a, int b) : x(a), y(b) {}\n  P(const P& q) : x(q.x + 5), y(q.y + 10) {}\n  void print() { cout << x << \",\" << y << \" \"; }\n};\nint main() {\n  P p1(10, 20);\n  P p2 = p1;\n  P p3(p2);\n  p1.print(); p2.print(); p3.print();\n}",
+   "options": [
+    "10,20 10,20 10,20",
+    "10,20 15,30 15,30",
+    "10,20 15,30 20,40",
+    "15,30 15,30 20,40"
+   ],
+   "answer": 2,
+   "explanation": "Both P p2 = p1 and P p3(p2) call the user-defined copy constructor, which adds 5 and 10.",
+   "source": "Code for copy constructor"
+  },
+  {
+   "id": "EMEN3010-047",
+   "topic": "Constructors & destructors",
+   "difficulty": 3,
+   "type": "numeric",
+   "text": "The copy constructor doubles v and f() takes its argument by value. What value is printed?",
+   "code": "class P {\npublic:\n  int v;\n  P(int a) : v(a) {}\n  P(const P& q) : v(q.v * 2) {}\n};\nint f(P p) { return p.v; }\nint main() {\n  P a(3);\n  P b = a;\n  cout << f(b) + f(a);\n}",
+   "answer": 18,
+   "tolerance": 0,
+   "unit": "",
+   "explanation": "b = a doubles once (b.v = 6). Each call f() copies its argument again: f(b) sees 12, f(a) sees 6.",
+   "source": "Code for copy constructor (variant)"
+  },
+  {
+   "id": "EMEN3010-048",
+   "topic": "Constructors & destructors",
+   "difficulty": 1,
+   "type": "mcq",
+   "text": "Which is NOT one of the reasons given for overloading a constructor?",
+   "options": [
+    "To gain flexibility",
+    "To give the constructor a return value",
+    "To allow both initialized and uninitialized objects",
+    "To define a copy constructor"
+   ],
+   "answer": 1,
+   "explanation": "Constructors never return values; overloading them adds flexibility, default objects and copy constructors.",
+   "source": "Lesson04"
+  },
+  {
+   "id": "EMEN3010-049",
+   "topic": "Constructors & destructors",
+   "difficulty": 1,
+   "type": "mcq",
+   "text": "In Date(int i, int j, int k) : y{i}, m{j}, d{k} { }, what is the part after the colon?",
+   "options": [
+    "A list of base classes",
+    "Default arguments for i, j and k",
+    "A member initializer list that initializes y, m and d",
+    "A call to three other constructors"
+   ],
+   "answer": 2,
+   "explanation": "The member initializer list sets data members before the constructor body runs.",
+   "source": "Lesson03"
+  },
+  {
+   "id": "EMEN3010-050",
+   "topic": "Constructors & destructors",
+   "difficulty": 2,
+   "type": "mcq",
+   "text": "Which line causes a compile error?",
+   "code": "class cl {\n  int x;\npublic:\n  cl(int y) { x = y; }\n  int get() { return x; }\n};\nint main() {\n  cl a(1);           // Line A\n  cl b[2] = {2, 3};  // Line B\n  cl c;              // Line C\n  cl *p = &a;        // Line D\n}",
+   "options": [
+    "Line A",
+    "Line B",
+    "Line D",
+    "Line C"
+   ],
+   "answer": 3,
+   "explanation": "cl only has a one-argument constructor, so cl c; has no default constructor to call. Arrays may use initializers as in line B.",
+   "source": "Lesson04"
+  },
+  {
+   "id": "EMEN3010-051",
+   "topic": "Constructors & destructors",
+   "difficulty": 3,
+   "type": "mcq",
+   "text": "new, delete, an object array and default arguments: what does this program print?",
+   "code": "class A {\n  int n;\npublic:\n  A(int k = 0) : n(k) { cout << \"+\" << n; }\n  ~A() { cout << \"-\" << n; }\n};\nint main() {\n  A *p = new A(1);\n  A arr[2];\n  delete p;\n  A q(5);\n}",
+   "options": [
+    "+1+0+0-1+5-5-0-0",
+    "+1+0+0+5-5-0-0-1",
+    "+1+0+0-1+5-0-0-5",
+    "+1+0-1+5-5-0"
+   ],
+   "answer": 0,
+   "explanation": "new A(1) prints +1; the array default-constructs two A(0); delete prints -1; q prints +5; at the end q, then arr[1], arr[0] are destroyed.",
+   "source": "Lesson04"
+  },
+  {
+   "id": "EMEN3010-052",
+   "topic": "Constructors & destructors",
+   "difficulty": 3,
+   "type": "mcq",
+   "text": "Passing an object by value with a printing copy constructor: what is printed?",
+   "code": "class D {\n  int d;\npublic:\n  D(int k) : d(k) { cout << \"C\" << d << \" \"; }\n  D(const D& o) : d(o.d + 1) { cout << \"K\" << d << \" \"; }\n  ~D() { cout << \"X\" << d << \" \"; }\n};\nvoid show(D o) { cout << \"S \"; }\nint main() {\n  D a(1);\n  show(a);\n  cout << \"E \";\n}",
+   "options": [
+    "C1 S X1 E X1",
+    "C1 K2 S E X2 X1",
+    "C1 K1 S X1 E X1",
+    "C1 K2 S X2 E X1"
+   ],
+   "answer": 3,
+   "explanation": "Passing a by value runs the copy constructor (d = 2); the copy is destroyed when show() returns, before E; a is destroyed last.",
+   "source": "Lesson03 / copy constructor"
+  },
+  {
+   "id": "EMEN3010-053",
+   "topic": "Constructors & destructors",
+   "difficulty": 3,
+   "type": "numeric",
+   "text": "Counting every constructor and copy-constructor call: what value is printed?",
+   "code": "int made = 0;\nclass B {\npublic:\n  B() { made++; }\n  B(const B&) { made++; }\n};\nvoid f(B x) {}\nint main() {\n  B a;\n  B b = a;\n  f(a);\n  f(b);\n  B arr[2];\n  cout << made;\n}",
+   "answer": 6,
+   "tolerance": 0,
+   "unit": "",
+   "explanation": "a (1), b copy-constructed (2), two by-value calls copy-construct parameters (4), array of two (6).",
+   "source": "Lesson03 / Lesson04"
+  },
+  {
+   "id": "EMEN3010-054",
+   "topic": "Constructors & destructors",
+   "difficulty": 3,
+   "type": "mcq",
+   "text": "Copy constructor (K) or assignment operator (A)? What does this program print?",
+   "code": "class P {\npublic:\n  int v;\n  P(int a) : v(a) { cout << \"C\"; }\n  P(const P& o) : v(o.v) { cout << \"K\"; }\n  P& operator=(const P& o) {\n    v = o.v; cout << \"A\"; return *this;\n  }\n};\nint main() {\n  P a(1);\n  P b = a;\n  P c(2);\n  c = a;\n  P d(a);\n}",
+   "options": [
+    "CKCKK",
+    "CCCAK",
+    "CKCAA",
+    "CKCAK"
+   ],
+   "answer": 3,
+   "explanation": "P b = a and P d(a) are initializations (copy constructor, K); c = a assigns to an existing object (operator=, A).",
+   "source": "Code for copy constructor (variant)"
+  },
+  {
+   "id": "EMEN3010-055",
+   "topic": "Constructors & destructors",
+   "difficulty": 1,
+   "type": "mcq",
+   "text": "When do the destructors of global objects run?",
+   "options": [
+    "Before main() starts",
+    "Immediately after their constructor finishes",
+    "After main() terminates, in reverse order of construction",
+    "Never; global objects are not destroyed"
+   ],
+   "answer": 2,
+   "explanation": "Global constructors run before main in declaration order; global destructors run after main in reverse order.",
+   "source": "Lesson03"
+  },
+  {
+   "id": "EMEN3010-056",
+   "topic": "References & dynamic memory",
+   "difficulty": 1,
+   "type": "mcq",
+   "text": "When must an independent (stand-alone) reference be initialized?",
+   "options": [
+    "Before it is first printed",
+    "Never; it defaults to null",
+    "Only when used inside a class",
+    "When it is declared"
+   ],
+   "answer": 3,
+   "explanation": "Independent references must be initialized at declaration and can never be re-seated to another object.",
+   "source": "Lesson04"
+  },
+  {
+   "id": "EMEN3010-057",
+   "topic": "References & dynamic memory",
+   "difficulty": 2,
+   "type": "mcq",
+   "text": "An independent reference: what does this code print?",
+   "code": "int a = 5;\nint &r = a;\nr = 20;\nint b = 7;\nr = b;\nr--;\ncout << a << \" \" << b;",
+   "options": [
+    "7 6",
+    "20 6",
+    "6 7",
+    "6 6"
+   ],
+   "answer": 2,
+   "explanation": "r is another name for a. r = b copies 7 into a (it does not rebind r); r-- makes a = 6. b is unchanged.",
+   "source": "Lesson04"
+  },
+  {
+   "id": "EMEN3010-058",
+   "topic": "References & dynamic memory",
+   "difficulty": 2,
+   "type": "mcq",
+   "text": "Reference vs value parameters called twice: what does this program print?",
+   "code": "void tw(int &a, int b) {\n  a *= 2;\n  b *= 2;\n}\nint main() {\n  int x = 3, y = 4;\n  tw(x, y);\n  tw(y, x);\n  cout << x << \" \" << y;\n}",
+   "options": [
+    "6 4",
+    "3 8",
+    "6 8",
+    "12 8"
+   ],
+   "answer": 2,
+   "explanation": "Only the reference parameter changes the caller's variable: x doubles in the first call, y in the second.",
+   "source": "Lesson04"
+  },
+  {
+   "id": "EMEN3010-059",
+   "topic": "References & dynamic memory",
+   "difficulty": 2,
+   "type": "mcq",
+   "text": "A function that returns a reference used on the left of =: what is printed?",
+   "code": "char s[20] = \"Hello There\";\nchar &rep(int i) { return s[i]; }\nint main() {\n  rep(5) = '_';\n  rep(0) = 'J';\n  cout << s;\n}",
+   "options": [
+    "Jello_There",
+    "Hello_There",
+    "JelloXThere",
+    "Jello There"
+   ],
+   "answer": 0,
+   "explanation": "rep() returns a reference to an element of s, so assigning to the call changes s itself.",
+   "source": "Lesson04"
+  },
+  {
+   "id": "EMEN3010-060",
+   "topic": "References & dynamic memory",
+   "difficulty": 1,
+   "type": "mcq",
+   "text": "What happens by default when new cannot allocate the requested memory?",
+   "options": [
+    "It returns a pointer to address 0 silently",
+    "The program pauses until memory is free",
+    "A bad_alloc exception is thrown",
+    "It allocates on the stack instead"
+   ],
+   "answer": 2,
+   "explanation": "Standard new throws bad_alloc; new(nothrow) returns a null pointer instead.",
+   "source": "Lesson04"
+  },
+  {
+   "id": "EMEN3010-061",
+   "topic": "References & dynamic memory",
+   "difficulty": 1,
+   "type": "mcq",
+   "text": "Memory was allocated with p = new int[10]; how should it be released?",
+   "options": [
+    "delete p;",
+    "free(p[10]);",
+    "delete [] p;",
+    "delete p[10];"
+   ],
+   "answer": 2,
+   "explanation": "Arrays allocated with new [] must be freed with delete [].",
+   "source": "Lesson04"
+  },
+  {
+   "id": "EMEN3010-062",
+   "topic": "References & dynamic memory",
+   "difficulty": 2,
+   "type": "numeric",
+   "text": "Two pointers to the same dynamically allocated int: what value is printed?",
+   "code": "int *p = new int(87);\n*p += 13;\nint *q = p;\n*q /= 4;\ncout << *p;\ndelete p;",
+   "answer": 25,
+   "tolerance": 0,
+   "unit": "",
+   "explanation": "new int(87) initializes the value; +13 makes 100; q points to the same int, so dividing by 4 gives 25.",
+   "source": "Lesson04"
+  },
+  {
+   "id": "EMEN3010-063",
+   "topic": "References & dynamic memory",
+   "difficulty": 1,
+   "type": "mcq",
+   "text": "Which of these is NOT allowed in C++?",
+   "options": [
+    "A reference as a function parameter",
+    "An array of references",
+    "A function returning a reference",
+    "A reference to an array element"
+   ],
+   "answer": 1,
+   "explanation": "You cannot create arrays of references, and null references are prohibited.",
+   "source": "Lesson04"
+  },
+  {
+   "id": "EMEN3010-064",
+   "topic": "References & dynamic memory",
+   "difficulty": 3,
+   "type": "mcq",
+   "text": "todo() takes a by reference and b by value. What does this program print?",
+   "code": "int todo(int& a, int b) {\n  int r = ++a * b--;\n  cout << b << \" \";\n  a = r + b--;\n  return r;\n}\nint main() {\n  int x = 2, y = 3, z;\n  z = todo(x, y);\n  cout << x << \" \" << y << \" \" << z;\n}",
+   "options": [
+    "2 11 3 9",
+    "3 11 3 9",
+    "2 9 3 9",
+    "2 11 2 9"
+   ],
+   "answer": 0,
+   "explanation": "a becomes 3 and r = 3*3 = 9 with b now 2 (printed); a = 9 + 2 = 11 so x = 11; y is a copy and stays 3; z = 9.",
+   "source": "Midterm 2025 Q2 (variant)"
+  },
+  {
+   "id": "EMEN3010-065",
+   "topic": "References & dynamic memory",
+   "difficulty": 3,
+   "type": "mcq",
+   "text": "todo() takes a by value and b by reference, inside a loop. What does this program print?",
+   "code": "int todo(int a, int& b) {\n  int r = ++a * b--;\n  return r;\n}\nint main() {\n  int x = 3, y = 5, z = 0;\n  for (int i = 0; i < 3; i++) {\n    z = todo(x, y);\n    x = z % 7;\n    cout << x << y << \" \";\n  }\n}",
+   "options": [
+    "64 03 31",
+    "64 03 32",
+    "54 03 32",
+    "64 13 32"
+   ],
+   "answer": 1,
+   "explanation": "y is a reference, so it falls 5, 4, 3, 2 across calls; x is a copy. z: 4*5=20 (x=6), 7*4=28 (x=0), 1*3=3 (x=3).",
+   "source": "Midterm 2024 Q3 (variant)"
+  },
+  {
+   "id": "EMEN3010-066",
+   "topic": "References & dynamic memory",
+   "difficulty": 2,
+   "type": "mcq",
+   "text": "Swapping by value and by reference: what does this program print?",
+   "code": "void s1(int a, int b) { int t = a; a = b; b = t; }\nvoid s2(int &a, int &b) { int t = a; a = b; b = t; }\nint main() {\n  int x = 1, y = 2;\n  s1(x, y); cout << x << y;\n  s2(x, y); cout << x << y;\n}",
+   "options": [
+    "2121",
+    "1221",
+    "1212",
+    "2112"
+   ],
+   "answer": 1,
+   "explanation": "s1 swaps copies (no effect), so 12 is printed; s2 swaps through references, so 21 is printed.",
+   "source": "Lesson04"
+  },
+  {
+   "id": "EMEN3010-067",
+   "topic": "References & dynamic memory",
+   "difficulty": 3,
+   "type": "mcq",
+   "text": "A reference and a pointer to the same array: what does this code print?",
+   "code": "int v[3] = {1, 2, 3};\nint &r = v[1];\nint *p = &r;\np++;\n*p = r * 10;\nr = v[2] + 1;\ncout << v[0] << \" \" << v[1] << \" \" << v[2];",
+   "options": [
+    "1 2 20",
+    "1 21 20",
+    "1 21 3",
+    "1 20 21"
+   ],
+   "answer": 1,
+   "explanation": "p = &r points to v[1]; p++ moves to v[2], which becomes 2*10 = 20; then r (v[1]) = 20 + 1 = 21.",
+   "source": "Lesson04"
+  },
+  {
+   "id": "EMEN3010-068",
+   "topic": "Overloading, templates & STL",
+   "difficulty": 1,
+   "type": "mcq",
+   "text": "Overloaded functions with the same name must differ in:",
+   "options": [
+    "Only their return type",
+    "Only the names of their parameters",
+    "The types or the number of their parameters",
+    "Whether they are inline"
+   ],
+   "answer": 2,
+   "explanation": "Each overload needs a different parameter list; a different return type alone is not enough.",
+   "source": "Lesson04"
+  },
+  {
+   "id": "EMEN3010-069",
+   "topic": "Overloading, templates & STL",
+   "difficulty": 2,
+   "type": "mcq",
+   "text": "Two functions named area: why does this code fail to compile?",
+   "code": "int area(int s) { return s * s; }\ndouble area(int s) { return s * s * 1.0; }\nint main() {\n  cout << area(3);\n}",
+   "options": [
+    "double cannot be returned from a function",
+    "Function names cannot be reused in C++",
+    "area() needs a default argument",
+    "The two functions differ only in return type"
+   ],
+   "answer": 3,
+   "explanation": "Overloads must differ in parameter types or count; return type is not part of the distinction.",
+   "source": "Lesson04"
+  },
+  {
+   "id": "EMEN3010-070",
+   "topic": "Overloading, templates & STL",
+   "difficulty": 3,
+   "type": "mcq",
+   "text": "Overloads myfunc(int) and myfunc(double) called with int, double and char: what is printed?",
+   "code": "int myfunc(int i) { return i + 2; }\ndouble myfunc(double i) { return i; }\nint main() {\n  cout << myfunc(10) << \" \" << myfunc(5.5)\n       << \" \" << myfunc('A');\n}",
+   "options": [
+    "12 5.5 67",
+    "12 7.5 67",
+    "12 5.5 A",
+    "10 5.5 65"
+   ],
+   "answer": 0,
+   "explanation": "myfunc(10) picks the int version (+2); 5.5 matches double exactly; 'A' is promoted to int 65, giving 67.",
+   "source": "Lesson04"
+  },
+  {
+   "id": "EMEN3010-071",
+   "topic": "Overloading, templates & STL",
+   "difficulty": 2,
+   "type": "mcq",
+   "text": "Which declaration is illegal?",
+   "options": [
+    "void f(int a, int b = 2);",
+    "void f(int a = 1, int b = 2);",
+    "void f(int a = 1, int b);",
+    "void f(int a, int b);"
+   ],
+   "answer": 2,
+   "explanation": "Default arguments must be the rightmost parameters; a defaulted parameter cannot be followed by one without a default.",
+   "source": "Lesson04"
+  },
+  {
+   "id": "EMEN3010-072",
+   "topic": "Overloading, templates & STL",
+   "difficulty": 2,
+   "type": "numeric",
+   "text": "A function with two default arguments: what value is printed?",
+   "code": "int vol(int l, int w = 2, int h = 3) {\n  return l * w * h;\n}\nint main() {\n  cout << vol(4) + vol(4, 5) + vol(1, 2, 1);\n}",
+   "answer": 86,
+   "tolerance": 0,
+   "unit": "",
+   "explanation": "vol(4) = 4*2*3 = 24, vol(4, 5) = 4*5*3 = 60, vol(1, 2, 1) = 2; total 86.",
+   "source": "Lesson04"
+  },
+  {
+   "id": "EMEN3010-073",
+   "topic": "Overloading, templates & STL",
+   "difficulty": 2,
+   "type": "mcq",
+   "text": "A constructor with default arguments: what does this program print?",
+   "code": "class E {\n  string name; double wage;\npublic:\n  E(string n = \"New\", double w = 100.0)\n    : name(n), wage(w) {}\n  void show() { cout << name << \":\" << wage << \" \"; }\n};\nint main() {\n  E a, b(\"Tom\"), c(\"Ann\", 50);\n  a.show(); b.show(); c.show();\n}",
+   "options": [
+    "New:100 Tom:0 Ann:50",
+    "New:100 Tom:100 Ann:50",
+    ":100 Tom:100 Ann:50",
+    "New:0 Tom:100 Ann:50"
+   ],
+   "answer": 1,
+   "explanation": "Missing trailing arguments take their default values: name \"New\" and wage 100.",
+   "source": "Why there are 2 destructors being called? (default args)"
+  },
+  {
+   "id": "EMEN3010-074",
+   "topic": "Overloading, templates & STL",
+   "difficulty": 2,
+   "type": "numeric",
+   "text": "Chaining an overloaded + operator: what value is printed?",
+   "code": "class car {\n  int seat;\npublic:\n  car(int s) { seat = s; }\n  int get_seat() { return seat; }\n  car operator+(car arg) {\n    car temp(seat + arg.seat);\n    return temp;\n  }\n};\nint main() {\n  car taxi(5), bus(14), total(0);\n  total = taxi + bus + taxi;\n  cout << total.get_seat();\n}",
+   "answer": 24,
+   "tolerance": 0,
+   "unit": "",
+   "explanation": "operator+ returns a new car whose seats are the sum; taxi + bus + taxi = 5 + 14 + 5.",
+   "source": "Lesson07"
+  },
+  {
+   "id": "EMEN3010-075",
+   "topic": "Overloading, templates & STL",
+   "difficulty": 2,
+   "type": "numeric",
+   "text": "A conversion function operator int(): what value is printed?",
+   "code": "class car {\n  int seat;\npublic:\n  void set_seat(int i) { seat = i; }\n  operator int() { return seat; }\n};\nint main() {\n  car taxi;\n  taxi.set_seat(5);\n  int j = taxi * 2 + 1;\n  cout << j;\n}",
+   "answer": 11,
+   "tolerance": 0,
+   "unit": "",
+   "explanation": "operator int() converts the car to its seat count (5) wherever an int is needed: 5 * 2 + 1.",
+   "source": "Lesson07"
+  },
+  {
+   "id": "EMEN3010-076",
+   "topic": "Overloading, templates & STL",
+   "difficulty": 3,
+   "type": "mcq",
+   "text": "Which statement in main() fails to compile?",
+   "code": "class car {\n  int seat;\npublic:\n  void set_seat(int i) { seat = i; }\n  int get_seat() { return seat; }\n  void operator=(car& n) { seat = n.seat; }\n};\nint main() {\n  car a, b, c;\n  a.set_seat(3);\n  a = c;\n  int s = a.get_seat();\n  a = b = c;\n}",
+   "options": [
+    "a = c;",
+    "a.set_seat(3);",
+    "int s = a.get_seat();",
+    "a = b = c;"
+   ],
+   "answer": 3,
+   "explanation": "operator= here returns void, so b = c yields void and cannot be assigned to a. Return car& to allow chaining.",
+   "source": "Lesson07"
+  },
+  {
+   "id": "EMEN3010-077",
+   "topic": "Overloading, templates & STL",
+   "difficulty": 3,
+   "type": "mcq",
+   "text": "A function template plus a non-template overload: what is printed (lines shown separated by ' / ')?",
+   "code": "template <class T1> void Print(T1 x) {\n  cout << \"Value is \" << x << endl;\n}\nvoid Print(double w) {\n  cout << \"double: \" << w << endl;\n}\nint main() {\n  Print(10);\n  Print(\"Hi\");\n  Print(98.6);\n}",
+   "options": [
+    "Value is 10 / Value is Hi / Value is 98.6",
+    "double: 10 / Value is Hi / double: 98.6",
+    "Value is 10 / Value is Hi / double: 98.6",
+    "Value is 10 / double: Hi / double: 98.6"
+   ],
+   "answer": 2,
+   "explanation": "An explicit non-template Print(double) overrides the template for double arguments; other types use the template.",
+   "source": "Lesson07"
+  },
+  {
+   "id": "EMEN3010-078",
+   "topic": "Overloading, templates & STL",
+   "difficulty": 2,
+   "type": "mcq",
+   "text": "Overloaded + and * on a vector class: what does this program print?",
+   "code": "class V {\npublic:\n  int x, y;\n  V(int a = 0, int b = 0) : x(a), y(b) {}\n  V operator+(V o) { return V(x + o.x, y + o.y); }\n  V operator*(int k) { return V(x * k, y * k); }\n};\nint main() {\n  V a(1, 2), b(3, -1);\n  V c = a + b * 2;\n  cout << c.x << \",\" << c.y;\n}",
+   "options": [
+    "4,1",
+    "8,2",
+    "7,0",
+    "7,-2"
+   ],
+   "answer": 2,
+   "explanation": "b * 2 is evaluated first (operator precedence): (6,-2); then a + (6,-2) = (7,0).",
+   "source": "Lesson07"
+  },
+  {
+   "id": "EMEN3010-079",
+   "topic": "Overloading, templates & STL",
+   "difficulty": 2,
+   "type": "mcq",
+   "text": "Inserting into an STL set: what does this program print?",
+   "code": "set<int> s;\ns.insert(50); s.insert(10);\ns.insert(80); s.insert(30);\ns.insert(30);\nfor (auto it = s.begin(); it != s.end(); it++)\n  cout << *it << ' ';",
+   "options": [
+    "50 10 80 30",
+    "80 50 30 10",
+    "10 30 50 80",
+    "10 30 50 80 30"
+   ],
+   "answer": 2,
+   "explanation": "A set keeps unique elements in sorted order; the duplicate 30 is ignored.",
+   "source": "Lesson07"
+  },
+  {
+   "id": "EMEN3010-080",
+   "topic": "Overloading, templates & STL",
+   "difficulty": 2,
+   "type": "mcq",
+   "text": "Inserting a duplicate key into an STL map: what does this program print?",
+   "code": "map<int, string> st;\nst.insert(pair<int, string>(200, \"Alice\"));\nst.insert(pair<int, string>(201, \"John\"));\nst.insert(pair<int, string>(205, \"Cindy\"));\nst.insert(pair<int, string>(203, \"Raymond\"));\nst.insert(pair<int, string>(201, \"Dave\"));\ncout << st.size() << \" \" << st[201];",
+   "options": [
+    "5 Dave",
+    "4 Dave",
+    "5 John",
+    "4 John"
+   ],
+   "answer": 3,
+   "explanation": "map keys are unique: inserting a second pair with key 201 is ignored, so the size stays 4 and 201 maps to John.",
+   "source": "Lesson07"
+  },
+  {
+   "id": "EMEN3010-081",
+   "topic": "Overloading, templates & STL",
+   "difficulty": 3,
+   "type": "mcq",
+   "text": "STL list push_front, push_back and insert: what does this program print?",
+   "code": "list<int> L = {12, 5, 10, 9};\nL.push_front(11);\nL.push_back(18);\nauto it = L.begin();\nwhile (*it != 10) it++;\nL.insert(it, 21);\nfor (int x : L) cout << x << ' ';",
+   "options": [
+    "11 12 5 10 21 9 18",
+    "12 5 21 10 9 11 18",
+    "11 12 21 5 10 9 18",
+    "11 12 5 21 10 9 18"
+   ],
+   "answer": 3,
+   "explanation": "push_front/push_back add at the ends; list::insert(it, 21) inserts before the element found (10).",
+   "source": "Lesson07"
+  },
+  {
+   "id": "EMEN3010-082",
+   "topic": "Overloading, templates & STL",
+   "difficulty": 1,
+   "type": "mcq",
+   "text": "Which statement about map and multimap is correct?",
+   "options": [
+    "map allows duplicate keys; multimap does not",
+    "multimap allows several elements with the same key; map does not",
+    "Neither keeps elements ordered by key",
+    "multimap supports operator[] but map does not"
+   ],
+   "answer": 1,
+   "explanation": "map keys are unique and support operator[]; multimap allows duplicate keys and has no operator[].",
+   "source": "Lesson07"
+  },
+  {
+   "id": "EMEN3010-083",
+   "topic": "Inheritance & polymorphism",
+   "difficulty": 1,
+   "type": "mcq",
+   "text": "With class house : public building, the public members of building become:",
+   "options": [
+    "private members of house",
+    "inaccessible in house",
+    "protected members of house",
+    "public members of house"
+   ],
+   "answer": 3,
+   "explanation": "public inheritance keeps the base class's public members public in the derived class.",
+   "source": "Lesson05"
+  },
+  {
+   "id": "EMEN3010-084",
+   "topic": "Inheritance & polymorphism",
+   "difficulty": 1,
+   "type": "mcq",
+   "text": "Can member functions of a derived class access the private members of its base class?",
+   "options": [
+    "Yes, always",
+    "Yes, but only with public inheritance",
+    "Only if the derived class has a constructor",
+    "No, only public and protected base members are accessible"
+   ],
+   "answer": 3,
+   "explanation": "Private members stay private to the base class; use protected for members derived classes need.",
+   "source": "Lesson05"
+  },
+  {
+   "id": "EMEN3010-085",
+   "topic": "Inheritance & polymorphism",
+   "difficulty": 1,
+   "type": "mcq",
+   "text": "What is the purpose of the protected access specifier?",
+   "options": [
+    "Members are accessible to all code",
+    "Members cannot be changed after construction",
+    "Members are accessible to derived classes but not to outside code",
+    "Members are shared by all objects"
+   ],
+   "answer": 2,
+   "explanation": "protected behaves like private for outside code but remains accessible in derived classes.",
+   "source": "Lesson03 / Lesson05"
+  },
+  {
+   "id": "EMEN3010-086",
+   "topic": "Inheritance & polymorphism",
+   "difficulty": 2,
+   "type": "mcq",
+   "text": "A derived class using base-class members: why does this code fail to compile?",
+   "code": "class building {\n  double area;\nprotected: int floors;\npublic:\n  void set_area(double d) { area = d; }\n};\nclass house : public building {\n  int bedrooms;\npublic:\n  void show() { cout << floors << area; }\n};\nint main() { house h; }",
+   "options": [
+    "house::show() uses area, which is private in building",
+    "floors cannot be protected",
+    "house must redefine set_area()",
+    "A derived class cannot add new members"
+   ],
+   "answer": 0,
+   "explanation": "Derived classes can use protected (floors) but not private (area) base members.",
+   "source": "Lesson05"
+  },
+  {
+   "id": "EMEN3010-087",
+   "topic": "Inheritance & polymorphism",
+   "difficulty": 2,
+   "type": "mcq",
+   "text": "A derived class redefining base member functions: what does this program print?",
+   "code": "class building {\n  double area;\nprotected: int floors;\npublic:\n  void set_floors(int n) { floors = n; }\n  void set_area(double d) { area = d; }\n  double get_area() { return area; }\n};\nclass tower : public building {\npublic:\n  double get_area() { return building::get_area() * 2; }\n  int get_floors() { return floors * 2; }\n};\nint main() {\n  tower mary;\n  mary.set_floors(20); mary.set_area(123.46);\n  cout << mary.get_floors() << \" \" << mary.get_area();\n}",
+   "options": [
+    "20 123.46",
+    "40 123.46",
+    "40 246.92",
+    "20 246.92"
+   ],
+   "answer": 2,
+   "explanation": "tower redefines both functions: floors * 2 = 40 and building::get_area() * 2 = 246.92.",
+   "source": "Code for building, house, and complex"
+  },
+  {
+   "id": "EMEN3010-088",
+   "topic": "Inheritance & polymorphism",
+   "difficulty": 3,
+   "type": "mcq",
+   "text": "Virtual vs non-virtual functions called through a base pointer: what is printed?",
+   "code": "class B {\npublic:\n  virtual void f() { cout << \"Bf \"; }\n  void g() { cout << \"Bg \"; }\n};\nclass D : public B {\npublic:\n  void f() { cout << \"Df \"; }\n  void g() { cout << \"Dg \"; }\n};\nint main() {\n  D d;\n  B *p = &d;\n  p->f(); p->g(); d.g();\n}",
+   "options": [
+    "Bf Bg Dg",
+    "Df Bg Dg",
+    "Df Dg Dg",
+    "Bf Dg Dg"
+   ],
+   "answer": 1,
+   "explanation": "Through a base pointer, only the virtual f() dispatches to D; non-virtual g() uses the pointer's static type B.",
+   "source": "Lesson05"
+  },
+  {
+   "id": "EMEN3010-089",
+   "topic": "Inheritance & polymorphism",
+   "difficulty": 2,
+   "type": "mcq",
+   "text": "Virtual eat() called through Animal* and Fish* pointers: what does this program print?",
+   "code": "class Animal { public: virtual void eat() { cout << \"A\"; } };\nclass Wolf : public Animal { public: void eat() { cout << \"W\"; } };\nclass Fish : public Animal { public: void eat() { cout << \"F\"; } };\nclass GoldFish : public Fish { public: void eat() { cout << \"G\"; } };\nint main() {\n  Animal a; Wolf w; Fish f; GoldFish g;\n  Animal *z[4] = {&g, &a, &f, &w};\n  for (int i = 0; i < 4; i++) z[i]->eat();\n  Fish *pf = &g;\n  pf->eat();\n}",
+   "options": [
+    "AAAAA",
+    "GAFWF",
+    "GAFWG",
+    "AAFWG"
+   ],
+   "answer": 2,
+   "explanation": "eat() is virtual, so each call uses the actual object's class, even through Animal* or Fish* pointers.",
+   "source": "Lesson05 (Animal/Wolf/Fish)"
+  },
+  {
+   "id": "EMEN3010-090",
+   "topic": "Inheritance & polymorphism",
+   "difficulty": 3,
+   "type": "mcq",
+   "text": "Passing a derived object by value vs by reference: what does this program print?",
+   "code": "class Animal { public: virtual void eat() { cout << \"A\"; } };\nclass Wolf : public Animal { public: void eat() { cout << \"W\"; } };\nvoid feed(Animal x) { x.eat(); }\nvoid feedRef(Animal &x) { x.eat(); }\nint main() {\n  Wolf w;\n  feed(w);\n  feedRef(w);\n}",
+   "options": [
+    "WW",
+    "AA",
+    "AW",
+    "WA"
+   ],
+   "answer": 2,
+   "explanation": "feed() takes an Animal by value, so the Wolf is sliced into a plain Animal; feedRef() keeps the real object, so virtual dispatch works.",
+   "source": "Lesson05"
+  },
+  {
+   "id": "EMEN3010-091",
+   "topic": "Inheritance & polymorphism",
+   "difficulty": 2,
+   "type": "mcq",
+   "text": "Constructor and destructor order in a three-level hierarchy: what is printed?",
+   "code": "class Base { public: Base() { cout << \"B\"; } ~Base() { cout << \"~B\"; } };\nclass Mid : public Base { public: Mid() { cout << \"M\"; } ~Mid() { cout << \"~M\"; } };\nclass Top : public Mid { public: Top() { cout << \"T\"; } ~Top() { cout << \"~T\"; } };\nint main() {\n  Top t;\n  cout << \"|\";\n}",
+   "options": [
+    "TMB|~B~M~T",
+    "BMT|~T~M~B",
+    "BMT|~B~M~T",
+    "TMB|~T~M~B"
+   ],
+   "answer": 1,
+   "explanation": "Base constructors run first (top of the hierarchy down); destructors run in the reverse order.",
+   "source": "Lesson05"
+  },
+  {
+   "id": "EMEN3010-092",
+   "topic": "Inheritance & polymorphism",
+   "difficulty": 3,
+   "type": "mcq",
+   "text": "Deleting a derived object through a base pointer with a virtual destructor: what is printed?",
+   "code": "class Base {\npublic:\n  virtual ~Base() { cout << \"~B \"; }\n};\nclass Der : public Base {\npublic:\n  ~Der() { cout << \"~D \"; }\n};\nint main() {\n  Base *p = new Der;\n  delete p;\n  Der d;\n}",
+   "options": [
+    "~B ~D ~B",
+    "~B ~D ~B ~D",
+    "~D ~B ~D ~B",
+    "~D ~B ~B"
+   ],
+   "answer": 2,
+   "explanation": "Because the destructor is virtual, delete p runs ~Der then ~Base; the local d is destroyed the same way at the end of main.",
+   "source": "Lesson05"
+  },
+  {
+   "id": "EMEN3010-093",
+   "topic": "Inheritance & polymorphism",
+   "difficulty": 1,
+   "type": "mcq",
+   "text": "class derived : public base1, public base2 { ... }; is an example of:",
+   "options": [
+    "Multiple inheritance",
+    "Multilevel inheritance",
+    "Function overloading",
+    "A template class"
+   ],
+   "answer": 0,
+   "explanation": "A class that inherits two or more base classes uses multiple inheritance.",
+   "source": "Lesson05"
+  },
+  {
+   "id": "EMEN3010-094",
+   "topic": "Inheritance & polymorphism",
+   "difficulty": 3,
+   "type": "mcq",
+   "text": "Rice cooker classes with an overridden virtual cookTime(): what does this program print?",
+   "code": "class Cooker {\nprotected: double r, w;\npublic:\n  Cooker(double a = 0, double b = 0) : r(a), w(b) {}\n  virtual int cookTime() { return (r + w) * 2; }\n};\nclass IH : public Cooker {\n  double p;\npublic:\n  IH(double a, double b, double pw) : Cooker(a, b), p(pw) {}\n  int cookTime() { return (r + w) * (2 - p); }\n};\nint main() {\n  IH j(1, 1, 1.3);\n  Cooker *c = &j;\n  Cooker k(2, 1.5);\n  cout << c->cookTime() << \" \" << k.cookTime();\n}",
+   "options": [
+    "1 7",
+    "1.4 7",
+    "2 7",
+    "1 3"
+   ],
+   "answer": 0,
+   "explanation": "j.cookTime() via the base pointer runs the override: 2 * (2 - 1.3) = 1.4, truncated to int 1. k uses the base: 3.5 * 2 = 7.",
+   "source": "Midterm 2025 Q3-5 (variant)"
+  },
+  {
+   "id": "EMEN3010-095",
+   "topic": "Inheritance & polymorphism",
+   "difficulty": 3,
+   "type": "numeric",
+   "text": "What value is printed? (r = 3, h = 4, so the slant height is 5)",
+   "code": "class Circle {\nprotected: double r;\npublic:\n  Circle(double x) : r(x) {}\n  virtual double area() { return 3.14 * r * r; }\n};\nclass Cone : public Circle {\n  double h;\npublic:\n  Cone(double x, double y) : Circle(x), h(y) {}\n  double area() { return 3.14*r*r + 3.14*r*sqrt(r*r + h*h); }\n};\nint main() {\n  Circle *p = new Cone(3, 4);\n  cout << p->area();\n}",
+   "answer": 75.36,
+   "tolerance": 0.001,
+   "unit": "",
+   "explanation": "p points to a Cone and area() is virtual: 3.14*9 + 3.14*3*5 = 28.26 + 47.1 = 75.36.",
+   "source": "Past paper 2014 Q4-5 (variant)"
+  },
+  {
+   "id": "EMEN3010-096",
+   "topic": "Inheritance & polymorphism",
+   "difficulty": 1,
+   "type": "mcq",
+   "text": "Virtual functions implement which philosophy?",
+   "options": [
+    "One interface, multiple methods",
+    "One method, multiple interfaces",
+    "Write once, compile everywhere",
+    "Data hiding through friends"
+   ],
+   "answer": 0,
+   "explanation": "Polymorphism lets one base-class interface invoke different derived implementations.",
+   "source": "Lesson05"
+  },
+  {
+   "id": "EMEN3010-097",
+   "topic": "Inheritance & polymorphism",
+   "difficulty": 2,
+   "type": "mcq",
+   "text": "Drink derives from Product, which only has the constructor Product(float p). Which Drink constructor correctly initializes the base part?",
+   "options": [
+    "Drink(float p) : Product(p) { }",
+    "Drink(float p) { Product(p); }",
+    "Drink(float p) : price(p) { }",
+    "Drink(float p) { this->Product::Product(p); }"
+   ],
+   "answer": 0,
+   "explanation": "Base-class constructors are called from the derived constructor's initializer list.",
+   "source": "Midterm 2024 Q5 (variant)"
+  },
+  {
+   "id": "EMEN3010-098",
+   "topic": "Inheritance & polymorphism",
+   "difficulty": 2,
+   "type": "mcq",
+   "text": "A class declares virtual double area() = 0; What follows?",
+   "options": [
+    "area() returns 0 by default",
+    "area() cannot be overridden",
+    "The class can only have one object",
+    "The class is abstract: you cannot create objects of it, only of derived classes that override area()"
+   ],
+   "answer": 3,
+   "explanation": "= 0 makes a pure virtual function; a class with one is abstract and is used through pointers or references.",
+   "source": "Lesson05"
+  },
+  {
+   "id": "EMEN3010-099",
+   "topic": "Inheritance & polymorphism",
+   "difficulty": 3,
+   "type": "mcq",
+   "text": "A non-virtual base method that calls a virtual method: what does this program print?",
+   "code": "class A {\npublic:\n  void run() { cout << name(); }\n  virtual char name() { return 'A'; }\n};\nclass B : public A {\npublic:\n  char name() { return 'B'; }\n};\nint main() {\n  B b; A a;\n  A &r = b;\n  r.run();\n  a.run();\n  cout << b.A::name();\n}",
+   "options": [
+    "BAA",
+    "AAA",
+    "BBA",
+    "BAB"
+   ],
+   "answer": 0,
+   "explanation": "run() calls the virtual name(), so for b it returns 'B'; a.run() gives 'A'; b.A::name() explicitly calls the base version.",
+   "source": "Lesson05"
+  },
+  {
+   "id": "EMEN3010-100",
+   "topic": "Exception handling",
+   "difficulty": 1,
+   "type": "mcq",
+   "text": "C++ exception handling is built on which three keywords?",
+   "options": [
+    "try, except, raise",
+    "begin, rescue, end",
+    "assert, catch, finally",
+    "try, catch, throw"
+   ],
+   "answer": 3,
+   "explanation": "Code is monitored in a try block, errors are thrown with throw and handled by catch.",
+   "source": "Lesson05"
+  },
+  {
+   "id": "EMEN3010-101",
+   "topic": "Exception handling",
+   "difficulty": 2,
+   "type": "mcq",
+   "text": "Code after a throw statement: what is printed (lines shown separated by ' / ')?",
+   "code": "cout << \"Start\\n\";\ntry {\n  cout << \"Inside try\\n\";\n  throw 100;\n  cout << \"Not here\\n\";\n}\ncatch (int i) {\n  cout << \"Caught \" << i << \"\\n\";\n}\ncout << \"End\";",
+   "options": [
+    "Start / Inside try / Not here / Caught 100 / End",
+    "Start / Inside try / Caught 100 / End",
+    "Start / Inside try / End",
+    "Start / Caught 100 / End"
+   ],
+   "answer": 1,
+   "explanation": "throw transfers control straight to the matching catch, so the statement after throw never runs.",
+   "source": "Lesson05"
+  },
+  {
+   "id": "EMEN3010-102",
+   "topic": "Exception handling",
+   "difficulty": 2,
+   "type": "mcq",
+   "text": "Throwing an int or a string literal: what is printed (lines shown separated by ' / ')?",
+   "code": "void X(int t) {\n  try {\n    if (t) throw t;\n    else throw \"zero\";\n  }\n  catch (int i) { cout << \"int \" << i << \"\\n\"; }\n  catch (const char *s) { cout << \"str \" << s << \"\\n\"; }\n}\nint main() {\n  X(1); X(0); X(3);\n}",
+   "options": [
+    "int 1 / int 0 / int 3",
+    "int 1 / int 3",
+    "int 1 / str zero / int 3",
+    "int 1 / str zero"
+   ],
+   "answer": 2,
+   "explanation": "Non-zero values throw an int; 0 throws a string literal caught by catch (const char*). Each call handles its own exception.",
+   "source": "Lesson05"
+  },
+  {
+   "id": "EMEN3010-103",
+   "topic": "Exception handling",
+   "difficulty": 2,
+   "type": "mcq",
+   "text": "catch(int) followed by catch(...): what is printed (lines shown separated by ' / ')?",
+   "code": "void X(int t) {\n  try {\n    if (t == 0) throw t;\n    if (t == 1) throw 'a';\n    if (t == 2) throw 123.23;\n  }\n  catch (int i) { cout << \"integer\\n\"; }\n  catch (...) { cout << \"other\\n\"; }\n}\nint main() { X(0); X(1); X(2); }",
+   "options": [
+    "integer / char / double",
+    "integer / other",
+    "other / other / other",
+    "integer / other / other"
+   ],
+   "answer": 3,
+   "explanation": "0 throws an int (matched by catch(int)); 'a' and 123.23 have other types and fall to catch(...).",
+   "source": "Lesson05"
+  },
+  {
+   "id": "EMEN3010-104",
+   "topic": "Exception handling",
+   "difficulty": 3,
+   "type": "mcq",
+   "text": "Stack unwinding with objects that print in their destructors: what is printed?",
+   "code": "class R {\n  char c;\npublic:\n  R(char k) : c(k) { cout << c; }\n  ~R() { cout << \"~\" << c; }\n};\nvoid f() { R x('x'); throw 5; cout << \"never\"; }\nint main() {\n  try { R a('a'); f(); }\n  catch (int e) { cout << \" caught\" << e; }\n  cout << \" end\";\n}",
+   "options": [
+    "ax caught5~x~a end",
+    "ax~x~a caught5 end",
+    "ax~a~x caught5 end",
+    "axnever~x~a caught5 end"
+   ],
+   "answer": 1,
+   "explanation": "When 5 is thrown, the stack unwinds: x (in f) and then a (in the try block) are destroyed before the handler runs.",
+   "source": "Lesson05"
+  },
+  {
+   "id": "EMEN3010-105",
+   "topic": "Exception handling",
+   "difficulty": 2,
+   "type": "mcq",
+   "text": "The user enters a = 6 and b = 0. What is printed after the prompt?",
+   "code": "double a, b, result;\ncin >> a >> b;\ntry {\n  if (b == 0) throw \"b cannot be zero.\";\n  result = a / b;\n  cout << \"Result is: \" << result;\n}\ncatch (const char *str) {\n  cout << str << endl;\n}",
+   "options": [
+    "Result is: inf",
+    "Result is: 0",
+    "b cannot be zero.",
+    "The program crashes with a divide error"
+   ],
+   "answer": 2,
+   "explanation": "b == 0 throws the string before the division runs; catch (const char *str) prints it.",
+   "source": "Exception handling - divided by zero"
+  },
+  {
+   "id": "EMEN3010-106",
+   "topic": "Exception handling",
+   "difficulty": 2,
+   "type": "numeric",
+   "text": "Exceptions thrown and caught inside a loop: what value is printed?",
+   "code": "int c = 0;\nfor (int i = 0; i < 5; i++) {\n  try {\n    if (i % 2) throw i;\n    c += 10;\n  }\n  catch (int e) { c += e; }\n}\ncout << c;",
+   "answer": 34,
+   "tolerance": 0,
+   "unit": "",
+   "explanation": "Even i add 10 (i = 0, 2, 4 give 30); odd i throw themselves and the catch adds 1 and 3. Total 34.",
+   "source": "Lesson05"
+  },
+  {
+   "id": "EMEN3010-107",
+   "topic": "Exception handling",
+   "difficulty": 1,
+   "type": "mcq",
+   "text": "Where must catch (...) be placed among several catch blocks?",
+   "options": [
+    "First, so it runs before the others",
+    "Anywhere; order does not matter",
+    "In a separate try block",
+    "Last, because it catches every type"
+   ],
+   "answer": 3,
+   "explanation": "catch(...) matches anything, so handlers after it would never be reached.",
+   "source": "Lesson05"
+  },
+  {
+   "id": "EMEN3010-108",
+   "topic": "Exception handling",
+   "difficulty": 2,
+   "type": "mcq",
+   "text": "A function throws 2.5 but the only handler is catch (int i). What happens?",
+   "options": [
+    "2.5 is converted to 2 and caught",
+    "The exception is ignored and execution continues",
+    "No handler matches, so terminate() is called and the program ends abnormally",
+    "catch (int i) receives 0"
+   ],
+   "answer": 2,
+   "explanation": "Catch clauses do not apply arithmetic conversions; an uncaught exception terminates the program.",
+   "source": "Lesson05"
+  },
+  {
+   "id": "EMEN3010-109",
+   "topic": "C++ I/O, files & namespaces",
+   "difficulty": 1,
+   "type": "mcq",
+   "text": "Which header is needed for the manipulators setw() and setprecision()?",
+   "options": [
+    "<iostream>",
+    "<string>",
+    "<fstream>",
+    "<iomanip>"
+   ],
+   "answer": 3,
+   "explanation": "Parameterized manipulators like setw, setprecision and setfill live in <iomanip>.",
+   "source": "Lesson06"
+  },
+  {
+   "id": "EMEN3010-110",
+   "topic": "C++ I/O, files & namespaces",
+   "difficulty": 2,
+   "type": "mcq",
+   "text": "setw() followed by two outputs: what exactly is printed?",
+   "code": "cout << setw(6) << 42 << 7 << \"|\";",
+   "options": [
+    "    42    7|",
+    "427   |",
+    "42    7|",
+    "    427|"
+   ],
+   "answer": 3,
+   "explanation": "setw affects only the next output item: 42 is padded to 6 columns, then 7 is printed with no padding.",
+   "source": "Lesson06"
+  },
+  {
+   "id": "EMEN3010-111",
+   "topic": "C++ I/O, files & namespaces",
+   "difficulty": 2,
+   "type": "mcq",
+   "text": "setw() combined with setfill(): what exactly is printed?",
+   "code": "cout << setw(6) << setfill('*') << 123 << \"|\"\n     << setw(4) << 5;",
+   "options": [
+    "***123|   5",
+    "***123|***5",
+    "123***|5***",
+    "***123|5"
+   ],
+   "answer": 1,
+   "explanation": "setfill('*') stays in effect; each setw pads the next item on the left with '*'.",
+   "source": "Lesson06"
+  },
+  {
+   "id": "EMEN3010-112",
+   "topic": "C++ I/O, files & namespaces",
+   "difficulty": 3,
+   "type": "mcq",
+   "text": "setprecision(5) with default, fixed and scientific notation: what is printed?",
+   "code": "double a = 1234.56789;\ncout << setprecision(5) << a << \" \"\n     << fixed << a << \" \"\n     << scientific << a;",
+   "options": [
+    "1234.6 1234.56789 1.23457e+03",
+    "1234.56789 1234.56789 1.23457e+03",
+    "1234.6 1234.6 1.2346e+03",
+    "1235 1234.56789 1.23457e+03"
+   ],
+   "answer": 0,
+   "explanation": "Default notation: precision = total digits (1234.6). fixed and scientific: precision = digits after the point.",
+   "source": "Lesson06"
+  },
+  {
+   "id": "EMEN3010-113",
+   "topic": "C++ I/O, files & namespaces",
+   "difficulty": 2,
+   "type": "mcq",
+   "text": "What exactly is printed on the second line?",
+   "code": "cout.precision(4);\ncout.width(10);\ncout << 10.12345 << endl;\ncout.fill('*');\ncout.width(10);\ncout << 10.12345 << endl;",
+   "options": [
+    "10.12*****",
+    "*****10.12",
+    "****10.123",
+    "*****10.1235"
+   ],
+   "answer": 1,
+   "explanation": "precision(4) gives 4 significant digits (10.12); width(10) right-aligns it; fill('*') pads with '*'.",
+   "source": "Lesson06"
+  },
+  {
+   "id": "EMEN3010-114",
+   "topic": "C++ I/O, files & namespaces",
+   "difficulty": 1,
+   "type": "mcq",
+   "text": "The user types EME yeah! and presses ENTER. What does cin >> name; store in the string name?",
+   "options": [
+    "EME yeah!",
+    "EME",
+    "yeah!",
+    "EME yeah!\\n"
+   ],
+   "answer": 1,
+   "explanation": ">> stops at whitespace; getline(cin, name) would read the whole line.",
+   "source": "Lesson06"
+  },
+  {
+   "id": "EMEN3010-115",
+   "topic": "C++ I/O, files & namespaces",
+   "difficulty": 1,
+   "type": "mcq",
+   "text": "Which file stream class is used for writing to a file?",
+   "options": [
+    "ifstream",
+    "istream",
+    "ofstream",
+    "iostream"
+   ],
+   "answer": 2,
+   "explanation": "ofstream is for output, ifstream for input and fstream for both; all need <fstream>.",
+   "source": "Lesson06"
+  },
+  {
+   "id": "EMEN3010-116",
+   "topic": "C++ I/O, files & namespaces",
+   "difficulty": 1,
+   "type": "mcq",
+   "text": "Without using namespace std;, how must cout be written?",
+   "options": [
+    "std.cout",
+    "std::cout",
+    "cout::std",
+    "namespace::cout"
+   ],
+   "answer": 1,
+   "explanation": "Names in the std namespace are qualified with the scope resolution operator ::.",
+   "source": "Lesson03"
+  },
+  {
+   "id": "EMEN3010-117",
+   "topic": "C++ I/O, files & namespaces",
+   "difficulty": 2,
+   "type": "numeric",
+   "text": "Same variable name in two namespaces and the global scope: what value is printed?",
+   "code": "namespace A { int v = 1; }\nnamespace B { int v = 2; }\nint v = 3;\nint main() {\n  cout << A::v + B::v * 10 + ::v * 100;\n}",
+   "answer": 321,
+   "tolerance": 0,
+   "unit": "",
+   "explanation": "A::v = 1, B::v = 2 and the global ::v = 3, so 1 + 2*10 + 3*100 = 321.",
+   "source": "Lesson03 (namespaces)"
+  },
+  {
+   "id": "EMEN3010-118",
+   "topic": "C++ I/O, files & namespaces",
+   "difficulty": 1,
+   "type": "mcq",
+   "text": "Why is srand(time(NULL)) called before rand()?",
+   "options": [
+    "To limit rand() to 0..99",
+    "To seed the generator so the sequence differs on each run",
+    "To make rand() return floating-point numbers",
+    "It is required for rand() to compile"
+   ],
+   "answer": 1,
+   "explanation": "rand() is pseudo-random from a seed; seeding with the current time changes the sequence. time() needs <ctime>.",
+   "source": "Generating pseudo-random numbers"
+  },
+  {
+   "id": "EMEN3010-119",
+   "topic": "C++ I/O, files & namespaces",
+   "difficulty": 2,
+   "type": "mcq",
+   "text": "The boolalpha and noboolalpha manipulators: what does this code print?",
+   "code": "cout << boolalpha << (3 > 2) << \" \"\n     << noboolalpha << (3 > 2);",
+   "options": [
+    "1 1",
+    "true 1",
+    "true true",
+    "1 true"
+   ],
+   "answer": 1,
+   "explanation": "boolalpha prints bools as words; noboolalpha switches back to 1/0.",
+   "source": "Lesson06 / flags in ios"
+  },
+  {
+   "id": "EMEN3010-120",
+   "topic": "C++ I/O, files & namespaces",
+   "difficulty": 2,
+   "type": "mcq",
+   "text": "The hex, showbase and dec manipulators: what does this code print?",
+   "code": "cout << hex << 255 << \" \" << showbase << 255\n     << \" \" << dec << 255;",
+   "options": [
+    "ff 0xff 255",
+    "255 0xff 255",
+    "ff ff 255",
+    "FF 0XFF 255"
+   ],
+   "answer": 0,
+   "explanation": "hex switches to base 16 (it sticks); showbase adds the 0x prefix; dec returns to decimal.",
+   "source": "Lesson06 / flags in ios"
+  },
+  {
+   "id": "EMEN3010-121",
+   "topic": "C++ I/O, files & namespaces",
+   "difficulty": 2,
+   "type": "numeric",
+   "text": "Writing a file with ofstream and reading it back with ifstream: what value is printed?",
+   "code": "ofstream out(\"inv.txt\");\nout << \"Radios \" << 39.95 << endl;\nout << \"Toasters \" << 19.95 << endl;\nout.close();\nifstream in(\"inv.txt\");\nchar item[20];\nfloat cost, total = 0;\nfor (int i = 0; i < 2; i++) {\n  in >> item >> cost;\n  total += cost;\n}\nin.close();\ncout << total;",
+   "answer": 59.9,
+   "tolerance": 0.001,
+   "unit": "",
+   "explanation": "The two items are written to the file then read back with >>; 39.95 + 19.95 = 59.9.",
+   "source": "Lesson06"
+  },
+  {
+   "id": "EMEN3010-122",
+   "topic": "C++ I/O, files & namespaces",
+   "difficulty": 1,
+   "type": "mcq",
+   "text": "How can a program check that ofstream out(\"bc.txt\"); opened the file successfully?",
+   "options": [
+    "if (out == NULL) only works for ifstream",
+    "if (!out) { /* handle error */ }",
+    "if (out.eof())",
+    "if (out.flush())"
+   ],
+   "answer": 1,
+   "explanation": "A stream that failed to open evaluates to false.",
+   "source": "Lesson06"
+  },
+  {
+   "id": "EMEN3010-123",
+   "topic": "C# Windows Forms (.NET)",
+   "difficulty": 1,
+   "type": "mcq",
+   "text": "In a Windows Forms app, what happens when you double-click the Calculate button in the designer?",
+   "options": [
+    "Visual Studio creates the event handler buttonCalculate_Click(object sender, EventArgs e)",
+    "The button is deleted",
+    "The program runs",
+    "The Properties window opens"
+   ],
+   "answer": 0,
+   "explanation": "Double-clicking a control generates and wires up its default event handler (Click for a button).",
+   "source": ".Net Programming I"
+  },
+  {
+   "id": "EMEN3010-124",
+   "topic": "C# Windows Forms (.NET)",
+   "difficulty": 1,
+   "type": "mcq",
+   "text": "Which property sets the identifier used to refer to a control in code (e.g. textWeight)?",
+   "options": [
+    "Text",
+    "Tag",
+    "Caption",
+    "(Name)"
+   ],
+   "answer": 3,
+   "explanation": "(Name) is the variable name in code; Text is what the user sees.",
+   "source": ".Net Programming I"
+  },
+  {
+   "id": "EMEN3010-125",
+   "topic": "C# Windows Forms (.NET)",
+   "difficulty": 2,
+   "type": "mcq",
+   "text": "What text does the label show?",
+   "code": "double bmi = 22.4567;\nlabelResult.Text = bmi.ToString(\"f1\");",
+   "options": [
+    "22.4",
+    "22",
+    "22.5",
+    "22.4567"
+   ],
+   "answer": 2,
+   "explanation": "The f1 format specifier shows a fixed-point number with 1 digit after the decimal point, rounding 22.4567 to 22.5.",
+   "source": ".Net Programming I"
+  },
+  {
+   "id": "EMEN3010-126",
+   "topic": "C# Windows Forms (.NET)",
+   "difficulty": 2,
+   "type": "numeric",
+   "text": "What BMI is computed (to 1 decimal place) for 72 kg and 1.80 m?",
+   "code": "double w = double.Parse(textWeight.Text);  // \"72\"\ndouble h = double.Parse(textHeight.Text);  // \"1.80\"\ndouble bmi = w / (h * h);",
+   "answer": 22.2,
+   "tolerance": 0.005,
+   "unit": "kg/m2",
+   "explanation": "BMI = mass / height^2 = 72 / 3.24 = 22.22..., shown as 22.2.",
+   "source": ".Net Programming I"
+  },
+  {
+   "id": "EMEN3010-127",
+   "topic": "C# Windows Forms (.NET)",
+   "difficulty": 1,
+   "type": "mcq",
+   "text": "A Timer has Interval = 750. How often does its Tick event fire while enabled?",
+   "options": [
+    "Every 750 seconds",
+    "Every 0.75 seconds",
+    "750 times per second",
+    "Every 7.5 seconds"
+   ],
+   "answer": 1,
+   "explanation": "Timer.Interval is measured in milliseconds.",
+   "source": ".Net Programming V"
+  },
+  {
+   "id": "EMEN3010-128",
+   "topic": "C# Windows Forms (.NET)",
+   "difficulty": 1,
+   "type": "mcq",
+   "text": "Which property tells you whether the CheckBox checkBounce is ticked?",
+   "options": [
+    "checkBounce.Text",
+    "checkBounce.Value",
+    "checkBounce.Enabled",
+    "checkBounce.Checked"
+   ],
+   "answer": 3,
+   "explanation": "Checked is true when the box is ticked and false otherwise.",
+   "source": ".Net Programming II"
+  },
+  {
+   "id": "EMEN3010-129",
+   "topic": "C# Windows Forms (.NET)",
+   "difficulty": 1,
+   "type": "mcq",
+   "text": "Why is double buffering used when animating a drawing?",
+   "options": [
+    "To draw twice as many frames",
+    "To double the resolution",
+    "To save the image to disk",
+    "To reduce flickering by drawing the frame in memory first and then painting it at once"
+   ],
+   "answer": 3,
+   "explanation": "Drawing directly to the screen is slow and flickers; drawing to an off-screen image and copying it avoids that.",
+   "source": ".Net Programming IV"
+  },
+  {
+   "id": "EMEN3010-130",
+   "topic": "C# Windows Forms (.NET)",
+   "difficulty": 2,
+   "type": "mcq",
+   "text": "Three TrackBars (0-255) control red, green and blue. Which line builds the colour?",
+   "options": [
+    "Color c = new Color(TrackBarRed.Text, TrackBarGreen.Text, TrackBarBlue.Text);",
+    "Color c = Color.RGB(TrackBarRed, TrackBarGreen, TrackBarBlue);",
+    "Color c = Color.FromArgb(TrackBarRed.Value, TrackBarGreen.Value, TrackBarBlue.Value);",
+    "Color c = TrackBarRed.Value + TrackBarGreen.Value + TrackBarBlue.Value;"
+   ],
+   "answer": 2,
+   "explanation": "Color.FromArgb(r, g, b) creates a colour from three 0-255 integer components.",
+   "source": ".Net Programming III"
+  },
+  {
+   "id": "EMEN3010-131",
+   "topic": "C# Windows Forms (.NET)",
+   "difficulty": 2,
+   "type": "mcq",
+   "text": "All 16 labels share one Click handler. How does the handler find which label was clicked?",
+   "options": [
+    "Label clicked = e as Label;",
+    "Label clicked = this.ActiveLabel;",
+    "Label clicked = sender as Label;",
+    "Label clicked = label1;"
+   ],
+   "answer": 2,
+   "explanation": "The sender parameter is the control that raised the event.",
+   "source": ".Net Programming V"
+  },
+  {
+   "id": "EMEN3010-132",
+   "topic": "C# Windows Forms (.NET)",
+   "difficulty": 2,
+   "type": "numeric",
+   "text": "The ImageList holds 8 images and frame starts at 0. What is frame after 19 Tick events?",
+   "code": "// timerWalk_Tick:\nframe = (frame + 1) % imgListWalking.Images.Count;\npicWalking.Image = imgListWalking.Images[frame];",
+   "answer": 3,
+   "tolerance": 0,
+   "unit": "",
+   "explanation": "frame cycles 0..7 with the modulus; 19 % 8 = 3.",
+   "source": ".Net Programming II"
+  },
+  {
+   "id": "EMEN3010-133",
+   "topic": "C# Windows Forms (.NET)",
+   "difficulty": 2,
+   "type": "mcq",
+   "text": "For the Lissajous pattern x = sin(a t + θ), y = sin(b t) with a = b and θ = 0, what is drawn?",
+   "options": [
+    "A straight diagonal line",
+    "A circle",
+    "A figure-eight",
+    "A single point"
+   ],
+   "answer": 0,
+   "explanation": "With equal frequencies and no phase shift, x = y at all times, giving the line y = x.",
+   "source": ".Net Programming IV"
+  },
+  {
+   "id": "EMEN3010-134",
+   "topic": "C# Windows Forms (.NET)",
+   "difficulty": 1,
+   "type": "mcq",
+   "text": "In the Matching Game, which C# type stores the icons so they can be picked at random and removed?",
+   "options": [
+    "List<string> with Add() and RemoveAt()",
+    "A fixed char array that cannot shrink",
+    "A Timer",
+    "A TableLayoutPanel"
+   ],
+   "answer": 0,
+   "explanation": "List<T> is a dynamic array like std::vector; RemoveAt(i) removes the chosen icon so it is not used twice.",
+   "source": ".Net Programming V"
+  },
+  {
+   "id": "EMEN3010-135",
+   "topic": "Unity with C#",
+   "difficulty": 1,
+   "type": "mcq",
+   "text": "In a MonoBehaviour, when is Start() called?",
+   "options": [
+    "Every frame",
+    "Every fixed physics step",
+    "Once, just before the first frame update when the script is enabled",
+    "When the object is destroyed"
+   ],
+   "answer": 2,
+   "explanation": "Start runs once before the first Update; Update runs every frame.",
+   "source": "Unity (MonoBehaviour lifecycle)"
+  },
+  {
+   "id": "EMEN3010-136",
+   "topic": "Unity with C#",
+   "difficulty": 1,
+   "type": "mcq",
+   "text": "Which order do these MonoBehaviour methods first run in?",
+   "options": [
+    "Start, Awake, Update, OnEnable",
+    "Awake, OnEnable, Start, Update",
+    "OnEnable, Update, Awake, Start",
+    "Update, Start, Awake, OnEnable"
+   ],
+   "answer": 1,
+   "explanation": "Awake and OnEnable run when the object is loaded, Start before the first frame, then Update each frame.",
+   "source": "Unity (MonoBehaviour lifecycle)"
+  },
+  {
+   "id": "EMEN3010-137",
+   "topic": "Unity with C#",
+   "difficulty": 1,
+   "type": "mcq",
+   "text": "Where should code that applies forces to a Rigidbody normally go?",
+   "options": [
+    "Awake()",
+    "OnGUI()",
+    "FixedUpdate()",
+    "LateUpdate()"
+   ],
+   "answer": 2,
+   "explanation": "FixedUpdate runs in step with the physics engine at a fixed time step.",
+   "source": "Unity (physics)"
+  },
+  {
+   "id": "EMEN3010-138",
+   "topic": "Unity with C#",
+   "difficulty": 2,
+   "type": "mcq",
+   "text": "Why multiply by Time.deltaTime in transform.Translate(Vector3.forward * speed * Time.deltaTime)?",
+   "options": [
+    "To make the movement independent of the frame rate",
+    "To make the object move faster on fast PCs",
+    "To convert metres to pixels",
+    "To stop the object when the game is paused"
+   ],
+   "answer": 0,
+   "explanation": "deltaTime is the time since the last frame, so speed becomes units per second rather than per frame.",
+   "source": "Unity (scripting)"
+  },
+  {
+   "id": "EMEN3010-139",
+   "topic": "Unity with C#",
+   "difficulty": 1,
+   "type": "mcq",
+   "text": "What does Instantiate(prefab, position, rotation) do?",
+   "options": [
+    "Deletes the prefab",
+    "Loads a new scene",
+    "Creates a new copy of the prefab in the scene at that position and rotation",
+    "Moves the existing prefab asset"
+   ],
+   "answer": 2,
+   "explanation": "Instantiate clones an object or prefab; prefabs are reusable templates.",
+   "source": "Unity (prefabs)"
+  },
+  {
+   "id": "EMEN3010-140",
+   "topic": "Unity with C#",
+   "difficulty": 2,
+   "type": "mcq",
+   "text": "In the jumping game, which line gives the player an instant upward push?",
+   "options": [
+    "transform.position = Vector3.up;",
+    "rb.AddForce(Vector3.up * jumpForce, ForceMode.Impulse);",
+    "rb.useGravity = false;",
+    "Destroy(rb);"
+   ],
+   "answer": 1,
+   "explanation": "AddForce with ForceMode.Impulse applies an instant change in momentum through the physics engine.",
+   "source": "Unity (Rigidbody)"
+  },
+  {
+   "id": "EMEN3010-141",
+   "topic": "Unity with C#",
+   "difficulty": 1,
+   "type": "mcq",
+   "text": "What does GetComponent<Rigidbody>() return?",
+   "options": [
+    "A new Rigidbody prefab",
+    "The Rigidbody component attached to the same GameObject (or null)",
+    "All Rigidbodies in the scene",
+    "The Rigidbody of the main camera"
+   ],
+   "answer": 1,
+   "explanation": "GetComponent<T>() looks up a component of type T on the same GameObject.",
+   "source": "Unity (component-based design)"
+  },
+  {
+   "id": "EMEN3010-142",
+   "topic": "Unity with C#",
+   "difficulty": 2,
+   "type": "mcq",
+   "text": "A collider has Is Trigger ticked. Which callback runs when another collider enters it?",
+   "options": [
+    "OnCollisionEnter",
+    "OnTriggerEnter",
+    "OnMouseDown",
+    "OnBecameVisible"
+   ],
+   "answer": 1,
+   "explanation": "Triggers do not collide physically; they raise OnTriggerEnter/Stay/Exit. Solid colliders raise OnCollision events.",
+   "source": "Unity (physics)"
+  },
+  {
+   "id": "EMEN3010-143",
+   "topic": "Unity with C#",
+   "difficulty": 1,
+   "type": "mcq",
+   "text": "What does Destroy(gameObject, 2f); do?",
+   "options": [
+    "Removes it after 2 frames",
+    "Scales it to 2",
+    "Removes this GameObject from the scene after 2 seconds",
+    "Deletes the prefab asset from the project"
+   ],
+   "answer": 2,
+   "explanation": "The optional second argument is a delay in seconds.",
+   "source": "Unity (scripting)"
+  },
+  {
+   "id": "EMEN3010-144",
+   "topic": "Unity with C#",
+   "difficulty": 2,
+   "type": "mcq",
+   "text": "What is the difference between Input.GetKeyDown(KeyCode.Space) and Input.GetKey(KeyCode.Space)?",
+   "options": [
+    "GetKey is true only in the first frame",
+    "They are identical",
+    "GetKeyDown is true only in the frame the key is pressed; GetKey is true every frame it is held",
+    "GetKeyDown works only in FixedUpdate"
+   ],
+   "answer": 2,
+   "explanation": "Use GetKeyDown for one-shot actions like jumping and GetKey for continuous actions.",
+   "source": "Unity (input)"
+  },
+  {
+   "id": "EMEN3010-145",
+   "topic": "Unity with C#",
+   "difficulty": 1,
+   "type": "mcq",
+   "text": "In Unity's component-based design, what is a GameObject?",
+   "options": [
+    "A C# class you must inherit from for every object",
+    "A texture asset",
+    "A container whose behaviour comes from attached components such as Transform, Collider and scripts",
+    "A scene file"
+   ],
+   "answer": 2,
+   "explanation": "Behaviour is composed by adding components; custom scripts derive from MonoBehaviour.",
+   "source": "Unity (component-based design)"
+  },
+  {
+   "id": "EMEN3010-146",
+   "topic": "Unity with C#",
+   "difficulty": 1,
+   "type": "mcq",
+   "text": "How do you prepare a Unity game to export to an Android phone?",
+   "options": [
+    "File > Build Settings, switch the platform to Android, then Build",
+    "Rename the project folder to .apk",
+    "Copy the Assets folder to the phone",
+    "Use Edit > Preferences > Mobile"
+   ],
+   "answer": 0,
+   "explanation": "Build Settings lets you switch the target platform and build the package.",
+   "source": "Unity (export to mobile)"
+  },
+  {
+   "id": "EMEN3010-147",
+   "topic": "Unity with C#",
+   "difficulty": 2,
+   "type": "mcq",
+   "text": "In the roulette script, Update() runs transform.Rotate(0, 0, speed); speed *= 0.96f; What happens?",
+   "options": [
+    "The wheel spins faster each frame",
+    "The wheel rotates exactly 0.96 degrees and stops",
+    "The wheel spins and gradually slows down, losing 4% of its speed each frame",
+    "Nothing; Rotate only works in Start()"
+   ],
+   "answer": 2,
+   "explanation": "Multiplying by 0.96 every frame decays the speed geometrically toward zero (frame-rate dependent).",
+   "source": "Unity (roulette game)"
+  },
+  {
+   "id": "EMEN3010-148",
+   "topic": "Unity with C#",
+   "difficulty": 1,
+   "type": "mcq",
+   "text": "Which field appears in the Inspector so a designer can edit it?",
+   "options": [
+    "public float speed;",
+    "private float speed;",
+    "const float speed = 5;",
+    "static float speed;"
+   ],
+   "answer": 0,
+   "explanation": "Public (or [SerializeField] private) fields are serialized and shown in the Inspector.",
+   "source": "Unity (scripting)"
+  },
+  {
+   "id": "EMEN3010-149",
+   "topic": "Unity with C#",
+   "difficulty": 2,
+   "type": "numeric",
+   "text": "How many cubes does this Start() create?",
+   "code": "void Start() {\n  for (int i = 0; i < 3; i++)\n    for (int j = 0; j <= i; j++)\n      Instantiate(cubePrefab, new Vector3(i, j, 0),\n                  Quaternion.identity);\n}",
+   "answer": 6,
+   "tolerance": 0,
+   "unit": "",
+   "explanation": "The inner loop runs i + 1 times for i = 0, 1, 2: 1 + 2 + 3 = 6 cubes (a staircase).",
+   "source": "Unity (prefabs)"
+  },
+  {
+   "id": "EMEN3010-150",
+   "topic": "Unity with C#",
+   "difficulty": 3,
+   "type": "mcq",
+   "text": "A script on an active GameObject is disabled (unticked) when the scene loads. Which of its methods run?",
+   "options": [
+    "None of them",
+    "Start() runs but Awake() does not",
+    "All of them run normally",
+    "Awake() runs, but Start() and Update() do not until the script is enabled"
+   ],
+   "answer": 3,
+   "explanation": "Awake is called when the object loads even if the script is disabled; Start waits until it is first enabled.",
+   "source": "Unity (MonoBehaviour lifecycle)"
+  },
+  {
+   "id": "EMEN3010-151",
+   "topic": "Unity with C#",
+   "difficulty": 3,
+   "type": "numeric",
+   "text": "Update() runs at a steady 60 fps and counts frames; FixedUpdate() counts physics steps (0.02 s). After 2 s, what is frames - steps?",
+   "code": "int frames = 0, steps = 0;\nvoid Update()      { frames++; }\nvoid FixedUpdate() { steps++; }",
+   "answer": 20,
+   "tolerance": 0,
+   "unit": "",
+   "explanation": "Update: 60 x 2 = 120 calls; FixedUpdate: 50 x 2 = 100 calls; difference 20.",
+   "source": "Unity (MonoBehaviour lifecycle)"
+  },
+  {
+   "id": "EMEN3010-152",
+   "topic": "Unity with C#",
+   "difficulty": 3,
+   "type": "mcq",
+   "text": "Bullets are spawned with Instantiate(bulletPrefab, ...) every shot. Why add Destroy(bullet, 3f)?",
+   "options": [
+    "Destroy removes the prefab asset so it cannot be reused",
+    "Otherwise clones pile up in the scene forever, wasting memory and CPU",
+    "Instantiate fails after 3 seconds without it",
+    "It makes the bullet fly faster"
+   ],
+   "answer": 1,
+   "explanation": "Every Instantiate creates a new GameObject; unused clones must be destroyed, like delete after new in C++.",
+   "source": "Unity (prefabs)"
+  },
+  {
+   "id": "EMEN3010-153",
+   "topic": "Constructors & destructors",
+   "difficulty": 3,
+   "type": "mcq",
+   "text": "Object lifetimes with new[], delete[] and an inner block: what does this program print?",
+   "code": "class S {\n  int id;\npublic:\n  S(int i = 0) : id(i) { cout << \"S\" << id; }\n  ~S() { cout << \"~\" << id; }\n};\nint main() {\n  S a(1);\n  S *p = new S[2];\n  { S b(2); }\n  delete [] p;\n  cout << \"|\";\n}",
+   "options": [
+    "S1S0S0S2~2|~0~0~1",
+    "S1S0S2~2~0|~1",
+    "S1S0S0S2~0~0~2|~1",
+    "S1S0S0S2~2~0~0|~1"
+   ],
+   "answer": 3,
+   "explanation": "new S[2] default-constructs two S(0); b dies at the end of its block; delete [] destroys both array elements; a dies after main's last statement.",
+   "source": "Lesson03 / Lesson04"
+  },
+  {
+   "id": "EMEN3010-154",
+   "topic": "Inheritance & polymorphism",
+   "difficulty": 3,
+   "type": "numeric",
+   "text": "A non-virtual twice() calling a virtual area() across three classes: what value is printed?",
+   "code": "class Shape {\nprotected: int s;\npublic:\n  Shape(int k) : s(k) {}\n  virtual int area() { return 0; }\n  int twice() { return 2 * area(); }\n};\nclass Sq : public Shape {\npublic: Sq(int k) : Shape(k) {}  int area() { return s * s; }\n};\nclass Tri : public Sq {\npublic: Tri(int k) : Sq(k) {}  int area() { return Sq::area() / 2; }\n};\nint main() {\n  Shape *v[3] = { new Shape(4), new Sq(3), new Tri(4) };\n  int t = 0;  for (int i = 0; i < 3; i++) t += v[i]->twice();\n  cout << t;\n}",
+   "answer": 34,
+   "tolerance": 0,
+   "unit": "",
+   "explanation": "twice() calls the virtual area(): Shape gives 0, Sq(3) gives 9, Tri(4) gives 16 / 2 = 8. Sum of doubles: 0 + 18 + 16 = 34.",
+   "source": "Lesson05"
+  },
+  {
+   "id": "EMEN3010-155",
+   "topic": "References & dynamic memory",
+   "difficulty": 3,
+   "type": "mcq",
+   "text": "Passing a pointer by reference to a function that reallocates it: what is printed?",
+   "code": "void grow(int *&p, int n) {\n  int *q = new int[n];\n  for (int i = 0; i < n; i++) q[i] = i * 3;\n  delete [] p;\n  p = q;\n}\nint main() {\n  int *p = new int[2]{5, 6};\n  grow(p, 4);\n  cout << p[3] + p[1];\n  delete [] p;\n}",
+   "options": [
+    "12",
+    "9",
+    "11",
+    "6"
+   ],
+   "answer": 0,
+   "explanation": "p is passed as a reference to a pointer, so grow() can replace main's pointer with the new array {0, 3, 6, 9}: p[3] + p[1] = 9 + 3.",
+   "source": "Lesson04"
+  },
+  {
+   "id": "EMEN3010-156",
+   "topic": "Overloading, templates & STL",
+   "difficulty": 3,
+   "type": "mcq",
+   "text": "Which statement about this program is true?",
+   "code": "void show(int a, int b = 0) { cout << a + b; }\nvoid show(int a) { cout << a; }\nint main() {\n  show(1, 2);   // Line A\n  show(3);      // Line B\n}",
+   "options": [
+    "Line A does not compile: too many arguments",
+    "Line B does not compile: show(3) is ambiguous",
+    "Both lines compile and the output is 33",
+    "Both lines compile and the output is 3 3"
+   ],
+   "answer": 1,
+   "explanation": "show(3) matches show(int) and also show(int, int = 0) equally well, so the compiler cannot choose. Overloads and default arguments can clash.",
+   "source": "Lesson04"
+  },
+  {
+   "id": "EMEN3010-157",
+   "topic": "Control flow & loops",
+   "difficulty": 3,
+   "type": "mcq",
+   "text": "What value of t is printed?",
+   "code": "int t = 0;\nfor (int i = 1; i <= 4; i++) {\n  for (int j = i; j <= 4; j++) {\n    if ((i + j) % 3 == 0) break;\n    t += i * j;\n  }\n}\ncout << t;",
+   "options": [
+    "21",
+    "35",
+    "11",
+    "27"
+   ],
+   "answer": 3,
+   "explanation": "break leaves only the inner loop. Added products: 1*1, then 2*2 and 2*3, nothing for i = 3 (3+3 is a multiple of 3), then 4*4: 1+4+6+16 = 27.",
+   "source": "Lesson01"
+  },
+  {
+   "id": "EMEN3010-158",
+   "topic": "Exception handling",
+   "difficulty": 3,
+   "type": "mcq",
+   "text": "An exception thrown before the second statement in a try block: what value of s is printed?",
+   "code": "int f(int x) {\n  if (x > 2) throw x * 10;\n  return x;\n}\nint main() {\n  int s = 0;\n  for (int i = 1; i <= 4; i++) {\n    try {\n      s += f(i);\n      s += 100;\n    }\n    catch (int e) { s += e; }\n  }\n  cout << s;\n}",
+   "options": [
+    "273",
+    "473",
+    "233",
+    "403"
+   ],
+   "answer": 0,
+   "explanation": "For i = 1, 2 both statements run (101 + 102). For i = 3, 4 f() throws before s += 100, and the handler adds 30 and 40: 203 + 70 = 273.",
+   "source": "Lesson05"
+  }
+ ]
+}
