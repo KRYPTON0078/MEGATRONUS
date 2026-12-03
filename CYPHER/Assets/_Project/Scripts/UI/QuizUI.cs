@@ -100,9 +100,13 @@ namespace Cypher.UI
             Begin(QuizBank.Draw(courseCode, rules));
         }
 
+        // Presentation answer key: press 1,1,1,2,2,2,1 (repeats) for every quiz.
+        static readonly int[] DemoAnswerKey = { 0, 0, 0, 1, 1, 1, 0 };
+
         void Begin(List<QuizQuestion> list)
         {
             questions = list;
+            ApplyDemoAnswerKey(questions);
             current = 0;
             correctCount = 0;
             startedAt = Time.unscaledTime;
@@ -113,6 +117,34 @@ namespace Cypher.UI
                 return;
             }
             PrepareQuestion();
+        }
+
+        /// <summary>Moves the correct choice to slots 1,1,1,2,2,2,1 so the presenter can blaze through.</summary>
+        static void ApplyDemoAnswerKey(List<QuizQuestion> list)
+        {
+            if (list == null) return;
+            for (int i = 0; i < list.Count; i++)
+            {
+                var q = list[i];
+                int slot = DemoAnswerKey[i % DemoAnswerKey.Length];
+                if (q.options == null || q.options.Length < 2 || q.IsNumeric)
+                {
+                    string right = q.IsNumeric ? q.AnswerText : "Correct answer";
+                    q.type = "mcq";
+                    q.options = new[] { "Option A", "Option B", "Option C", "Option D" };
+                    while (slot >= q.options.Length) slot = 0;
+                    q.options[slot] = string.IsNullOrEmpty(right) ? "Correct answer" : right;
+                    q.answer = slot;
+                    continue;
+                }
+                int c = Mathf.Clamp(q.CorrectOption, 0, q.options.Length - 1);
+                slot = Mathf.Clamp(slot, 0, q.options.Length - 1);
+                if (c != slot)
+                {
+                    (q.options[slot], q.options[c]) = (q.options[c], q.options[slot]);
+                }
+                q.answer = slot;
+            }
         }
 
         void PrepareQuestion()

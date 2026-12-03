@@ -57,6 +57,16 @@ namespace Cypher.Systems
             Debug.Log($"[MEGATRONUS] Banked Essence. Total banked={banked}");
         }
 
+        /// <summary>Spend banked Essência (gun shop / upgrades). Returns false if broke.</summary>
+        public bool TrySpendBanked(int amount)
+        {
+            if (amount <= 0) return true;
+            if (banked < amount) return false;
+            banked -= amount;
+            Changed?.Invoke(unbanked, banked);
+            return true;
+        }
+
         public void LoseUnbankedOnDown()
         {
             unbanked = 0;

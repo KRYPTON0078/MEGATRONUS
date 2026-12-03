@@ -35,9 +35,25 @@ namespace Cypher.Core
                 var hud = new GameObject("CypherHud");
                 hud.AddComponent<CypherHud>();
                 hud.AddComponent<ObjectiveHud>();
+                hud.AddComponent<CampusWarpUI>();
+                hud.AddComponent<CampusMapUI>();
+                hud.AddComponent<GunWheelUI>();
                 if (dontDestroy)
                     DontDestroyOnLoad(hud);
             }
+            else
+            {
+                var hud = FindAnyObjectByType<CypherHud>();
+                if (hud != null)
+                {
+                    if (hud.GetComponent<CampusWarpUI>() == null) hud.gameObject.AddComponent<CampusWarpUI>();
+                    if (hud.GetComponent<CampusMapUI>() == null) hud.gameObject.AddComponent<CampusMapUI>();
+                    if (hud.GetComponent<GunWheelUI>() == null) hud.gameObject.AddComponent<GunWheelUI>();
+                }
+            }
+
+            if (FindAnyObjectByType<LibraryMissionAnchors>() == null)
+                gameObject.AddComponent<LibraryMissionAnchors>();
 
             // The singletons above persist on their own objects. This object carries scene-specific
             // systems (hub menu, night director...) and must die with its scene.

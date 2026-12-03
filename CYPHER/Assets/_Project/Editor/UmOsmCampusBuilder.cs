@@ -19,6 +19,7 @@ namespace Cypher.EditorTools
     {
         const string JsonPath = "Assets/_Project/Data/UM_Campus.json";
         const string PrefabPath = "Assets/_Project/Prefabs/UM_OSM_Campus.prefab";
+        public static string PrefabPathPublic => PrefabPath;
         const string MeshAssetPath = "Assets/_Project/Generated/UM_OSM_Meshes.asset";
         const string MatDir = "Assets/_Project/Art/Materials/Campus";
 
@@ -146,28 +147,34 @@ namespace Cypher.EditorTools
                 }
             }
 
+            var bridgeWays = new List<(List<Vector2> pts, float width, bool foot)>();
             foreach (var r in data.roads)
             {
                 var pts = new List<Vector2>();
                 for (int i = 0; i + 1 < r.p.Length; i += 2) pts.Add(new Vector2(r.p[i], r.p[i + 1]));
                 if (boundary.Count >= 3) pts = ClipToBoundary(pts, boundary);
                 if (pts.Count < 2) continue;
+                if (r.bridge)
+                    bridgeWays.Add((pts, Mathf.Max(2.4f, r.width), r.kind is "footway" or "path" or "cycleway" or "steps" or "pedestrian"));
                 switch (r.kind)
                 {
                     case "footway": case "path": case "steps": case "cycleway":
                         if (r.name == "Central Avenue")
                             Batch("Road_CentralAvenue", mats.Plaza, 3f, true).AddRibbon(pts, r.width, 0.075f);
                         else
-                            Batch("Road_Footway", mats.Paving, 2.5f, true).AddRibbon(pts, r.width, 0.065f);
+                            Batch("Road_Footway", mats.Paving, 2.5f, true).AddRibbon(pts, r.width, r.bridge ? 1.35f : 0.065f);
                         break;
                     case "pedestrian":
-                        Batch("Road_Pedestrian", mats.Plaza, 3f, true).AddRibbon(pts, r.width, 0.07f);
+                        Batch("Road_Pedestrian", mats.Plaza, 3f, true).AddRibbon(pts, r.width, r.bridge ? 1.35f : 0.07f);
                         break;
                     default:
-                        Batch("Road_Asphalt", mats.Asphalt, 6f, true).AddRibbon(pts, r.width, 0.05f);
+                        Batch("Road_Asphalt", mats.Asphalt, 6f, true).AddRibbon(pts, r.width, r.bridge ? 1.45f : 0.05f);
                         break;
                 }
             }
+
+            // Authored campus lakes (OSM is thin near the Library / turtle pond).
+            AddCampusLakes(Batch("Area_Water", mats.Water, 12f, false));
 
             foreach (var sb in layers.Values)
             {
@@ -187,7 +194,11 @@ namespace Cypher.EditorTools
                 GameObjectUtility.SetStaticEditorFlags(go, StaticEditorFlags.BatchingStatic | StaticEditorFlags.ContributeGI);
             }
 
+            BuildBridgeDressing(Child(root, "Bridges"), bridgeWays, mats, meshes);
             Dress(Child(root, "Dressing"), data, boundary);
+
+            // Photo-informed Library / FST hero overlays (visual only; OSM colliders stay).
+            // Attached after save so FindBuilding can read finished Buildings children — see AttachLandmarksAfterSave.
 
             // Invisible floor beyond the campus so nobody falls off the edge of the world.
             var floor = Child(root, "WorldFloor");
@@ -202,9 +213,10 @@ namespace Cypher.EditorTools
             UnityEngine.Object.DestroyImmediate(root);
             AssetDatabase.SaveAssets();
 
+            int heroes = LandmarkHeroBuilder.AttachToCampusPrefab();
             Debug.Log($"[MEGATRONUS] UM OSM campus built: {built} buildings, {data.areas.Length} areas, " +
-                      $"{data.roads.Length} ways -> {PrefabPath}");
-            return prefab;
+                      $"{data.roads.Length} ways, {heroes} landmark heroes -> {PrefabPath}");
+            return AssetDatabase.LoadAssetAtPath<GameObject>(PrefabPath);
         }
 
         #region Buildings
@@ -583,6 +595,12 @@ namespace Cypher.EditorTools
             var blk = new Blocker();
             foreach (var b in data.buildings) { var o = ToPts(b.outer); if (o.Count >= 3) blk.AddFootprint(o); }
             foreach (var a in data.areas) if (a.kind == "water") blk.AddWater(ToPts(a.outer));
+            // Keep dressing off authored lakes (OSM water tags miss the E2 approach basin).
+            blk.AddWater(EllipseRing(new Vector2(195f, 195f), 38f, 22f, 28));
+            blk.AddWater(EllipseRing(new Vector2(130f, 145f), 42f, 9f, 24));
+            blk.AddWater(EllipseRing(new Vector2(48f, 168f), 16f, 22f, 28));
+            blk.AddWater(EllipseRing(new Vector2(105f, -175f), 11f, 7f, 18));
+            blk.AddWater(EllipseRing(new Vector2(20f, 40f), 14f, 8f, 20));
             var roads = new List<(Road r, List<Vector2> pts)>();
             foreach (var r in data.roads)
             {
@@ -795,6 +813,117 @@ namespace Cypher.EditorTools
         }
         #endregion
 
+        #region Lakes and bridges
+        /// <summary>
+        /// UM's man-made lakes / channels around the Library and the E11–E12 turtle pond are
+        /// under-tagged in OSM. Seed a few authored basins so the campus reads wet and rich.
+        /// </summary>
+        static void AddCampusLakes(SurfaceBatch water)
+        {
+            // Crescent lake east of Wu Yee Sun Library (plaza side).
+            water.AddPolygon(EllipseRing(new Vector2(195f, 195f), 38f, 22f, 28), null, 0.06f);
+            // Narrow channel / reflecting pool along the library's south wing.
+            water.AddPolygon(EllipseRing(new Vector2(130f, 145f), 42f, 9f, 24), null, 0.05f);
+            // Lake beside Interdisciplinarity Street on the road approach to E2's west doors.
+            water.AddPolygon(EllipseRing(new Vector2(48f, 168f), 16f, 22f, 28), null, 0.08f);
+            // Turtle / koi pond between E11 and E12.
+            water.AddPolygon(EllipseRing(new Vector2(105f, -175f), 11f, 7f, 18), null, 0.05f);
+            // Small courtyard water garden near Central Teaching.
+            water.AddPolygon(EllipseRing(new Vector2(20f, 40f), 14f, 8f, 20), null, 0.05f);
+        }
+
+        static List<Vector2> EllipseRing(Vector2 c, float rx, float rz, int seg)
+        {
+            var ring = new List<Vector2>(seg + 1);
+            for (int i = 0; i <= seg; i++)
+            {
+                float a = i * Mathf.PI * 2f / seg;
+                ring.Add(new Vector2(c.x + Mathf.Cos(a) * rx, c.y + Mathf.Sin(a) * rz));
+            }
+            return ring;
+        }
+
+        static void BuildBridgeDressing(GameObject root, List<(List<Vector2> pts, float width, bool foot)> ways,
+            CampusMaterials mats, List<Mesh> meshes)
+        {
+            if (ways.Count == 0) return;
+            var deck = new SurfaceBatch { name = "Bridge_Deck", material = mats.Plaza, tile = 3f, collide = true };
+            var rail = new SurfaceBatch { name = "Bridge_Rail", material = mats.Roof, tile = 2f, collide = false };
+            int built = 0;
+            foreach (var (pts, width, foot) in ways)
+            {
+                // Skip tiny stubs and mega highway bridges far from campus walkable core.
+                var mid = pts[pts.Count / 2];
+                if (mid.sqrMagnitude > 420f * 420f) continue;
+                float deckY = foot ? 1.25f : 1.55f;
+                float w = Mathf.Clamp(width, 2.2f, 9f);
+                deck.AddRibbon(pts, w, deckY);
+                // Side railings.
+                AddRail(rail, pts, w * 0.5f + 0.12f, deckY + 0.85f);
+                AddRail(rail, pts, -(w * 0.5f + 0.12f), deckY + 0.85f);
+                // Pier posts every ~8 m.
+                float along = 0f;
+                for (int i = 0; i < pts.Count - 1; i++)
+                {
+                    var a = pts[i]; var b = pts[i + 1];
+                    float seg = Vector2.Distance(a, b);
+                    Vector2 dir = (b - a).normalized;
+                    Vector2 n = new Vector2(-dir.y, dir.x);
+                    for (float s = 0f; s < seg; s += 8f)
+                    {
+                        var p = a + dir * s;
+                        AddPier(rail, p + n * (w * 0.35f), deckY);
+                        AddPier(rail, p - n * (w * 0.35f), deckY);
+                    }
+                    along += seg;
+                }
+                built++;
+            }
+
+            void Flush(SurfaceBatch sb)
+            {
+                var mesh = sb.ToMesh();
+                if (mesh == null) return;
+                meshes.Add(mesh);
+                var go = Child(root, sb.name);
+                go.AddComponent<MeshFilter>().sharedMesh = mesh;
+                var mr = go.AddComponent<MeshRenderer>();
+                mr.sharedMaterial = sb.material;
+                mr.shadowCastingMode = ShadowCastingMode.On;
+                if (sb.collide)
+                {
+                    go.AddComponent<MeshCollider>().sharedMesh = mesh;
+                    go.AddComponent<UmOsmSurface>().isGround = true;
+                }
+            }
+            Flush(deck);
+            Flush(rail);
+            Debug.Log($"[MEGATRONUS] Bridge dressing: {built} spans.");
+        }
+
+        static void AddRail(SurfaceBatch batch, List<Vector2> pts, float side, float y)
+        {
+            var railPts = new List<Vector2>(pts.Count);
+            for (int i = 0; i < pts.Count; i++)
+            {
+                Vector2 dPrev = i > 0 ? (pts[i] - pts[i - 1]).normalized : Vector2.zero;
+                Vector2 dNext = i < pts.Count - 1 ? (pts[i + 1] - pts[i]).normalized : Vector2.zero;
+                Vector2 dir = i == 0 ? dNext : i == pts.Count - 1 ? dPrev : ((dPrev + dNext).normalized);
+                if (dir.sqrMagnitude < 1e-6f) dir = Vector2.right;
+                Vector2 n = new Vector2(-dir.y, dir.x);
+                railPts.Add(pts[i] + n * Mathf.Sign(side) * Mathf.Abs(side));
+            }
+            batch.AddRibbon(railPts, 0.12f, y);
+        }
+
+        static void AddPier(SurfaceBatch batch, Vector2 p, float deckY)
+        {
+            // Tiny disc stack approximates a pier column (top + mid).
+            batch.AddRibbon(new List<Vector2> { p + Vector2.left * 0.05f, p + Vector2.right * 0.05f }, 0.35f, deckY * 0.5f);
+            batch.AddRibbon(new List<Vector2> { p + Vector2.left * 0.05f, p + Vector2.right * 0.05f }, 0.45f, 0.05f);
+        }
+        #endregion
+
         #region Materials
         /// <summary>URP Lit materials from the CC0 ambientCG scans + generated UM facades.</summary>
         class CampusMaterials
@@ -886,14 +1015,17 @@ namespace Cypher.EditorTools
                     mat = new Material(Shader.Find("Universal Render Pipeline/Lit"));
                     AssetDatabase.CreateAsset(mat, matPath);
                 }
-                mat.SetColor("_BaseColor", new Color(0.09f, 0.2f, 0.22f));
-                mat.SetFloat("_Smoothness", 0.96f);
-                mat.SetFloat("_Metallic", 0.05f);
+                // Bright teal lake surface so water reads against grass at distance.
+                mat.SetColor("_BaseColor", new Color(0.12f, 0.42f, 0.48f, 0.92f));
+                mat.SetFloat("_Smoothness", 0.98f);
+                mat.SetFloat("_Metallic", 0.08f);
+                mat.SetColor("_EmissionColor", new Color(0.02f, 0.08f, 0.1f));
+                mat.EnableKeyword("_EMISSION");
                 var n = AssetDatabase.LoadAssetAtPath<Texture2D>($"{MatDir}/Concrete034/Concrete034_2K-JPG_NormalGL.jpg");
                 if (n != null)
                 {
                     mat.SetTexture("_BumpMap", n);
-                    mat.SetFloat("_BumpScale", 0.25f);
+                    mat.SetFloat("_BumpScale", 0.35f);
                     mat.EnableKeyword("_NORMALMAP");
                 }
                 EditorUtility.SetDirty(mat);

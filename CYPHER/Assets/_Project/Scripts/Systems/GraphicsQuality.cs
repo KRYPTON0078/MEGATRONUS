@@ -5,61 +5,77 @@ using UnityEngine.Rendering.Universal;
 namespace Cypher.Systems
 {
     /// <summary>
-    /// Low / Medium / High graphics tiers persisted in PlayerPrefs. Mutates the active URP
-    /// asset, Cesium SSE, rain density and night point-light budget at runtime.
+    /// Low / Medium / High / Ultra graphics tiers persisted in PlayerPrefs. Mutates a runtime
+    /// URP clone, Cesium SSE, rain density and night point-light budget.
     /// </summary>
     public static class GraphicsQuality
     {
         const string PrefKey = "megatronus_graphics_quality";
 
-        public enum Tier { Low = 0, Medium = 1, High = 2 }
+        public enum Tier { Low = 0, Medium = 1, High = 2, Ultra = 3 }
 
-        public static Tier Current { get; private set; } = Tier.High;
+        public static Tier Current { get; private set; } = Tier.Ultra;
 
         public static float RainScale => Current switch
         {
             Tier.Low => 0.28f,
             Tier.Medium => 0.55f,
-            _ => 1f,
+            Tier.High => 1f,
+            _ => 1.35f,
         };
 
         public static float CesiumSseDay => Current switch
         {
             Tier.Low => 18f,
             Tier.Medium => 10f,
-            _ => 6f,
+            Tier.High => 6f,
+            _ => 3f,
         };
 
         public static float CesiumSseNight => Current switch
         {
             Tier.Low => 22f,
             Tier.Medium => 14f,
-            _ => 8f,
+            Tier.High => 8f,
+            _ => 5f,
+        };
+
+        public static int TileLoads => Current switch
+        {
+            Tier.Low => 12,
+            Tier.Medium => 24,
+            Tier.High => 32,
+            _ => 48,
         };
 
         public static int MaxPointLights => Current switch
         {
             Tier.Low => 4,
             Tier.Medium => 10,
-            _ => 24,
+            Tier.High => 24,
+            _ => 48,
         };
 
         public static float PointLightRange => Current switch
         {
             Tier.Low => 28f,
             Tier.Medium => 45f,
-            _ => 80f,
+            Tier.High => 80f,
+            _ => 140f,
         };
 
         public static void LoadAndApply()
         {
-            Current = (Tier)Mathf.Clamp(PlayerPrefs.GetInt(PrefKey, (int)Tier.High), 0, 2);
+            int raw = PlayerPrefs.GetInt(PrefKey, (int)Tier.Ultra);
+            // Migrate old saves that only knew Low/Medium/High (0-2).
+            if (raw < 0 || raw > 3) raw = (int)Tier.Ultra;
+            Current = (Tier)raw;
             Apply();
         }
 
         public static Tier Cycle()
         {
-            Current = (Tier)(((int)Current + 1) % 3);
+            Current = (Tier)(((int)Current + 1) % 4);
             PlayerPrefs.SetInt(PrefKey, (int)Current);
             PlayerPrefs.Save();
             Apply();
@@ -80,7 +96,7 @@ namespace Cypher.Systems
             ApplyCesium();
             NightRain.Instance?.RefreshQuality();
             ApplyPointLightBudget();
-            Application.targetFrameRate = 60;
+            Application.targetFrameRate = Current == Tier.Ultra ? -1 : 60;
             QualitySettings.vSyncCount = 0;
         }
 
@@ -120,12 +136,21 @@ namespace Cypher.Systems
                     urp.shadowCascadeCount = 2;
                     urp.msaaSampleCount = 1;
                     break;
-                default:
+                case Tier.High:
                     urp.renderScale = 1f;
                     urp.shadowDistance = 70f;
                     urp.mainLightShadowmapResolution = 4096;
                     urp.additionalLightsShadowmapResolution = 2048;
                     urp.maxAdditionalLightsCount = 8;
+                    urp.shadowCascadeCount = 4;
+                    urp.msaaSampleCount = 1;
+                    break;
+                default: // Ultra
+                    urp.renderScale = 1.25f;
+                    urp.shadowDistance = 150f;
+                    urp.mainLightShadowmapResolution = 4096;
+                    urp.additionalLightsShadowmapResolution = 2048;
+                    urp.maxAdditionalLightsCount = 16;
                     urp.shadowCascadeCount = 4;
                     urp.msaaSampleCount = 1;
                     break;
@@ -138,7 +163,10 @@ namespace Cypher.Systems
             bool night = Object.FindAnyObjectByType<CampusWorldSwitch>() is { nightGrading: true };
             float sse = night ? CesiumSseNight : CesiumSseDay;
             foreach (var tileset in Object.FindObjectsByType<CesiumForUnity.Cesium3DTileset>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+            {
                 tileset.maximumScreenSpaceError = sse;
+                tileset.maximumSimultaneousTileLoads = (uint)TileLoads;
+            }
 #endif
         }
 
@@ -154,7 +182,6 @@ namespace Cypher.Systems
             foreach (var l in lights)
             {
                 if (l == null || l.type == LightType.Directional) continue;
-                // Always keep monster/projectile lights tiny; still count them.
                 float d = (l.transform.position - origin).sqrMagnitude;
                 scored.Add((l, d));
             }
@@ -169,7 +196,7 @@ namespace Cypher.Systems
                 bool on = near && kept < MaxPointLights;
                 if (on) kept++;
                 if (l.enabled != on) l.enabled = on;
-                if (on) l.shadows = LightShadows.None;
+                if (on && Current != Tier.Ultra) l.shadows = LightShadows.None;
             }
         }
     }

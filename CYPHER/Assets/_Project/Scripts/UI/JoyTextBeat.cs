@@ -1,4 +1,5 @@
 ﻿using UnityEngine;
+using Cypher.InputSys;
 using Cypher.Story;
 using Cypher.Systems;
 
@@ -39,9 +40,9 @@ namespace Cypher.UI
         {
             if (!waitingForChoice)
                 return;
-            if (Input.GetKeyDown(KeyCode.Alpha1))
+            if (Input.GetKeyDown(KeyCode.Alpha1) || Input.GetKeyDown(KeyCode.JoystickButton3))
                 Resolve(true);
-            else if (Input.GetKeyDown(KeyCode.Alpha2))
+            else if (Input.GetKeyDown(KeyCode.Alpha2) || Input.GetKeyDown(KeyCode.JoystickButton0) || GameInput.InteractDown)
                 Resolve(false);
             // Never sit on top of a voiced scene, and do not wait forever for a reply.
             else if (Time.unscaledTime - shownAt > 20f || (DialogueDirector.Instance != null && DialogueDirector.Instance.IsPlaying))

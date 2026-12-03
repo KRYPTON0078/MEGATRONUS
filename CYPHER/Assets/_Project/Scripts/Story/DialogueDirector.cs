@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using UnityEngine;
+using Cypher.InputSys;
 
 namespace Cypher.Story
 {
@@ -99,7 +100,7 @@ namespace Cypher.Story
 
         void Update()
         {
-            if (current != null && (Input.GetKeyDown(KeyCode.Return) || Input.GetKeyDown(KeyCode.KeypadEnter)))
+            if (current != null && (Input.GetKeyDown(KeyCode.Return) || Input.GetKeyDown(KeyCode.KeypadEnter) || GameInput.InteractDown))
                 skip = true;
         }
 

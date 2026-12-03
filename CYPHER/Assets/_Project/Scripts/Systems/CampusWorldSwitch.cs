@@ -13,11 +13,11 @@ namespace Cypher.Systems
         [Tooltip("Root of the Cesium georeference + tileset (created disabled by the scene builder).")]
         public GameObject cesiumRoot;
 
-        [Tooltip("Procedural scene roots to inspect (Structures/Dressing children are hidden in real mode).")]
+        [Tooltip("Procedural scene roots to inspect (Structures children are hidden in real mode).")]
         public string[] proceduralRootNames = { "Campus_Day_Geo", "Campus_Night_Geo", "UM_OSM_Campus" };
 
-        [Tooltip("Also hide the Dressing layer (neon/benches) in real mode so fake props don't float over real UM.")]
-        public bool hideProceduralDressing = true;
+        [Tooltip("When true, also hide OSM Dressing (Poly Haven trees/furniture) in real Cesium mode. Leave false for Ultra realism.")]
+        public bool hideProceduralDressing = false;
 
         [Tooltip("Extra exposure drop applied to the tiles' sun at night (real imagery is daytime).")]
         public bool nightGrading;
@@ -42,10 +42,11 @@ namespace Cypher.Systems
 
             if (wantReal)
             {
-                // Structures stay visible until tiles calibrate (walkable fallback). Dressing
-                // (dense OSM props) hides immediately so it never fights Cesium for GPU time.
+                // Structures stay visible until tiles calibrate (walkable fallback).
+                // Dressing (Poly Haven trees) stays on unless hideProceduralDressing is set.
                 ApplyCredentialsAndActivate(cfg);
-                HideDressingOnly();
+                if (hideProceduralDressing)
+                    HideDressingOnly();
             }
             else if (cesiumRoot != null)
             {
@@ -82,7 +83,7 @@ namespace Cypher.Systems
                     ? GraphicsQuality.CesiumSseNight
                     : GraphicsQuality.CesiumSseDay;
                 tileset.maximumCachedBytes = 4096L * 1024L * 1024L;
-                tileset.maximumSimultaneousTileLoads = (uint)(GraphicsQuality.Current == GraphicsQuality.Tier.Low ? 12 : 32);
+                tileset.maximumSimultaneousTileLoads = (uint)GraphicsQuality.TileLoads;
                 tileset.enableFogCulling = false;
                 // Keep physics ground behind the camera too, so NPCs and markers there never lose their floor.
                 tileset.enableFrustumCulling = false;
@@ -166,8 +167,7 @@ namespace Cypher.Systems
         void Start()
         {
             realStartTime = Time.unscaledTime;
-            // Awake can race the OSM campus spawn; hide dense Dressing again once the hierarchy is up.
-            if (RealCampusActive)
+            if (RealCampusActive && hideProceduralDressing)
                 HideDressingOnly();
         }
 

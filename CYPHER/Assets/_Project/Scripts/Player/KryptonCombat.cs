@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using Cypher.Combat;
 using Cypher.Systems;
+using Cypher.InputSys;
 
 namespace Cypher.Player
 {
@@ -145,18 +146,21 @@ namespace Cypher.Player
 
         void ReadInput()
         {
-            if (Input.GetMouseButtonDown(0) || Input.GetKeyDown(KeyCode.J)) Buffer(Act.Punch);
-            if (Input.GetMouseButtonDown(1) || Input.GetKeyDown(KeyCode.K)) Buffer(Act.Kick);
-            if (Input.GetKeyDown(KeyCode.L)) Buffer(Act.Heavy);
-            if (Input.GetKeyDown(KeyCode.F)) Buffer(Act.Finisher);
+            // Guns steal LMB / X; keep kicks and specials.
+            var guns = GetComponent<Cypher.Weapons.GunLoadout>();
+            bool gunOut = guns != null && guns.HasGunOut;
+            if (!gunOut && GameInput.PunchDown) Buffer(Act.Punch);
+            if (GameInput.KickDown) Buffer(Act.Kick);
+            if (GameInput.HeavyDown) Buffer(Act.Heavy);
+            if (GameInput.FinisherDown) Buffer(Act.Finisher);
 
-            if (Input.GetKeyDown(KeyCode.Tab) || Input.GetMouseButtonDown(2))
+            if (GameInput.LockOnDown)
                 ToggleLock();
 
-            if (Input.GetKeyDown(KeyCode.Space))
+            if (GameInput.DodgeDown)
                 TryDodge();
 
-            bool blockHeld = Input.GetKey(KeyCode.Q);
+            bool blockHeld = GameInput.BlockHeld;
             if (blockHeld && !blocking && !acting && !dodging && !stunned) StartBlock();
             else if (!blockHeld && blocking) EndBlock();
         }

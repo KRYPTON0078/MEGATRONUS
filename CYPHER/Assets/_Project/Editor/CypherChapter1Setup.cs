@@ -675,18 +675,21 @@ namespace Cypher.EditorTools
             systems.AddComponent<PhotoMode>();
             systems.AddComponent<ForceDayOnLoad>();
 
-            // Mission 1 trigger zones at real UM landmarks (N6 registry, FST E11). The study step is
-            // Zhang Xian's call on the walk between them.
+            // Chapter 1: N6 registry office → Library Moodle quiz (markers snap at runtime).
             AddMissionTrigger("Trigger_Enroll_N6", MissionTriggerKind.Enroll,
-                new Vector3(12f, 1.5f, -26f), new Vector3(8f, 3f, 5f), UmLandmark.AdminN6);
+                ResolveMarker("Ch1_RegistryDeskMarker", new Vector3(55f, 1.5f, 575f)),
+                new Vector3(6f, 3f, 5f));
             AddMissionTrigger("Trigger_Quiz_FST", MissionTriggerKind.Quiz,
-                new Vector3(26f, 1.5f, -3f), new Vector3(8f, 3f, 5f), UmLandmark.FstE11);
+                ResolveMarker("Ch2_StudyRoomMarker", new Vector3(80f, 1.5f, 179.5f)),
+                new Vector3(5f, 3f, 4f));
 
-            // Chapter 2: the loan desk and study room 3-17 are both reached through the Library's west door (E2).
+            // Chapter 2: loan desk + study room sit inside the E2 west lobby (LibraryEntrance markers).
             AddMissionTrigger("Ch2_Trigger_LibraryDesk", MissionTriggerKind.Enroll,
-                new Vector3(60f, 1.5f, -240f), new Vector3(9f, 3f, 7f), UmLandmark.Library, chapter: 2);
+                ResolveMarker("Ch2_LibraryDeskMarker", new Vector3(76f, 1.5f, 176f)),
+                new Vector3(5f, 3f, 4f), chapter: 2);
             AddMissionTrigger("Ch2_Trigger_StudyRoom", MissionTriggerKind.Quiz,
-                new Vector3(60f, 1.5f, -240f), new Vector3(9f, 3f, 7f), UmLandmark.Library, chapter: 2);
+                ResolveMarker("Ch2_StudyRoomMarker", new Vector3(80f, 1.5f, 179.5f)),
+                new Vector3(5f, 3f, 4f), chapter: 2);
 
             // Daniel's redacted case file near N6.
             var caseFile = CaseFilePickup.Spawn(new Vector3(17f, 0f, -22f));
@@ -799,6 +802,12 @@ namespace Cypher.EditorTools
             extract.GetComponent<Renderer>().sharedMaterial = CreateLit(new Color(0.1f, 1f, 0.5f), true, new Color(0.2f, 1f, 0.4f) * 2f, 0.7f);
 
             EditorSceneManager.SaveScene(scene, ScenesPath + "/FST_Lab_Boss.unity");
+        }
+
+        static Vector3 ResolveMarker(string name, Vector3 fallback)
+        {
+            var go = GameObject.Find(name);
+            return go != null ? go.transform.position : fallback;
         }
 
         static void AddMissionTrigger(string name, MissionTriggerKind kind, Vector3 pos, Vector3 size,

@@ -166,14 +166,14 @@ namespace Cypher.Systems
 
         public string ObjectiveText => chapter == 2 ? Chapter2Objective : step switch
         {
-            Ch1Step.Enroll => "Enroll at the Registry - Admissions Office (N6)",
-            Ch1Step.Study => "Walk to FST (E11) - Zhang Xian is calling",
-            Ch1Step.Quiz => "Take the engineering quiz - FST (E11)",
-            Ch1Step.NightUnlocked => "Nightfall",
-            Ch1Step.HuntWaves => "Hold the fountain plaza",
+            Ch1Step.Enroll => "Enter N6 Registry - join the queue and enroll",
+            Ch1Step.Study => "Head to Wu Yee Sun Library (E2) - Zhang Xian is calling",
+            Ch1Step.Quiz => "Sit any UM Moodle course quiz - Library study room",
+            Ch1Step.NightUnlocked => "Nightfall unlocked - open Night from the hub",
+            Ch1Step.HuntWaves => "Hold the fountain plaza - first night combat",
             Ch1Step.HuntBoss => "Bring down the Warden - GRUA-FERA",
             Ch1Step.CluePickup => "Pick up the page the Warden dropped",
-            Ch1Step.PartOneComplete => "Chapter 1 - Part 1 complete",
+            Ch1Step.PartOneComplete => "Chapter 1 complete - crew member unlocked",
             _ => ""
         };
 
@@ -190,6 +190,8 @@ namespace Cypher.Systems
             _ => ""
         };
 
-        public string QuizPrompt => chapter == 2 ? "[E] Answer the study room (Chapter 2 exam)" : "[E] Sit the FST engineering quiz";
+        public string QuizPrompt => chapter == 2
+            ? "[E / A] Answer the study room (Chapter 2 exam)"
+            : "[E / A] Pick a UM Moodle course and sit the quiz";
     }
 }

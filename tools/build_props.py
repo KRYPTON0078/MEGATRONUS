@@ -17,7 +17,7 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 CACHE = os.path.join(ROOT, "_cache", "polyhaven")
 OUT = os.path.join(ROOT, "..", "CYPHER", "Assets", "_Project", "Art", "Props")
 BLENDER = r"C:\Program Files\Blender Foundation\Blender 4.5\blender.exe"
-TEX = 1024
+TEX = 2048  # Ultra canopy detail; LODs still cull distant tris
 
 # asset -> LOD triangle budgets (empty = single mesh)
 PROPS = {

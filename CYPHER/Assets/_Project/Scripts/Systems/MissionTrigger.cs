@@ -1,15 +1,15 @@
 using UnityEngine;
 using Cypher.Story;
 using Cypher.UI;
+using Cypher.InputSys;
 
 namespace Cypher.Systems
 {
     public enum MissionTriggerKind { Enroll, Study, Quiz }
 
     /// <summary>
-    /// Day-mission trigger zone. Registers itself as the objective marker while its step is active.
-    /// Enroll (N6) plays the voiced Registrar scene, then Zhang Xian calls during the walk to E11
-    /// (the call is the "study" that crosses out quiz traps). Quiz (E11) opens the quiz on [E].
+    /// Day-mission trigger zone. N6 enroll auto-starts registration inside the office;
+    /// Library quiz opens the UM Moodle course picker on [E] (auto-opens once on enter).
     /// </summary>
     [RequireComponent(typeof(BoxCollider))]
     public class MissionTrigger : MonoBehaviour
@@ -19,6 +19,7 @@ namespace Cypher.Systems
 
         bool playerInside;
         bool enrollStarted;
+        bool quizAutoOpened;
 
         public void SetKind(MissionTriggerKind k) => kind = k;
         public void SetChapter(int ch) => chapter = ch;
@@ -55,6 +56,7 @@ namespace Cypher.Systems
                     if (!enrollStarted)
                     {
                         enrollStarted = true;
+                        // Immediate registration at the N6 desk / Library loan desk.
                         DialogueDirector.Say(mm.Chapter == 2 ? "lib" : "enroll", OnEnrolled);
                     }
                     break;
@@ -62,7 +64,12 @@ namespace Cypher.Systems
                 case MissionTriggerKind.Quiz:
                     if (mm.Step == Ch1Step.Study)
                         mm.SetStep(Ch1Step.Quiz);
-                    if (Input.GetKeyDown(KeyCode.E))
+                    if (!quizAutoOpened)
+                    {
+                        quizAutoOpened = true;
+                        FindAnyObjectByType<QuizUI>()?.Open();
+                    }
+                    else if (GameInput.InteractDown)
                         FindAnyObjectByType<QuizUI>()?.Open();
                     break;
             }
@@ -77,7 +84,7 @@ namespace Cypher.Systems
                 mm.ShowBanner("LOAN RECORD: VOLUME ZERO", "Three years overdue. Study room 3-17 locks at dusk.",
                     4f, new Color(0.3f, 1f, 1f));
             else
-                mm.ShowBanner("ENROLLED - FST ENGINEERING", "Student number recycled. Head back down the avenue to E11.",
+                mm.ShowBanner("ENROLLED", "Student number recycled. Head to the Library (E2) for your Moodle quiz.",
                     4f, new Color(0.3f, 1f, 1f));
             mm.SetStep(Ch1Step.Study);
             mm.Invoke(nameof(MissionManager.StartStudyCall), 2.5f);
@@ -92,7 +99,10 @@ namespace Cypher.Systems
         void OnTriggerExit(Collider other)
         {
             if (other.GetComponentInParent<Cypher.Player.KryptonController>() != null)
+            {
                 playerInside = false;
+                quizAutoOpened = false;
+            }
         }
 
         void OnGUI()

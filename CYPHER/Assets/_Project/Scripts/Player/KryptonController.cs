@@ -1,5 +1,6 @@
 using UnityEngine;
 using Cypher.Combat;
+using Cypher.InputSys;
 
 namespace Cypher.Player
 {
@@ -92,10 +93,8 @@ namespace Cypher.Player
             if (cameraPivot == null && Camera.main != null)
                 cameraPivot = Camera.main.transform;
 
-            float h = Input.GetAxisRaw("Horizontal");
-            float v = Input.GetAxisRaw("Vertical");
-            Vector3 input = new Vector3(h, 0f, v);
-            if (input.sqrMagnitude > 1f) input.Normalize();
+            Vector2 stick = GameInput.Move;
+            Vector3 input = new Vector3(stick.x, 0f, stick.y);
 
             Vector3 wishDir = Vector3.zero;
             if (input.sqrMagnitude > 0.001f)
@@ -134,7 +133,7 @@ namespace Cypher.Player
                 if (verticalVelocity < 0f)
                     verticalVelocity = groundedStick;
 
-                if (!InputLocked && Input.GetKeyDown(KeyCode.LeftAlt))
+                if (!InputLocked && GameInput.JumpDown)
                 {
                     verticalVelocity = Mathf.Sqrt(jumpHeight * -2f * gravity);
                     IsJumping = true;
@@ -156,12 +155,12 @@ namespace Cypher.Player
 
         void Steer(Vector3 wishDir, bool hasInput)
         {
-            bool wantsSprint = Input.GetKey(KeyCode.LeftShift) || Input.GetKey(KeyCode.RightShift);
+            bool wantsSprint = GameInput.SprintHeld;
             float targetSpeed = 0f;
             if (hasInput)
             {
                 if (wantsSprint) targetSpeed = sprintSpeed;
-                else if (Input.GetKey(KeyCode.LeftControl)) targetSpeed = walkSpeed;
+                else if (GameInput.WalkHeld) targetSpeed = walkSpeed;
                 else targetSpeed = runSpeed;
             }
             targetSpeed *= SpeedScale;

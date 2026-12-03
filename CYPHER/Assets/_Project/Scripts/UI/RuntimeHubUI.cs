@@ -44,7 +44,7 @@ namespace Cypher.UI
             float x = (Screen.width - w) * 0.5f;
             float y = Screen.height * 0.24f;
 
-            GUILayout.BeginArea(new Rect(x, y, w, 500));
+            GUILayout.BeginArea(new Rect(x, y, w, 540));
             GUILayout.BeginVertical("box");
             GUILayout.Label("MEGATRONUS - Residential College");
             GUILayout.Label("Home: " + HomeCollegePrefs.Get());
@@ -116,9 +116,15 @@ namespace Cypher.UI
             if (GUILayout.Button($"Graphics: {GraphicsQuality.Current}", GUILayout.Height(28)))
                 GraphicsQuality.Cycle();
 
+            if (GUILayout.Button("Quick Travel  (T on campus)", GUILayout.Height(28)))
+            {
+                // Enter day first so the warp panel has somewhere to land; panel also works mid-mission.
+                hub.SelectDayMode();
+            }
+
             GUILayout.Space(6);
             GUILayout.Label("Day = campus / exam   Night = raid");
-            GUILayout.Label("WASD turns you  |  Cam follows  |  Jump: Alt  |  Dodge: Space");
+            GUILayout.Label("Map: M  |  Guns: G  |  Jump Alt/A  |  Dodge Space/B  |  Travel T");
             GUILayout.EndVertical();
             GUILayout.EndArea();
         }

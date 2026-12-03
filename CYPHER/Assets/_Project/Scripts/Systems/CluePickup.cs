@@ -114,9 +114,12 @@ namespace Cypher.Systems
                     "Next: Chapter 3 - The Rectorate. Essencia banked. Returning to the Residential College...",
                     5f, new Color(0.3f, 1f, 1f));
             else
+            {
+                CrewRoster.UnlockZhangXian();
                 mm?.ShowBanner("END OF CHAPTER 1",
-                    "Chapter 2 unlocked: the Library. Essencia banked. Returning to the Residential College...",
+                    "Zhang Xian unlocked. Chapter 2: the Library. Essencia banked. Returning to the RC...",
                     5f, new Color(0.3f, 1f, 1f));
+            }
             yield return new WaitForSeconds(5.2f);
             if (player != null) player.enabled = true;
 

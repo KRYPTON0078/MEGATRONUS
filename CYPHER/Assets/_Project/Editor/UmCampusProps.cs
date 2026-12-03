@@ -27,9 +27,10 @@ namespace Cypher.EditorTools
 
         static readonly Dictionary<string, Spec> Specs = new Dictionary<string, Spec>
         {
-            { "jacaranda_tree", new Spec(Kind.Tree, 11f, 0.30f, 0.12f, 0.04f, 0.008f) },
-            { "island_tree_01", new Spec(Kind.Tree, 10f, 0.30f, 0.12f, 0.04f, 0.008f) },
-            { "island_tree_02", new Spec(Kind.Tree, 8.5f, 0.30f, 0.12f, 0.04f, 0.008f) },
+            // Slightly higher LOD screen heights keep HD canopies longer under Ultra.
+            { "jacaranda_tree", new Spec(Kind.Tree, 11f, 0.42f, 0.18f, 0.06f, 0.012f) },
+            { "island_tree_01", new Spec(Kind.Tree, 10f, 0.42f, 0.18f, 0.06f, 0.012f) },
+            { "island_tree_02", new Spec(Kind.Tree, 8.5f, 0.42f, 0.18f, 0.06f, 0.012f) },
             { "shrub_02", new Spec(Kind.Shrub, 1.4f, 0.02f) },
             { "shrub_03", new Spec(Kind.Shrub, 1.1f, 0.02f) },
             { "shrub_04", new Spec(Kind.Shrub, 1.6f, 0.02f) },

@@ -1,15 +1,16 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using Cypher.Core;
+using Cypher.InputSys;
 
 namespace Cypher.UI
 {
-    /// <summary>Press H to return to the Residential College hub.</summary>
+    /// <summary>Press H / Start to return to the Residential College hub.</summary>
     public class ReturnToHubHotkey : MonoBehaviour
     {
         void Update()
         {
-            if (!Input.GetKeyDown(KeyCode.H))
+            if (!GameInput.HubDown)
                 return;
 
             var hub = FindAnyObjectByType<ResidentialCollegeHub>();

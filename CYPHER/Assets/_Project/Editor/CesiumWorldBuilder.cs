@@ -105,7 +105,7 @@ namespace Cypher.EditorTools
             var sw = switchGo.AddComponent<CampusWorldSwitch>();
             sw.cesiumRoot = root;
             sw.nightGrading = night;
-            sw.hideProceduralDressing = true; // no fake cubes over real UM
+            sw.hideProceduralDressing = false; // keep Poly Haven trees with Cesium horizon
 
             string mode = cfg.HasGoogleKey ? "URL (Google Map Tiles API)" : "ion asset 2275207";
             Debug.Log($"[MEGATRONUS] Real UM campus placed at origin " +

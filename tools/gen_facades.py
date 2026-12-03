@@ -16,21 +16,24 @@ BAY = SIZE // BAYS
 FLOOR = SIZE // FLOORS
 
 # name: wall, band, frame, glass, window (w, h, sill) as fractions of a bay/floor, extras
+# Tuned from public UM photos: Wu Yee Sun Library (cream stone + deep grey-blue glass,
+# large bays, light frames) and FST/academic blocks (cooler stone, denser mullions / fins).
 STYLES = {
-    "Academic":    dict(wall=(210, 198, 170), band=(160, 92, 60),  frame=(236, 232, 222), glass=(52, 66, 78),
-                        win=(0.62, 0.56, 0.24), mullions=2, balcony=False, band_h=0.10),
-    "AcademicB":   dict(wall=(200, 198, 192), band=(120, 116, 110), frame=(70, 74, 80),  glass=(44, 58, 70),
-                        win=(0.70, 0.62, 0.20), mullions=4, balcony=False, band_h=0.12, fins=True),
-    "ResidentialB": dict(wall=(236, 206, 178), band=(250, 248, 242), frame=(250, 248, 242), glass=(60, 72, 82),
-                        win=(0.46, 0.50, 0.28), mullions=1, balcony=True, band_h=0.08),
-    "Library":     dict(wall=(226, 214, 184), band=(150, 86, 58),  frame=(228, 226, 220), glass=(46, 62, 74),
-                        win=(0.80, 0.70, 0.16), mullions=3, balcony=False, band_h=0.08),
-    "Residential": dict(wall=(232, 220, 196), band=(176, 112, 76), frame=(245, 243, 238), glass=(58, 70, 80),
-                        win=(0.42, 0.48, 0.30), mullions=1, balcony=True, band_h=0.07),
-    "Commercial":  dict(wall=(150, 160, 168), band=(110, 118, 126), frame=(190, 196, 200), glass=(40, 58, 72),
-                        win=(0.86, 0.74, 0.14), mullions=3, balcony=False, band_h=0.06),
-    "Service":     dict(wall=(190, 184, 170), band=(150, 144, 132), frame=(210, 208, 202), glass=(60, 68, 74),
-                        win=(0.30, 0.30, 0.40), mullions=1, balcony=False, band_h=0.06),
+    "Academic":    dict(wall=(216, 208, 192), band=(148, 118, 88),  frame=(238, 236, 230), glass=(42, 56, 72),
+                        win=(0.68, 0.60, 0.22), mullions=3, balcony=False, band_h=0.09),
+    "AcademicB":   dict(wall=(204, 202, 196), band=(108, 112, 118), frame=(64, 68, 74),  glass=(38, 52, 66),
+                        win=(0.74, 0.64, 0.18), mullions=5, balcony=False, band_h=0.11, fins=True),
+    "ResidentialB": dict(wall=(240, 214, 186), band=(250, 248, 242), frame=(250, 248, 242), glass=(58, 70, 82),
+                        win=(0.48, 0.52, 0.26), mullions=1, balcony=True, band_h=0.08),
+    # Library: He Jingtang — beige travertine, deep blue-grey curtain wall, wide windows.
+    "Library":     dict(wall=(232, 222, 204), band=(168, 156, 140), frame=(244, 242, 236), glass=(36, 48, 64),
+                        win=(0.88, 0.74, 0.14), mullions=4, balcony=False, band_h=0.06),
+    "Residential": dict(wall=(236, 224, 200), band=(172, 120, 82), frame=(248, 246, 240), glass=(54, 66, 78),
+                        win=(0.44, 0.50, 0.28), mullions=1, balcony=True, band_h=0.07),
+    "Commercial":  dict(wall=(158, 166, 174), band=(112, 120, 128), frame=(198, 204, 208), glass=(36, 52, 68),
+                        win=(0.88, 0.76, 0.12), mullions=4, balcony=False, band_h=0.05),
+    "Service":     dict(wall=(194, 188, 174), band=(148, 142, 130), frame=(214, 212, 206), glass=(58, 66, 72),
+                        win=(0.32, 0.32, 0.38), mullions=1, balcony=False, band_h=0.06),
 }
 
 
